@@ -1,0 +1,230 @@
+<!DOCTYPE HTML><html lang="en">
+
+<head><meta charset="UTF-8">
+	<!-- Google tag (gtag.js) -->
+	<script async="true" src="https://www.googletagmanager.com/gtag/js?id=G-GEZCTHQENJ"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-GEZCTHQENJ');
+	</script>
+	
+
+	<!-- Basic Page Needs
+							==================================================-->
+
+	<title>Invisible XML Grammars in VS Code</title>
+	<meta name="description" content="Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…"><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="Invisible XML Grammars in VS Code"><meta property="og:description" content="Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…"><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Invisible XML Grammars in VS Code","description":"Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…","url":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="author" content="Philip Fearon">
+
+	<!-- Mobile Specific Metas
+							==================================================-->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- CSS
+							==================================================-->
+	<link rel="stylesheet" href="./resources/base.css">
+	<link rel="stylesheet" href="./resources/skeleton.css">
+	<link rel="stylesheet" href="./resources/layout.css">
+	<link rel="stylesheet" href="./resources/custom.css">
+
+
+	<!-- Favicons
+							==================================================-->
+	<link rel="icon" href="resources/tiny-white-logo.png" sizes="32x32">
+
+</head>
+
+<body>
+
+	<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+	<!-- Primary Page Layout
+							==================================================-->
+
+	<!-- Delete everything in this .container and get started on your own site! -->
+	<div class="colorBar">&nbsp;</div>
+	<div class="topbar">
+		<div class="container">
+			<div class="four columns" style="padding-left: 20px;">
+				<a href="https://www.deltaxml.com/">
+					<img src="../resources/tiny-white-logo.png" alt="DeltaXignia" width="200px" style="float: left; padding-top: 10px; padding-right: 20px; margin-top:0px">
+				</a>
+			</div>
+			<div class="six columns topTitle">
+				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
+				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+			</div>
+		</div>
+	</div>
+	<div class="wrapper">
+		<nav aria-label="Guide pages">
+			<div class="search">
+				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
+			</div>
+			<ul>
+				<li><a href="index.html">Overview</a></li>
+				<li><a href="new-release.html">What's New</a></li>
+				<li><a href="features.html">Features</a></li>
+				<li><a href="vscode.html">Using VS Code</a></li>
+				<li><a href="settings.html">Settings</a></li>
+				<li class="nav-heading">Editing</li>
+				<li><a href="editing.html">Editing XML</a></li>
+				<li><a href="editing-xslt.html">Editing XSLT/XPath</a></li>
+				<li><a href="navigation.html">Code Navigation</a></li>
+				<li><a href="refactoring-xslt.html">Refactoring</a></li>
+				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
+				<li><a href="xslt-packages.html">XSLT Packages</a></li>
+				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html" class="active" aria-current="page">Invisible XML</a></li>
+				<li class="nav-heading">Running and Debugging</li>
+				<li><a href="quick-run.html">Quick Run</a></li>
+				<li><a href="run-xslt.html">Tasks</a></li>
+				<li><a href="debugger.html">Debugger</a></li>
+				<li><a href="profiler.html">Profiler</a></li>
+				<li><a href="xspec.html">XSpec Tests</a></li>
+				<li><a href="code-diagnostics.html">Print Debugging</a></li>
+				<li class="nav-heading">Tools</li>
+				<li><a href="xpath-queries.html">Find Nodes with XPath</a></li>
+				<li><a href="xpath-notebook.html">XPath Notebooks</a></li>
+				<li><a href="ai-assistants.html">AI Assistants</a></li>
+				<li class="nav-heading">XSLT Language</li>
+				<li><a href="xslt30.html">XSLT 3.0</a></li>
+				<li><a href="xslt40.html">XSLT 4.0</a></li>
+				<li><a href="xslt40-records.html">Records and Enums</a></li>
+				<li><a href="xslt40-jnodes.html">JSON and JNodes</a></li>
+				<li><a href="xslt40-notes.html">Code Documentation</a></li>
+			</ul>
+			<!-- outside the list, as all-pages.html and the PDF aren't made from authoring/<page>.xml files -->
+			<div class="nav-footer">
+				<a href="all-pages.html">Print all pages</a>
+				<a href="vscode-xslt-xpath-guide.pdf">Download PDF</a>
+				<a href="blog/index.html">The XSLT/XPath Blog</a>
+			</div>
+		</nav>
+		<main class="main" id="main" tabindex="-1"><h1 class="pageTitle">Invisible XML</h1>
+
+		<div class="two-thirds column">
+			<p><a href="https://invisiblexml.org/">Invisible XML</a> (ixml) describes the structure of a text format
+				as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a
+				programming language - into XML. XSLT 4.0's <code>invisible-xml()</code> function, in Saxon 13, parses
+				with such a grammar. The extension supports editing grammars in <code>.ixml</code> files, and a
+				<a href="#builder">grammar builder</a> that parses a sample input as you write the grammar.</p>
+			<p>A short example - a grammar for dates such as <em>12 March 2026</em>:</p>
+			<pre><code>dates: date++-#a.
+date: day, -" ", month, -" ", year.
+@day: digit, digit?.
+@month: "January"; "February"; "March"; "April"; "May"; "June"; "July";
+        "August"; "September"; "October"; "November"; "December".
+@year: digit, digit, digit, digit.
+-digit: ["0"-"9"].</code></pre>
+			<p>Each rule's mark says how what it matches appears in the XML: no mark (or <code>^</code>) for an
+				element, <code>@</code> for an attribute, and <code>-</code> for hidden - only its content is kept.
+				This grammar parses two lines of dates to
+				<code>&lt;dates&gt;&lt;date day="12" month="March" year="2026"/&gt;...&lt;/dates&gt;</code>.</p>
+
+			<h3 id="highlighting">Syntax highlighting</h3>
+			<p>Rule names are colored by how they appear in the XML: elements, attributes and hidden rules each have
+				their own color, where the rule is defined and wherever it's used - a mark on a use, e.g.
+				<code>^day</code> for an attribute rule, changes it there. Strings, encoded characters such as
+				<code>#a0</code>, character classes, marks, repeats and comments - which nest - have colors of their
+				own too. Highlighting uses the theme's semantic colors, so works with any theme.</p>
+
+			<h3 id="problems">Problems</h3>
+			<p>Problems are shown as you type, with messages that say what's wrong and where - when the grammar is
+				used, CoffeeFilter, the parser in Saxon 13, often says only <em>Failed to parse grammar</em>:</p>
+			<ul>
+				<li>syntax errors, e.g. <em>Expected '.' to end the rule 'date' before the next rule</em> - a
+					problem in one rule doesn't hide those in the others</li>
+				<li>a rule that's used but not defined, or defined twice</li>
+				<li>an empty string; an encoded character that isn't one, e.g. <code>#d800</code> or past
+					<code>#10FFFF</code>; a range whose ends aren't single characters, or are the wrong way round;
+					a character class that isn't a Unicode class</li>
+				<li>an attribute as the first rule, the root, or on a terminal - e.g. <code>@"x"</code></li>
+			</ul>
+			<p>Warnings are for grammars CoffeeFilter accepts but that are likely mistakes: a rule the root never
+				uses - shown faded - a rule that can't match anything, e.g. <code>b: b, "x".</code>, an empty set, and
+				an unknown <code>ixml version</code>. Renaming (<code>name&gt;alias</code>, ixml 1.1) in a grammar that
+				says it's version 1.0 is noted, as other processors may not allow it. So is a string with
+				<code>\n</code>, <code>\r</code> or <code>\t</code>: ixml strings have no escapes, so
+				<code>"\n"</code> is a backslash and an <em>n</em> - a quick fix splits the string around the encoded
+				character, e.g. <code>"a", #a, "b"</code> for <code>"a\nb"</code>.</p>
+
+			<h3 id="editing">Editing</h3>
+			<p><strong>Auto-completion</strong> offers:</p>
+			<ul>
+				<li>rule names, where a nonterminal can go - those not used yet first, each with its kind and the
+					shape of the XML it makes</li>
+				<li>Unicode character classes in a set - after <code>[</code> or <code>;</code> - each with what it
+					is, e.g. <em>Nd: decimal digit</em></li>
+				<li>at the start of a rule, the names used but not yet defined - inserted as <code>name: .</code>
+					- and at the start of the file, the <code>ixml version</code> prolog</li>
+			</ul>
+			<p><strong>Quick fixes</strong> - from the light bulb, or <span class="shortcut">Ctrl+.</span>/<span class="shortcut">Cmd+.</span> - create a rule that's used but not defined, change a misspelt rule
+				name or character class to the closest, remove the <code>@</code> from the root, change a terminal's
+				<code>@</code> to <code>-</code>, fix the version, and remove an unused rule.</p>
+			<p><strong>Refactorings</strong> on a rule's name change how it appears in the XML: make it an element,
+				attribute or hidden - everywhere, from its definition, or for one use - and give it another name in
+				the XML (<code>name&gt;alias</code>), which makes the grammar ixml 1.1.</p>
+			<p><strong>Hover</strong> over a rule's name to see the shape of the XML it makes - e.g. for
+				<code>date</code>, <code>&lt;date day="…" month="…" year="…"/&gt;</code> - with hidden rules taken as
+				their content, and how often each child element can occur. Hover over an encoded character, e.g.
+				<code>#a0</code>, for the character, its code point and its Unicode class, and over a character class
+				for what it is.</p>
+
+			<h3 id="navigation">Navigation</h3>
+			<p>The <strong>Outline</strong> view, breadcrumbs and <strong>Go to Symbol in Editor</strong> list the
+				rules, each with an icon for its kind. <strong>Go to Definition</strong>, <strong>Find All
+				References</strong> and <strong>Rename Symbol</strong> work on rule names - rename checks the new
+				name is one ixml allows and isn't already used. <strong>Show Call Hierarchy</strong> on a rule shows
+				the rules it uses, as a tree from the root, and the rules that use it. Rules on more than one line,
+				and comments, can be folded.</p>
+
+			<h3 id="builder">Grammar builder</h3>
+			<p>To see what a grammar does with real input, open the grammar builder: with the grammar in the editor,
+				click the <strong>Open Grammar Builder</strong> button in the editor's title bar, or run
+				<strong>Invisible XML: Open Grammar Builder</strong>. Beside the grammar, it opens a sample input -
+				a new <code>name-sample.txt</code>, or a file you choose - and beside that, the XML the sample parses
+				to. As you type in either the grammar or the sample, the sample is parsed again.</p>
+			<ul>
+				<li>When the sample doesn't match the grammar, the problem is shown in it, where the parse failed,
+					with what was expected - e.g. <em>'i' isn't expected here - expected 'r' or 'y' (in month)</em>
+					for <em>Mai</em></li>
+				<li>Click in the sample to highlight the element or attribute it became in the result, and its rule
+					in the grammar - or in the result, to highlight the input it came from. Hover in the sample to see
+					the path to it in the XML, e.g. <code>dates › date › @month</code></li>
+				<li>An ambiguous parse - where the sample can be parsed in more than one way - is shown as a warning
+					in the sample, where it's ambiguous; the result shows one of the parses</li>
+			</ul>
+			<p>The sample used for a grammar is remembered; to use another, run <strong>Invisible XML: Choose the
+				Grammar Builder's Sample Input...</strong>.</p>
+			<aside><strong>Requirements:</strong> a SaxonJ download - any edition, including Saxon-HE - set with the
+				<code>XSLT.tasks.saxonJar</code> setting. The builder uses CoffeeFilter, the parser Saxon 13 uses, from
+				the <code>lib</code> folder beside the Saxon jar. (From XSLT, <code>invisible-xml()</code> needs
+				Saxon-PE or Saxon-EE, with syntax extensions on.)</aside>
+			<p>The time to parse grows steeply with the length of the input, so a sample of more than 4,000
+				characters is parsed only when it or the grammar is saved, and a parse that takes more than 10
+				seconds is stopped. A short sample that shows each case is the most useful while writing a
+				grammar.</p>
+
+			<h3 id="xslt">Using a grammar in XSLT</h3>
+			<p>Keep the grammar in its <code>.ixml</code> file, for the editing support above, and load it with
+				<code>unparsed-text()</code>:</p>
+			<pre><code>&lt;xsl:variable name="parse-dates" select="invisible-xml(unparsed-text('dates.ixml'))"/&gt;
+&lt;xsl:sequence select="$parse-dates(unparsed-text('dates.txt'))"/&gt;</code></pre>
+			<p><code>invisible-xml()</code> needs Saxon-PE or Saxon-EE 13 with syntax extensions on, and
+				CoffeeFilter's jars on the classpath - the extension adds those from the <code>lib</code> folder beside
+				the Saxon jar when it runs a stylesheet.</p>
+		</div>
+	</main>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#highlighting">Syntax highlighting</a></li><li><a href="#problems">Problems</a></li><li><a href="#editing">Editing</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#builder">Grammar builder</a></li><li><a href="#xslt">Using a grammar in XSLT</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<script src="resources/search-index.js" defer></script>
+	<script src="resources/search.js" defer></script>
+</body>
+
+</html>
