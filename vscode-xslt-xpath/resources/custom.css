@@ -741,6 +741,19 @@ body .feature-card li.notable::marker {
   }
 }
 
+/* the date of a release, below its heading in What's New */
+.release-date {
+  margin: -6px 0 10px;
+  color: #6b6b6b;
+  font-size: 13px;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .release-date {
+    color: #9a9a9a;
+  }
+}
+
 /* text for screen readers only */
 .visually-hidden {
   position: absolute;

@@ -37,6 +37,7 @@
                     the XSpec file's own</li>
             </ul>
             <h3>Release 2.2</h3>
+            <p class="release-date"><time datetime="2026-11-24">24 November 2026</time></p>
             <ul>
                 <li><strong><a href="schematron.html">Schematron</a></strong> - For editing, Schematron files are checked as
                     SchXslt2, the processor XSpec uses. There are quick fixes for any XSLT instructions
@@ -84,6 +85,7 @@
                     long its tests took on each run</li>
             </ul>
             <h3>Release 2.1</h3>
+            <p class="release-date"><time datetime="2026-11-05">5 November 2026</time></p>
             <ul>
                 <li><strong><a href="debugger.html">Step-through debugging</a></strong> - debug stylesheets with SaxonJ
                     (any edition, including Saxon-HE): breakpoints with conditions, hit counts and logpoints, stepping
@@ -119,6 +121,7 @@
                     the Refactor Preview before they're made</li>
             </ul>
             <h3>Release 2.0</h3>
+            <p class="release-date"><time datetime="2026-10-02">2 October 2026</time></p>
             <ul>
                 <li><strong><a href="xslt40.html">Full language support for XSLT 4.0 in Saxon 13</a></strong> - type-aware
                     auto-completion, checks, hover help and refactoring for the XSLT 4.0 and XPath 4.0 features Saxon 13
