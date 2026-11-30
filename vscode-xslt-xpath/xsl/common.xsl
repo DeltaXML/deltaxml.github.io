@@ -18,7 +18,7 @@
   <!-- the extension release the guide describes (as package.json's version, without the patch number): shown in each
        page's top bar and on the all-pages cover, and given in the structured data and llms.txt - the one place to
        change for a new release -->
-  <xsl:variable name="releaseVersion" as="xs:string" select="'2.2'"/>
+  <xsl:variable name="releaseVersion" as="xs:string" select="'2.3'"/>
 
   <xsl:function name="f:publisher" as="map(*)">
     <xsl:sequence select="map { '@type': 'Organization', 'name': 'DeltaXignia', 'url': 'https://www.deltaxml.com/' }"/>
