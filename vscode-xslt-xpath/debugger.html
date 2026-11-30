@@ -10,6 +10,9 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
@@ -62,8 +65,17 @@
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Running and Debugging › Debugger</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -658,6 +670,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#starting">Starting a debug session</a><ul><li><a href="#launch-json">Launch configurations</a></li></ul></li><li><a href="#breakpoints">Breakpoints</a><ul><li><a href="#conditional">Conditional breakpoints and hit counts</a></li><li><a href="#logpoints">Logpoints</a></li><li><a href="#function-breakpoints">Function and named-template breakpoints</a></li><li><a href="#errors">Pausing on errors</a></li><li><a href="#no-template-matched">Elements no template matched</a></li></ul></li><li><a href="#stepping">Stepping</a><ul><li><a href="#xpath">Stepping through XPath</a></li><li><a href="#step-back">Going back</a></li></ul></li><li><a href="#call-stack">Call stack</a></li><li><a href="#variables">Variables</a><ul><li><a href="#inline-values">Inline values</a></li><li><a href="#empty-steps">Empty steps in paths</a></li></ul></li><li><a href="#evaluating">Watch, hover and the Debug Console</a><ul><li><a href="#xdm-trace">Formatted values with xdm:trace()</a></li></ul></li><li><a href="#output">Output while debugging</a><ul><li><a href="#saxon-errors">Saxon errors</a></li></ul></li><li><a href="#input-nodes">From the source XML to the XSLT instruction</a></li><li><a href="#demo">Sample: stepping through XPath</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

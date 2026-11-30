@@ -413,6 +413,18 @@
     </xsl:copy>
   </xsl:template>
 
+  <!-- the current page, in the bar that shows the nav on phones: its nav heading, if it's under one, and its nav label -
+       e.g. 'Editing › Invisible XML' -->
+  <xsl:template match="span[@class eq 'nav-bar-label']" mode="copyPage">
+    <xsl:param name="filePart" as="xs:string" tunnel="yes"/>
+    <xsl:variable name="item" as="element(li)?" select="(/html/body//nav/ul/li[a/@href eq $filePart])[1]"/>
+    <xsl:variable name="heading" as="element(li)?" select="$item/preceding-sibling::li[contains-token(@class, 'nav-heading')][1]"/>
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:value-of select="if ($item) then string-join(($heading, $item/a) ! normalize-space(), ' › ') else string(.)"/>
+    </xsl:copy>
+  </xsl:template>
+
   <xsl:template match="nav//ul/li/a" mode="copyPage">
     <xsl:param name="filePart" as="xs:string" tunnel="yes"/>
     <xsl:copy>

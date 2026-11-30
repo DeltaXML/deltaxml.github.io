@@ -119,6 +119,17 @@
     <xsl:sequence select="serialize($data, map { 'method': 'json', 'indent': false(), 'escape-solidus': false() })"/>
   </xsl:function>
 
+  <!-- the current post, in the bar that shows the nav on phones: e.g. 'Posts › An XSLT editor for today' -->
+  <xsl:template match="span[@class eq 'nav-bar-label']" mode="copyPage">
+    <xsl:param name="file" as="xs:string" tunnel="yes"/>
+    <xsl:variable name="item" as="element(li)?" select="($layout/html/body//nav/ul/li[a/@href eq $file])[1]"/>
+    <xsl:variable name="heading" as="element(li)?" select="$item/preceding-sibling::li[contains-token(@class, 'nav-heading')][1]"/>
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:value-of select="if ($item) then string-join(($heading, $item/a) ! normalize-space(), ' › ') else string(.)"/>
+    </xsl:copy>
+  </xsl:template>
+
   <xsl:template match="nav//li/a" mode="copyPage">
     <xsl:param name="file" as="xs:string" tunnel="yes"/>
     <xsl:copy>

@@ -10,6 +10,9 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
@@ -62,8 +65,17 @@
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Running and Debugging › Quick Run</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -412,6 +424,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#running-a-stylesheet">Running a stylesheet</a></li><li><a href="#modules">Running a module that another stylesheet imports</a></li><li><a href="#choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#first-use-a-task-is-created-for-you">First use: a task is created for you</a><ul><li><a href="#required-parameters">Required parameters</a></li></ul></li><li><a href="#subsequent-runs">Subsequent runs</a><ul><li><a href="#edit-task">Editing the task</a></li></ul></li><li><a href="#initial-template">Starting from xsl:initial-template</a></li><li><a href="#running-from-an-xml-file">Running from an XML file</a></li><li><a href="#context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

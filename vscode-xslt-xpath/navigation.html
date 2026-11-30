@@ -10,6 +10,9 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
@@ -62,8 +65,17 @@
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Editing › Code Navigation</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -263,6 +275,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#file-navigation">File Navigation</a><ul><li><a href="#previous-next-location">Previous/Next Location</a></li><li><a href="#file-links">File Links</a></li></ul></li><li><a href="#xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</a><ul><li><a href="#keyboard-navigation">Keyboard Navigation</a></li></ul></li><li><a href="#outline-view">Outline View</a></li><li><a href="#peek-goto-definition">Peek/Go to Definition</a><ul><li><a href="#peek-definition">Peek Definition</a></li><li><a href="#goto-definition">Go to Definition</a></li></ul></li><li><a href="#goto-peek-references-find-all-references">Go to (Peek) References/Find All References</a><ul><li><a href="#goto-peek-references">Go to (Peek) References</a></li><li><a href="#find-all-references">Find All References</a></li></ul></li><li><a href="#call-hierarchy">Call Hierarchy</a></li><li><a href="#goto-symbol">Go to Symbol</a></li><li><a href="#find-nodes-with-xpath">Find Nodes with XPath</a></li><li><a href="#xslt-imports-view">XSLT Imports View</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>
