@@ -16,7 +16,7 @@
 							==================================================-->
 
 	<title>Invisible XML Grammars in VS Code</title>
-	<meta name="description" content="Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…"><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="Invisible XML Grammars in VS Code"><meta property="og:description" content="Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…"><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Invisible XML Grammars in VS Code","description":"Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…","url":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="Invisible XML (ixml) turns structured text into XML."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="Invisible XML Grammars in VS Code"><meta property="og:description" content="Invisible XML (ixml) turns structured text into XML."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Invisible XML Grammars in VS Code","description":"Invisible XML (ixml) turns structured text into XML.","url":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -110,19 +110,26 @@
 		<main class="main" id="main" tabindex="-1"><h1 class="pageTitle">Invisible XML</h1>
 
 		<div class="two-thirds column">
-			<p><a href="https://invisiblexml.org/">Invisible XML</a> (ixml) describes the structure of a text format
-				as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a
-				programming language - into XML. XSLT 4.0's <code>invisible-xml()</code> function, in Saxon 13, parses
-				with such a grammar. The extension supports editing grammars in <code>.ixml</code> files, and a
-				<a href="#builder">grammar builder</a> that parses a sample input as you write the grammar.</p>
+			<p><a href="https://invisiblexml.org/">Invisible XML</a> (ixml) turns structured text into XML. You write
+				a grammar that describes a text format - a date, a CSV file, a log line, a programming language - and an
+				ixml processor uses it to parse text in that format into XML. In XSLT 4.0, the
+				<code>invisible-xml()</code> function, supported in Saxon 13, does this parsing.</p>
+			<p>The extension supports editing ixml grammars in <code>.ixml</code> files, and has a
+				<a href="#builder">grammar builder</a> that parses sample input as you write the grammar.</p>
+			<figure>
+				<img src="resources/ixml-builder.png" class="scale-with-grid" alt="The ixml grammar builder with a CSV grammar, sample CSV input and the XML output">
+				<figcaption>
+					<p><i>The grammar builder: a CSV grammar (top left) parses the input (bottom left) to XML (right) as you type.</i></p>
+				</figcaption>
+			</figure>
 			<p>A short example - a grammar for dates such as <em>12 March 2026</em>:</p>
-			<pre><code>dates: date++-#a.
+			<code class="block">dates: date++-#a.
 date: day, -" ", month, -" ", year.
 @day: digit, digit?.
 @month: "January"; "February"; "March"; "April"; "May"; "June"; "July";
         "August"; "September"; "October"; "November"; "December".
 @year: digit, digit, digit, digit.
--digit: ["0"-"9"].</code></pre>
+-digit: ["0"-"9"].</code>
 			<p>Each rule's mark says how what it matches appears in the XML: no mark (or <code>^</code>) for an
 				element, <code>@</code> for an attribute, and <code>-</code> for hidden - only its content is kept.
 				This grammar parses two lines of dates to
@@ -257,8 +264,8 @@ date: day, -" ", month, -" ", year.
 			<h3 id="xslt">Using a grammar in XSLT</h3>
 			<p>Keep the grammar in its <code>.ixml</code> file, for the editing support above, and load it with
 				<code>unparsed-text()</code>:</p>
-			<pre><code>&lt;xsl:variable name="parse-dates" select="invisible-xml(unparsed-text('dates.ixml'))"/&gt;
-&lt;xsl:sequence select="$parse-dates(unparsed-text('dates.txt'))"/&gt;</code></pre>
+			<code class="block">&lt;xsl:variable name="parse-dates" select="invisible-xml(unparsed-text('dates.ixml'))"/&gt;
+&lt;xsl:sequence select="$parse-dates(unparsed-text('dates.txt'))"/&gt;</code>
 			<p><code>invisible-xml()</code> needs Saxon-PE or Saxon-EE 13 with syntax extensions on, and
 				CoffeeFilter's jars on the classpath - the extension adds those from the <code>lib</code> folder beside
 				the Saxon jar when it runs a stylesheet.</p>

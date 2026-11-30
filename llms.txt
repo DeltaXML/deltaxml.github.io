@@ -23,7 +23,7 @@ The pages below are the extension's user guide. The whole guide is also availabl
 - [XML Catalogs in VS Code for XSLT and XML](https://deltaxml.github.io/vscode-xslt-xpath/xml-catalogs.html): XML catalogs in VS Code: map the URIs used in a stylesheet's imports and includes to local files, set up a catalog, and use it in the editor and when running stylesheets.
 - [XSLT Packages in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/xslt-packages.html): An XSLT package is a stylesheet module whose root element is xsl:package, with a name - usually a URI - and optionally a package-version.
 - [Schematron Editor for VS Code: Validation and Debugger](https://deltaxml.github.io/vscode-xslt-xpath/schematron.html): Schematron in VS Code: checked as SchXslt2 runs it, with quick fixes and completion, validation of XML files, and a debugger for rules and assertions.
-- [Invisible XML Grammars in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html): Invisible XML (ixml) describes the structure of a text format as a grammar, so a parser can turn text in that format - a date, a CSV file, a log line, a…
+- [Invisible XML Grammars in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html): Invisible XML (ixml) turns structured text into XML.
 
 ## Running and Debugging
 
