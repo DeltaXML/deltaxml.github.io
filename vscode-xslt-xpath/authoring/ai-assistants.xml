@@ -58,7 +58,9 @@
 							are marked as its, and a problem both report is given once. The result says what the file was checked with - for
 							example, that no schema is associated with it. A file outside the workspace folders that has changed since VS Code
 							opened it is checked for well-formedness only, as VS Code doesn't reload it, so Red Hat's problems would be for
-							the older version.</td>
+							the older version.
+							<br/>Also an <a href="invisible-xml.html">Invisible XML</a> grammar (<code>.ixml</code>): its syntax,
+							and rules used but not defined, defined twice or unused, as its editor shows them.</td>
 					</tr>
 					<tr>
 						<td><code class="title">lint_files</code></td>

@@ -16,7 +16,7 @@
 							==================================================-->
 
 	<title>What's New in the XSLT/XPath Extension for VS Code</title>
-	<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0, 2.1 and 2.2, from the debugger and XSpec to Schematron and profiling."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/new-release.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="What's New in the XSLT/XPath Extension for VS Code"><meta property="og:description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0, 2.1 and 2.2, from the debugger and XSpec to Schematron and profiling."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/new-release.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What's New in the XSLT/XPath Extension for VS Code","description":"What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0, 2.1 and 2.2, from the debugger and XSpec to Schematron and profiling.","url":"https://deltaxml.github.io/vscode-xslt-xpath/new-release.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/new-release.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/new-release.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="What's New in the XSLT/XPath Extension for VS Code"><meta property="og:description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/new-release.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What's New in the XSLT/XPath Extension for VS Code","description":"What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML.","url":"https://deltaxml.github.io/vscode-xslt-xpath/new-release.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/new-release.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -111,8 +111,33 @@
         
         <div class="two-thirds column">
             <p>
-                Highlights of the features added in releases 2.0, 2.1 and 2.2:
+                Highlights of the features added in releases 2.0, 2.1, 2.2 and 2.3:
             </p>
+            <h3 id="release-2-3">Release 2.3</h3>
+            <ul>
+                <li><strong><a href="invisible-xml.html">Invisible XML</a></strong> - grammars in <code>.ixml</code>
+                    files are highlighted by what each rule makes - an element, an attribute or nothing - and checked as
+                    you type, with clear messages where Saxon's parser says only <em>Failed to parse grammar</em>.
+                    Auto-completion of rule names, Unicode character classes and encoded characters by name, quick fixes,
+                    navigation, rename, and a hover showing the shape of the XML a rule makes</li>
+                <li><strong><a href="invisible-xml.html#builder">Invisible XML grammar builder</a></strong> - a sample
+                    input beside the grammar, and the XML it parses to beside that, parsed again as you type. Where the
+                    sample doesn't match, it's marked with what was expected; click in the sample or the result to see
+                    the matching part of the other, and the rule that made it; ambiguous parses are marked. Works with
+                    any SaxonJ edition, including Saxon-HE</li>
+                <li><strong><a href="editing.html#xml-completion">XML completion from the document</a></strong> - in
+                    an XML file without a schema, auto-completion offers the element names, attributes and values the
+                    document itself uses. In XSLT, <a href="editing-xslt.html#literal-result-elements">literal result
+                    elements</a> get the same, with XSLT instructions between them taken as if they weren't there - and,
+                    for HTML output, HTML's elements, attributes and values</li>
+                <li><strong><a href="editing-xslt.html#function-options">Options of built-in functions</a></strong> -
+                    the options map of e.g. <code>parse-json</code>, <code>serialize</code> or <code>transform</code> is
+                    checked against the options the function has, as Saxon 13 implements them, with auto-completion,
+                    hover and quick fixes</li>
+                <li><strong><a href="xspec.html#timeline">XSpec runs in the tested file's timeline</a></strong> - each
+                    run is shown in the Timeline of the stylesheet or Schematron schema the XSpec file tests, as well as
+                    the XSpec file's own</li>
+            </ul>
             <h3 id="release-2-2">Release 2.2</h3>
             <ul>
                 <li><strong><a href="schematron.html">Schematron</a></strong> - For editing, Schematron files are checked as
@@ -231,7 +256,7 @@
             </ul>
         </div>
     </main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#release-2-2">Release 2.2</a></li><li><a href="#release-2-1">Release 2.1</a></li><li><a href="#release-2-0">Release 2.0</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#release-2-3">Release 2.3</a></li><li><a href="#release-2-2">Release 2.2</a></li><li><a href="#release-2-1">Release 2.1</a></li><li><a href="#release-2-0">Release 2.0</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
 </body>

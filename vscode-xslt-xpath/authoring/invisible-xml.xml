@@ -58,6 +58,12 @@ date: day, -" ", month, -" ", year.
 					shape of the XML it makes</li>
 				<li>Unicode character classes in a set - after <code>[</code> or <code>;</code> - each with what it
 					is, e.g. <em>Nd: decimal digit</em></li>
+				<li>encoded characters, after <code>#</code> - so you needn't remember their code points: first the
+					common ones, e.g. <code>#a</code> <em>line feed</em>, <code>#9</code> <em>tab</em>,
+					<code>#a0</code> <em>no-break space</em>, the quotes, dashes and curly quotes, and zero-width
+					characters. Type a name to find any of about 2,000 named characters, e.g. <code>#degree</code> for
+					<code>#b0</code> (°) or <code>#arrow</code>; a hex code typed, e.g. <code>#a</code>, is kept when
+					you press <span class="shortcut">Enter</span></li>
 				<li>at the start of a rule, the names used but not yet defined - inserted as <code>name: .</code>
 					- and at the start of the file, the <code>ixml version</code> prolog</li>
 			</ul>
@@ -85,28 +91,64 @@ date: day, -" ", month, -" ", year.
 			<h3 id="builder">Grammar builder</h3>
 			<p>To see what a grammar does with real input, open the grammar builder: with the grammar in the editor,
 				click the <strong>Open Grammar Builder</strong> button in the editor's title bar, or run
-				<strong>Invisible XML: Open Grammar Builder</strong>. Beside the grammar, it opens a sample input -
-				a new <code>name-sample.txt</code>, or a file you choose - and beside that, the XML the sample parses
-				to. As you type in either the grammar or the sample, the sample is parsed again.</p>
+				<strong>Invisible XML: Open Grammar Builder</strong>. The grammar is shown above its input, with the
+				XML the input parses to beside them - the builder arranges the window's editors for this. As you type
+				in either the grammar or the input, the input is parsed again.</p>
+			<p>The builder's own editors are named so they can't be mistaken for files - e.g. <code>(ixml input)
+				dates</code> and <code>(ixml output) dates</code> for a grammar <code>dates.ixml</code>. The builder
+				keeps each grammar's input for you, saving it as you type, so it's there next time; to use a file's
+				text as the input, click the folder button in the input's title bar, or run <strong>Invisible XML: Load the
+				Grammar Builder's Input from a File...</strong>.</p>
 			<ul>
-				<li>When the sample doesn't match the grammar, the problem is shown in it, where the parse failed,
+				<li>When the input doesn't match the grammar, the problem is shown in it, where the parse failed,
 					with what was expected - e.g. <em>'i' isn't expected here - expected 'r' or 'y' (in month)</em>
 					for <em>Mai</em></li>
-				<li>Click in the sample to highlight the element or attribute it became in the result, and its rule
-					in the grammar - or in the result, to highlight the input it came from. Hover in the sample to see
+				<li>Click in the input to highlight the element or attribute it became in the output, and its rule
+					in the grammar - or in the output, to highlight the input it came from. Hover in the input to see
 					the path to it in the XML, e.g. <code>dates › date › @month</code></li>
-				<li>An ambiguous parse - where the sample can be parsed in more than one way - is shown as a warning
-					in the sample, where it's ambiguous; the result shows one of the parses</li>
+				<li>An ambiguous parse - where the input can be parsed in more than one way - is shown as a warning
+					in the input, at the characters the ways differ on, naming the rules that can match them - e.g.
+					<em>ambiguous - the line end can be matched by 'newline' or by 'url'</em>, when both a rule and
+					the rule using it end with a line end. Its links, in the <strong>Problems</strong> view, go to
+					where each rule can match them in the grammar, e.g. its <code>#a</code>. The output shows one of
+					the parses</li>
 			</ul>
-			<p>The sample used for a grammar is remembered; to use another, run <strong>Invisible XML: Choose the
-				Grammar Builder's Sample Input...</strong>.</p>
+			<p>Below the output, <code>(ixml reference)</code> is a cheat sheet of ixml's syntax: rules, repeats, strings,
+				encoded characters, sets and Unicode classes, marks, insertions and renaming, common patterns - e.g. for line
+				ends - and the usual causes of ambiguity. Close it if you don't need it, and the builder opens without it;
+				to show it again, click <strong>Show Syntax Reference</strong> (the book) in the title bar of the grammar
+				or input, or run <strong>Invisible XML: Show Syntax Reference</strong>.</p>
+			<h4 id="examples">Examples to start from</h4>
+			<p><strong>Invisible XML: New Grammar from Example...</strong> - also in the <strong>More Actions</strong>
+				(<strong>...</strong>) menu of a grammar's editor, and offered by <strong>Open Grammar Builder</strong>
+				when no grammar is open - opens the builder on an example grammar and its input, e.g. <code>(ixml)
+				dates</code>. Or choose <strong>New grammar...</strong>, for a grammar of lines of text to change for
+				your format. These grammars are the builder's own, kept for you as you change them; when one's ready,
+				click <strong>Save Grammar As</strong> in its editor's title bar to save it as an <code>.ixml</code> file
+				- the builder carries on with the file, and the same input. Each example shows an idea, explained in a
+				comment at its start:</p>
+			<ul>
+				<li><strong>Dates</strong> - marks: elements, attributes and hidden rules</li>
+				<li><strong>CSV</strong> - repeats with separators (<code>++</code>), line ends (<code>#a</code>) and
+					quoted fields</li>
+				<li><strong>Arithmetic</strong> - precedence, without ambiguity</li>
+				<li><strong>URL</strong> - optional parts (<code>?</code>) and sets that exclude characters
+					(<code>~</code>)</li>
+				<li><strong>Log lines</strong> - insertions (<code>+</code>): text that isn't in the input</li>
+				<li><strong>Phone numbers</strong> - Unicode classes (<code>Nd</code>), and leaving characters out of
+					the XML</li>
+				<li><strong>Time ranges</strong> - ixml 1.1 renaming: one rule, two names in the XML</li>
+				<li><strong>xdoc-md notes</strong> - a real grammar, the one the extension uses for the
+					<a href="xslt40-notes.html">documentation notes</a> of <code>xsl:note</code>: tags that continue on
+					the following lines, quoted names, and renaming together</li>
+			</ul>
 			<aside><strong>Requirements:</strong> a SaxonJ download - any edition, including Saxon-HE - set with the
 				<code>XSLT.tasks.saxonJar</code> setting. The builder uses CoffeeFilter, the parser Saxon 13 uses, from
 				the <code>lib</code> folder beside the Saxon jar. (From XSLT, <code>invisible-xml()</code> needs
 				Saxon-PE or Saxon-EE, with syntax extensions on.)</aside>
-			<p>The time to parse grows steeply with the length of the input, so a sample of more than 4,000
-				characters is parsed only when it or the grammar is saved, and a parse that takes more than 10
-				seconds is stopped. A short sample that shows each case is the most useful while writing a
+			<p>The time to parse grows steeply with the length of the input, so an input of more than 4,000
+				characters is parsed when you pause typing for 2 seconds, not after each change, and a parse that takes
+				more than 10 seconds is stopped. A short input that shows each case is the most useful while writing a
 				grammar.</p>
 
 			<h3 id="xslt">Using a grammar in XSLT</h3>
