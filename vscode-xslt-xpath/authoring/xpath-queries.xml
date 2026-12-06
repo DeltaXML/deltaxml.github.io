@@ -18,7 +18,8 @@
 
 			<aside><strong>Requirements:</strong> SaxonJ - any edition, including Saxon-HE - set with the
 				<code>XSLT.tasks.saxonJar</code> setting, and a Java runtime on the PATH. Expressions are XPath 4.0 or
-				XPath 3.1 - see <a href="#version">XPath version</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
+				XPath 3.1 - see <a href="#version">XPath version</a> - or XSLT match patterns - see
+				<a href="#patterns">XSLT match patterns</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
 
 			<h3 id="opening">Opening the query file</h3>
 			<p>In the editor of an XML file, click the search button in the editor's title bar, or run
@@ -47,9 +48,10 @@ count(//item)
 				the names of the elements and attributes in the XML file. Each expression is checked on its own.</p>
 			<h4 id="version">XPath version</h4>
 			<p>While the query file is in the editor, the status bar shows the XPath version of its expressions:
-				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it to switch between them, or run
-				<strong>XML: Switch XPath Version of Queries (3.1 / 4.0)</strong>. The version is kept for the
-				workspace.</p>
+				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it, or run <strong>XML: Choose Query Kind
+				(XPath 3.1 / 4.0, XSLT Patterns)</strong>, to choose another version - or
+				<a href="#patterns">XSLT match patterns</a>. <strong>XML: Switch XPath Version of Queries (3.1 /
+				4.0)</strong> switches the version alone. The choice is kept for the workspace.</p>
 			<p>Expressions are checked, auto-completed and run as that version:</p>
 			<ul>
 				<li><strong>XPath 4.0</strong> - with XPath 4.0's syntax and functions, e.g. <code>{ 'a': 1 }</code> or
@@ -63,6 +65,22 @@ count(//item)
 			<aside>Saxon-HE runs XPath 3.1 only. If XPath 4.0 is chosen with Saxon-HE, the status bar item shows a
 				warning, and the <strong>XPath Query</strong> output panel says the expression was run as XPath
 				3.1.</aside>
+			<h4 id="patterns">XSLT match patterns</h4>
+			<p>To try out the <code>match</code> pattern of an <code>xsl:template</code> before you write it, choose
+				<strong>XSLT 3.0 Patterns</strong> or <strong>XSLT 4.0 Patterns</strong> from the status bar item. Each
+				entry in the query file is then a pattern, and running it finds every node it matches - elements,
+				attributes, text, comments, processing instructions or the document node - in document order.</p>
+			<code class="block">order[@status = 'late']
+
+item[@qty > 10] | item[not(@qty)]
+
+order/text()</code>
+			<p>A pattern can't use what an XSLT pattern can't, such as a function call other than those patterns
+				allow. Saxon reports these, e.g. <code>XTSE0340</code>, in the Problems view. XSLT 3.0 patterns use XPath
+				3.1, and XSLT 4.0 patterns use XPath 4.0, which needs Saxon-PE or Saxon-EE.</p>
+			<aside>As with expressions, a name without a prefix matches an element in the root element's default
+				namespace (see <a href="#namespaces">Namespaces</a>). In a stylesheet, the same pattern matches it only
+				with <code>xpath-default-namespace</code> set to that namespace.</aside>
 			<h4 id="namespaces">Namespaces</h4>
 			<p>The namespaces declared on the XML file's root element can be used without declaring them:</p>
 			<ul>
@@ -76,7 +94,8 @@ count(//item)
 				expression with a <code>declare namespace</code> line:</p>
 			<code class="block">declare namespace svg = "http://www.w3.org/2000/svg";
 //svg:rect</code>
-			<p>A declaration applies only to its own expression.</p>
+			<p>A declaration applies only to its own expression - and to those <a href="#chaining">indented under
+				it</a>.</p>
 			<h4 id="locations">Inserting the location of a node</h4>
 			<p>To start from a node in the XML file, put the cursor on it - on an element or an attribute - and press
 				<span class="shortcut">⌥G</span> / <span class="shortcut">Alt+G</span>
@@ -99,6 +118,32 @@ count(//item)
 				expression's line.</aside>
 			<p>If Saxon reports an error, such as a syntax error, it's shown in the Problems view, at the place in the
 				expression where Saxon found it.</p>
+
+			<h3 id="chaining">Running on the results of another expression</h3>
+			<p>Indent an expression under another to run it on that one's results, not on the whole file. Indent
+				another under it to go further:</p>
+			<code class="block">//order[@status = 'late']
+
+  item[@qty > 10]
+
+    @sku</code>
+			<p>The <strong>▶ Run</strong> of an indented expression names the expression it runs on, such as
+				<strong>▶ Run on results of //order[@status = 'late']</strong>. Running it runs the expressions it's
+				indented under first, in turn. An expression is under the nearest expression before it that's
+				indented less. Indent each one more than the one it's under, and it doesn't matter by how much.</p>
+			<ul>
+				<li><strong>XPath expressions</strong> - each item of the results is the context item of the indented
+					expression, in turn, and what it finds for each is put together. Nodes are in document order,
+					each once, as <code>/</code> gives them. So <code>item[@qty > 10]</code> above finds the items of
+					late orders.</li>
+				<li><strong>XSLT match patterns</strong> - the indented pattern finds the nodes it matches within the
+					results: in them, at any depth, and the results themselves. This is like a template rule for
+					nodes within those an outer rule matched.</li>
+			</ul>
+			<p>Auto-completion in an indented expression offers names in that context: for XPath, the children and
+				attributes of the elements found by the expressions above, and for patterns, any element within
+				them.</p>
+			<p>If an expression it's indented under has an error, Saxon's error is shown at that expression.</p>
 
 			<h3 id="results">Results</h3>
 			<p>After each expression run, its result is shown in brief, at the end of its last line:</p>
