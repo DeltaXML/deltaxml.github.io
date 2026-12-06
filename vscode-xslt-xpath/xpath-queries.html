@@ -246,7 +246,9 @@ order/text()</code>
 			<p>The <strong>▶ Run</strong> of an indented expression names the expression it runs on, such as
 				<strong>▶ Run on results of //order[@status = 'late']</strong>. Running it runs the expressions it's
 				indented under first, in turn. An expression is under the nearest expression before it that's
-				indented less. Indent each one more than the one it's under, and it doesn't matter by how much.</p>
+				indented less. Indent each one more than the one it's under, and it doesn't matter by how much.
+				Enter keeps an expression's indentation, and its next lines are indented from it - as is each expression
+				when the query file is formatted.</p>
 			<ul>
 				<li><strong>XPath expressions</strong> - each item of the results is the context item of the indented
 					expression, in turn, and what it finds for each is put together. Nodes are in document order,
