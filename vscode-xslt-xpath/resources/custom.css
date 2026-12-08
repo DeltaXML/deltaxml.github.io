@@ -734,6 +734,166 @@ body .feature-card li.notable::marker {
     overflow: visible;
     padding: 10px 16px 40px;
   }
+
+  .search,
+  .nav-footer {
+    margin-right: 0;
+  }
+}
+
+/* the date of a release, below its heading in What's New */
+.release-date {
+  margin: -6px 0 10px;
+  color: #6b6b6b;
+  font-size: 13px;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .release-date {
+    color: #9a9a9a;
+  }
+}
+
+/* text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* phones, with scripts: the nav is hidden behind a bar that shows the current page - its button shows the nav as a
+   panel below the bar, over the content (nav-toggle.js). The bar stays at the top of the screen as the page scrolls.
+   Without scripts there's no 'js' class, and the nav is above the content, as above */
+.nav-bar {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .js .nav-bar {
+    display: block;
+    clear: both;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: #3b495b;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    line-height: 20px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .nav-toggle:hover,
+  .nav-toggle:focus {
+    background: none;
+    color: #fff;
+  }
+
+  /* not on touch screens, where a tapped button would keep its hover colour */
+  @media (hover: hover) {
+    .nav-toggle:hover {
+      color: #aaeaaa;
+    }
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid #00b2fe;
+    outline-offset: -2px;
+  }
+
+  .nav-bar-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* three lines, or a cross when the nav is shown */
+  .nav-toggle-icon {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.15s;
+  }
+
+  .nav-toggle-icon::before {
+    top: -6px;
+  }
+
+  .nav-toggle-icon::after {
+    top: 6px;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    background: transparent;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .js nav {
+    display: none;
+    border-bottom: none;
+  }
+
+  /* the top is set by nav-toggle.js: the bottom of the bar */
+  .js nav.open {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 59;
+    padding: 16px 16px 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+  }
+
+  /* the page behind the panel doesn't scroll */
+  body.nav-open {
+    overflow: hidden;
+  }
+}
+
+@media only screen and (max-width: 768px) and (prefers-color-scheme: dark) {
+  .js nav.open {
+    background: #333;
+  }
 }
 
 /* printing, e.g. to PDF: the page's content only - in light colours, whatever the colour scheme, and flowing over

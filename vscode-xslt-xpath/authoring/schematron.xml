@@ -294,6 +294,13 @@
 					context matches it, so a rule with the same context as an earlier one, or one for elements after a
 					rule for every element, e.g. <code>context="*"</code>, is reported - not in a group, where every
 					matching rule is used</li>
+				<li><strong>Rule contexts with an XQuery binding</strong> - with <code>queryBinding="xquery31"</code>
+					(ISO Schematron 2025, e.g. for XQS), a rule's context is an XQuery expression evaluated from the
+					document node, not an XSLT pattern: <code>context="foo"</code> selects only a root
+					<code>foo</code> element, where with an XSLT binding it matches every <code>foo</code>. A context
+					that starts with a relative step - a name, <code>*</code>, <code>@</code> or a kind test such as
+					<code>text()</code> - is shown as information, with a quick fix that inserts <code>//</code>, which
+					means the same with either binding</li>
 				<li><strong>Required attributes</strong> - an element without an attribute ISO Schematron requires is
 					reported, with a quick fix that adds it: an error where SchXslt2 fails without it, e.g. a rule's
 					<code>context</code>, an assertion's <code>test</code> or <code>sch:ns</code>'s <code>uri</code>, and a

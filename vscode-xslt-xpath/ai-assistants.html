@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>AI for XSLT and XPath: Copilot and Claude Code in VS Code</title>
-	<meta name="description" content="AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="AI for XSLT and XPath: Copilot and Claude Code in VS Code"><meta property="og:description" content="AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI for XSLT and XPath: Copilot and Claude Code in VS Code","description":"AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension.","url":"https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="AI for XSLT and XPath: Copilot and Claude Code in VS Code"><meta property="og:description" content="AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI for XSLT and XPath: Copilot and Claude Code in VS Code","description":"AI coding assistants in Visual Studio Code - such as GitHub Copilot or Claude Code - can make good use of the XSLT/XPath extension.","url":"https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/ai-assistants.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Tools › AI Assistants</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -153,7 +166,17 @@
 							checked with its imports, includes and packages - whether or not it's open. Optionally, only those of a severity or
 							worse. A module that another stylesheet imports or includes is checked with that top-level
 							stylesheet's declarations too, as in the editor: the one found for it in the workspace, or one the
-							assistant gives - for example, a stylesheet outside the workspace.</td>
+							assistant gives - for example, a stylesheet outside the workspace.
+							<br>Also an XML file - <code>.xml</code>, or another file VS Code opens as XML, such as <code>.xsd</code>:
+							its well-formedness and, when <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">Red Hat's
+							XML extension</a> is installed, its validation against the schema or DTD associated with it, e.g. by
+							<code>xsi:schemaLocation</code>, a DOCTYPE or an <code>xml-model</code> processing instruction. Red Hat's problems
+							are marked as its, and a problem both report is given once. The result says what the file was checked with - for
+							example, that no schema is associated with it. A file outside the workspace folders that has changed since VS Code
+							opened it is checked for well-formedness only, as VS Code doesn't reload it, so Red Hat's problems would be for
+							the older version.
+							<br>Also an <a href="invisible-xml.html">Invisible XML</a> grammar (<code>.ixml</code>): its syntax,
+							and rules used but not defined, defined twice or unused, as its editor shows them.</td>
 					</tr>
 					<tr>
 						<td><code class="title">lint_files</code></td>
@@ -364,7 +387,11 @@
 				assistant how to use the tools above together:</p>
 			<ul>
 				<li><code class="title">xslt-xpath</code>, for writing XSLT and XPath: find the XSLT version and never raise it, and look up what a
-					module already declares before writing a second copy of a function (<code>list_declarations</code>); try an XPath
+					module already declares before writing a second copy of a function (<code>list_declarations</code>); summarize an XML
+					file before writing XSLT for it - its source, a lookup file or its expected output - rather than reading it, which for
+					a large file may not be possible: with <code>evaluate_xpath</code>, a line for each element name, with how many
+					there are, the elements they're in, their attributes and whether they have text, and the namespaces the file uses -
+					then, where it matters, the values of an attribute with how often each occurs; try an XPath
 					expression on the stylesheet's source XML (<code>evaluate_xpath</code>) - including how it differs from a
 					stylesheet's: the default namespace, and the <code>map</code>, <code>array</code> and <code>math</code> prefixes a
 					stylesheet has to declare; check each change with <code>lint_file</code>, read warnings that come from imports it
@@ -471,6 +498,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#problems">Fixing problems</a></li><li><a href="#mcp">The MCP server</a><ul><li><a href="#mcp-copilot">GitHub Copilot</a></li><li><a href="#mcp-claude-code">Claude Code</a></li><li><a href="#mcp-skill">Skills</a></li><li><a href="#mcp-security">Security</a></li></ul></li><li><a href="#notes">Documentation notes</a></li><li><a href="#debugging">Debugging output</a></li><li><a href="#running">Running XSLT</a></li><li><a href="#agents-window">The Agents window</a></li><li><a href="#limitations">Current limitations</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

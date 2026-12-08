@@ -50,7 +50,17 @@
 							checked with its imports, includes and packages - whether or not it's open. Optionally, only those of a severity or
 							worse. A module that another stylesheet imports or includes is checked with that top-level
 							stylesheet's declarations too, as in the editor: the one found for it in the workspace, or one the
-							assistant gives - for example, a stylesheet outside the workspace.</td>
+							assistant gives - for example, a stylesheet outside the workspace.
+							<br/>Also an XML file - <code>.xml</code>, or another file VS Code opens as XML, such as <code>.xsd</code>:
+							its well-formedness and, when <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">Red Hat's
+							XML extension</a> is installed, its validation against the schema or DTD associated with it, e.g. by
+							<code>xsi:schemaLocation</code>, a DOCTYPE or an <code>xml-model</code> processing instruction. Red Hat's problems
+							are marked as its, and a problem both report is given once. The result says what the file was checked with - for
+							example, that no schema is associated with it. A file outside the workspace folders that has changed since VS Code
+							opened it is checked for well-formedness only, as VS Code doesn't reload it, so Red Hat's problems would be for
+							the older version.
+							<br/>Also an <a href="invisible-xml.html">Invisible XML</a> grammar (<code>.ixml</code>): its syntax,
+							and rules used but not defined, defined twice or unused, as its editor shows them.</td>
 					</tr>
 					<tr>
 						<td><code class="title">lint_files</code></td>
@@ -261,7 +271,11 @@
 				assistant how to use the tools above together:</p>
 			<ul>
 				<li><code class="title">xslt-xpath</code>, for writing XSLT and XPath: find the XSLT version and never raise it, and look up what a
-					module already declares before writing a second copy of a function (<code>list_declarations</code>); try an XPath
+					module already declares before writing a second copy of a function (<code>list_declarations</code>); summarize an XML
+					file before writing XSLT for it - its source, a lookup file or its expected output - rather than reading it, which for
+					a large file may not be possible: with <code>evaluate_xpath</code>, a line for each element name, with how many
+					there are, the elements they're in, their attributes and whether they have text, and the namespaces the file uses -
+					then, where it matters, the values of an attribute with how often each occurs; try an XPath
 					expression on the stylesheet's source XML (<code>evaluate_xpath</code>) - including how it differs from a
 					stylesheet's: the default namespace, and the <code>map</code>, <code>array</code> and <code>math</code> prefixes a
 					stylesheet has to declare; check each change with <code>lint_file</code>, read warnings that come from imports it

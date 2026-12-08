@@ -202,12 +202,54 @@
 			<code>return</code> or <code>satisfies</code> within a <code>for</code>, <code>let</code>,
 			<code>some</code> or <code>every</code> expression. Short operators such as <code>and</code>,
 			<code>eq</code> and <code>div</code> are quicker to type, so aren't included.</p>
+		<p>In the options map of a built-in function, e.g. <code>serialize($doc, map { |</code>, the suggestions are the
+			function's options - see <a href="#function-options">Options of built-in functions</a>.</p>
 		<h4>Parameters for xsl:call-template</h4>
 		<p>Typing <span class="shortcut">&lt;</span> within an <code>xsl:call-template</code> suggests an
 			<code>xsl:with-param</code> for each of the called template's parameters that isn't passed yet, for
 			example <code>xsl:with-param colour</code>, which inserts the parameter name. The same applies to the
 			parameters of the enclosing <code>xsl:iterate</code> within an <code>xsl:next-iteration</code>. The
 			<code>name</code> attribute of an <code>xsl:with-param</code> also offers the parameter names.</p>
+		<h4 id="literal-result-elements">Literal Result Elements</h4>
+		<p>Auto-completion offers the names the stylesheet's literal result elements use, as in an
+			<a href="editing.html#xml-completion">XML file</a> - so the HTML or XML a stylesheet writes is quicker to add
+			to, with the names spelled as they are elsewhere. XSLT instructions are taken as if they weren't there: in
+			<code>&lt;tr&gt;&lt;xsl:for-each …&gt;&lt;td&gt;</code>, <code>td</code> is a child of <code>tr</code>.</p>
+		<ul>
+			<li><strong>Elements</strong> - after a <code>&lt;</code>, with the XSLT instructions: first the children that
+				other literal result elements with the parent's name have, with how often, e.g. <em>in tr: 2 of 2</em>, then
+				- after the instructions - every other name the stylesheet uses, the most used first, as an element's
+				children are often written in another template, e.g. a <code>td</code> in a template a <code>tr</code>
+				applies. The element is inserted with its end tag - or self-closed, if it's always empty - and with the
+				attributes its start tag always has.</li>
+			<li><strong>Attributes</strong> - in a literal result element's start tag, the attributes that others with
+				its name have, the most used first - also those an <code>xsl:attribute</code> with a literal name adds
+				within one - but not XSLT attributes, e.g. <code>xsl:use-attribute-sets</code>.</li>
+			<li><strong>Attribute values</strong> - the values the attribute has elsewhere, where they repeat, e.g. a
+				<code>class</code>. Not attribute value templates, e.g. <code>title="{@t}"</code>, nor within one's
+				expression.</li>
+		</ul>
+		<p>The names come from the stylesheet in the editor, not from the modules it includes or imports. Elements at the
+			top level that aren't XSLT, e.g. a lookup table, and the content of <code>xsl:note</code> are left out.</p>
+		<p><strong>HTML output</strong> - within an HTML literal result element, e.g. a <code>div</code> or a
+			<code>tr</code>, in a stylesheet whose output is HTML - by <code>xsl:output</code> with <code>method="html"</code>
+			or <code>"xhtml"</code>, or an <code>html-version</code>, or literal result elements in the XHTML namespace, or an
+			<code>html</code> or <code>body</code> element - HTML's own names are offered too, after those the stylesheet
+			uses, with descriptions and links to MDN:</p>
+		<ul>
+			<li><strong>Elements</strong> - those HTML allows in the parent: only <code>li</code> in a <code>ul</code>,
+				<code>td</code> and <code>th</code> in a <code>tr</code>, or <code>option</code> in a <code>select</code>,
+				and only phrasing elements, e.g. <code>em</code> or <code>a</code>, in a <code>p</code> or a
+				<code>span</code> - and elsewhere none that belong only in the <code>head</code> or in a particular parent.
+				An empty element, e.g. <code>br</code>, is inserted self-closed: the serializer writes it as HTML.</li>
+			<li><strong>Attributes</strong> - the element's, then the global attributes, e.g. <code>class</code> and
+				<code>id</code> - not event handlers such as <code>onclick</code>.</li>
+			<li><strong>Attribute values</strong> - those HTML has for the attribute, e.g. for <code>input</code>'s
+				<code>type</code>; a boolean attribute, e.g. <code>checked</code>, has its name as its value.</li>
+		</ul>
+		<p>Directly in a template, with no HTML element around the <code>&lt;</code>, and where the output isn't HTML -
+			e.g. DocBook, which also has a <code>table</code> and a <code>title</code> - HTML's names aren't offered.
+			The HTML data is VS Code's own, from <a href="https://github.com/microsoft/vscode-custom-data">vscode-custom-data</a>.</p>
 		<h4>XSLT Instruction Snippets</h4>
 		<p>In an empty file, the <code>xsl:stylesheet</code> and <code>xsl:package</code> suggestions insert a
 			boilerplate stylesheet complete with namespace declarations, including one for your own functions - an
@@ -435,6 +477,38 @@
 		</ul>
 		<p>Other stylesheets before 4.0 are run without the syntax extensions by default, so they keep XSLT 3.0's
 			rule.</p>
+		<h4 id="function-options">Options of built-in functions</h4>
+		<p>Several built-in functions take a map of options, e.g. <code>parse-json($json, map { 'liberal': true() })</code>.
+			Where the options argument is a map constructor, its keys and values are checked against the options the function has,
+			as Saxon 13 implements them - which in places differ from the XPath 4.0 drafts:</p>
+		<ul>
+			<li>XPath 3.1: <code>parse-json</code>, <code>json-doc</code>, <code>json-to-xml</code>, <code>xml-to-json</code>,
+				<code>serialize</code>, <code>transform</code>, <code>load-xquery-module</code> and <code>map:merge</code></li>
+			<li>XPath and XSLT 4.0: <code>map:build</code>, <code>deep-equal</code>, <code>doc</code>, <code>doc-available</code>,
+				<code>parse-xml</code>, <code>parse-xml-fragment</code>, <code>unparsed-text</code>,
+				<code>unparsed-text-available</code>, <code>unparsed-text-lines</code>, <code>path</code> and
+				<code>apply-templates</code></li>
+		</ul>
+		<p>The linter reports:</p>
+		<ul>
+			<li><strong>An option the function doesn't have</strong>, e.g. <code>'liberall'</code> - with quick fixes for the closest
+				options. Saxon ignores it, unless the stylesheet is run with its syntax extensions - for XSLT 4.0, or when it uses
+				item types - when it raises XPTY0004: so it's a warning, or an error where the syntax extensions are on. A key that
+				isn't a string, e.g. a QName for one of Saxon's own serialization parameters, isn't checked.</li>
+			<li><strong>A value of the wrong type</strong>, e.g. <code>'indent': 'yes'</code> rather than <code>true()</code>,
+				<code>'initial-template': 'main'</code> rather than <code>QName('', 'main')</code> - a string isn't converted to a
+				QName - or <code>'standalone': 'omit'</code> rather than <code>()</code>.</li>
+			<li><strong>A value that isn't allowed</strong>, e.g. <code>'duplicates': 'retain'</code> for <code>parse-json</code>
+				(only <code>json-to-xml</code> allows it), or the serialization method <code>'csv'</code>.</li>
+		</ul>
+		<p>The serialization parameters of <code>transform</code>'s <code>serialization-params</code> are checked as
+			<code>serialize</code>'s options. Auto-completion within the map offers the options not yet used, with the values of
+			an option that has a fixed set of them, or <code>true()</code> and <code>false()</code>; hover over an option shows
+			its type, purpose and default, and whether it's XPath 4.0 or a Saxon extension.</p>
+		<p><code>system-property()</code>: auto-completion of the property names in the XSLT namespace, e.g.
+			<code>xsl:supports-streaming</code>, with the stylesheet's prefix for it, and hover for each. A name in the XSLT
+			namespace that isn't a system property, e.g. <code>'xsl:verson'</code>, is reported as a warning, as the function
+			returns an empty string for it.</p>
 		<h4>Unused Variables</h4>
 		<p>The linter detects unused variables and parameters declared in either XSLT or XPath expressions. These are highlighted by being 'grayed out' in
 			the editor. Global variables are shown as unused if they are not referenced in the current file, the 'unused' state is not affected by

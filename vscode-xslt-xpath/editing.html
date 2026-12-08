@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>XML Editing in VS Code for XSLT Developers</title>
-	<meta name="description" content="XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/editing.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XML Editing in VS Code for XSLT Developers"><meta property="og:description" content="XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/editing.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XML Editing in VS Code for XSLT Developers","description":"XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here.","url":"https://deltaxml.github.io/vscode-xslt-xpath/editing.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/editing.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/editing.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XML Editing in VS Code for XSLT Developers"><meta property="og:description" content="XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/editing.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XML Editing in VS Code for XSLT Developers","description":"XSLT developers benefit from a set of XML editing features that are also available for any XML file. These general purpose features are described here.","url":"https://deltaxml.github.io/vscode-xslt-xpath/editing.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/editing.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Editing › Editing XML</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -134,27 +147,49 @@
 			<h4 id="auto-tag-close">Auto tag-close</h4>
 			<p>Element tags are auto-closed when typing <code>&lt;/</code> when an element is unclosed.
 				<i>Note that this feature is only enabled when the VS Code user-setting <em>Format on Type</em> is set (indentation is fixed at the same time).</i></p>
-			<h3 id="auto-completion">Auto-Completion</h3>
-			<p>Outside of the auto-complete (IntelliSense) features for XSLT and XPath, a small set of snippets for general purpose XML elements is accessible
-			from the auto-completion list:</p>
-			<img src="resources/suggestions.png" class="scale-with-grid">
-			<p>After a <code>&lt;</code> within an element, press <span class="shortcut">⌃Space</span> for the tag snippets - in an
-				XML file, typing <code>&lt;</code> doesn't open the list. Each inserts an element with a placeholder for its name,
-				which is used for both the start and end tags:</p>
+			<h3 id="xml-completion">Auto-Completion</h3>
+			<p>In an XML file without a schema, auto-completion offers the names the document itself uses - so a file of data,
+				test data or a sample source is quicker to extend, with the names spelled as they are elsewhere:</p>
 			<ul>
-				<li><code>block-start-end-tag</code> - start and end tags on separate lines, with the cursor on the indented line between them</li>
-				<li><code>inline-start-end-tag</code> - start and end tags on the same line, with a placeholder for the text between them</li>
-				<li><code>self-closed-tag</code> - a self-closed element</li>
+				<li><strong>Elements</strong> - after a <code>&lt;</code>, the child elements that other elements with the
+					parent's name have, in the order they first appear, with how often, e.g. <em>in order: 2 of 3</em>. The element is
+					inserted with its end tag - or self-closed, if it's always empty - and with the attributes it always has, as
+					placeholders. Within an element whose name has no children elsewhere, e.g. a new one, all the document's element
+					names are offered.</li>
+				<li><strong>Attributes</strong> - in a start tag, the attributes that other elements with its name have, the most used
+					first, and <code>xml:lang</code>, <code>xml:space</code> and <code>xml:base</code>. On the root element,
+					<code>xmlns:xsi</code> for the XML Schema instance namespace - and once it's declared,
+					<code>xsi:schemaLocation</code>, <code>xsi:noNamespaceSchemaLocation</code>, <code>xsi:type</code> and
+					<code>xsi:nil</code>.</li>
+				<li><strong>Attribute values</strong> - the values the attribute has on other elements with the name, the most used
+					first, where they repeat - not where each is different, as for an id.</li>
 			</ul>
-			<p>Each has a <code>-with</code> variant, such as <code>block-start-end-tag-with</code>, that also inserts an attribute.
-				Before the root element of a file, the <code>XML Root Element Snippet</code> inserts an XML declaration and a root element
-				with an attribute and a child element.</p>
-			<p>
-				With the cursor in the element start tag where you wish to add the attribute, press <span class="shortcut">⌃Space</span>
-				and select <code>attribute</code> to insert the code snippet:
-			</p>
-			<code class="block"><strong>name</strong>="<strong>value</strong>"</code>
-			<p>Edit the <code>name</code> and then press <span class="shortcut">Tab</span> to edit the <code>value</code>.</p>
+			<p>Typing <code>&lt;</code> opens the list where there are names to offer, and choosing an attribute opens the list
+				of its values. Nothing is offered in text, a comment or an end tag.</p>
+			<p>In an XSLT stylesheet, literal result elements are completed in the same way - see
+				<a href="editing-xslt.html#literal-result-elements">Literal Result Elements</a>.</p>
+			<h4 id="xml-markup-completion">Comments, CDATA Sections and Processing Instructions</h4>
+			<ul>
+				<li><strong><code>&lt;!</code></strong> - an XML comment, and within the root element a CDATA section.</li>
+				<li><strong><code>&lt;?</code></strong> - a processing instruction, with or without a value. Before the root
+					element, also an <code>xml-model</code> processing instruction associating a Schematron schema, as
+					<a href="schematron.html#validating">Schematron: Validate</a> reads it - unless the file has one already -
+					and at the very start of the file, the XML declaration.</li>
+			</ul>
+			<h4 id="large-files">Large files</h4>
+			<p>The names are read from the whole document - about 50ms a megabyte. For a document over 500KB, the names read
+				a moment ago are used while you type, and read again after a pause of a few seconds; a document over 5MB isn't
+				read for names.</p>
+			<h4 id="with-red-hat-s-xml-extension">With Red Hat's XML extension</h4>
+			<p>With
+				<a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">Red Hat's XML extension</a>
+				installed, a file with a schema or DTD - associated by <code>xsi:schemaLocation</code>,
+				<code>xsi:noNamespaceSchemaLocation</code>, an <code>xml-model</code> processing instruction, a DOCTYPE, or the
+				<code>xml.fileAssociations</code> setting - has its element and attribute names from the schema, from Red Hat's
+				extension, so this extension doesn't offer the document's as well; Red Hat's extension also offers the
+				<code>xsi:</code> attributes, and the attribute values. A file without a schema or DTD still has the document's
+				names. Whether or not a file has a schema, the XML comment, CDATA section and XML declaration aren't
+				offered when Red Hat's extension is installed, as it offers them itself.</p>
 			<h3 id="emmet">Emmet</h3>
 			<p>Emmet can be used to insert XML snippets using a shorthand notation. Emmet should be enabled in user settings.
 				See the <a href="settings.html">Settings</a> section for an example.	
@@ -229,9 +264,10 @@
 		</div>
 		
 	</main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#xml-elements">XML Elements</a><ul><li><a href="#rename-tag">Rename Tag</a></li><li><a href="#self-close-element">Self-Close Element</a></li><li><a href="#rename-all-elements-with-selected-name">Rename all elements with selected name</a></li><li><a href="#auto-tag-close">Auto tag-close</a></li></ul></li><li><a href="#auto-completion">Auto-Completion</a></li><li><a href="#emmet">Emmet</a></li><li><a href="#well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#entities">Entities</a></li><li><a href="#xmlformatting">XML Formatting</a><ul><li><a href="#tab-on-an-empty-line">Tab on an Empty Line</a></li></ul></li><li><a href="#xml-element-selection">XML Element Selection</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#xml-elements">XML Elements</a><ul><li><a href="#rename-tag">Rename Tag</a></li><li><a href="#self-close-element">Self-Close Element</a></li><li><a href="#rename-all-elements-with-selected-name">Rename all elements with selected name</a></li><li><a href="#auto-tag-close">Auto tag-close</a></li></ul></li><li><a href="#xml-completion">Auto-Completion</a><ul><li><a href="#xml-markup-completion">Comments, CDATA Sections and Processing Instructions</a></li><li><a href="#large-files">Large files</a></li><li><a href="#with-red-hat-s-xml-extension">With Red Hat's XML extension</a></li></ul></li><li><a href="#emmet">Emmet</a></li><li><a href="#well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#entities">Entities</a></li><li><a href="#xmlformatting">XML Formatting</a><ul><li><a href="#tab-on-an-empty-line">Tab on an Empty Line</a></li></ul></li><li><a href="#xml-element-selection">XML Element Selection</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

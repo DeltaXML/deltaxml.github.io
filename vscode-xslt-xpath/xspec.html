@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>XSLT Testing with XSpec in VS Code</title>
-	<meta name="description" content="Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/xspec.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XSLT Testing with XSpec in VS Code"><meta property="og:description" content="Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/xspec.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XSLT Testing with XSpec in VS Code","description":"Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times.","url":"https://deltaxml.github.io/vscode-xslt-xpath/xspec.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/xspec.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/xspec.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XSLT Testing with XSpec in VS Code"><meta property="og:description" content="Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/xspec.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XSLT Testing with XSpec in VS Code","description":"Run and debug XSpec tests for XSLT and Schematron in VS Code: Test Explorer, breakpoints in tests, coverage in the editor margin, and test times.","url":"https://deltaxml.github.io/vscode-xslt-xpath/xspec.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/xspec.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Running and Debugging › XSpec Tests</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -353,6 +366,10 @@
 				The Timeline view for the selected XSpec file shows these timeline events, along with other events for
 				this file such as git commits. Hover over an XSpec event in the timeline to see a list of scenarios that failed.
 			</p>
+			<p>The stylesheet or Schematron schema an XSpec file tests has the run in its timeline too, with the XSpec
+				file's results and name, e.g. <strong>XSpec run: 3 passed, 1 failed</strong> <em>tests.xspec</em> -
+				one event for each XSpec file that tests it - so you can see how the tests went alongside the
+				stylesheet's own history, such as its commits and <a href="profiler.html">profiles</a>.</p>
 			<p>With <a href="#times">test times</a>, an event also shows how long the file's tests took to run, e.g.
 				<strong>tests 36.7 ms</strong> - just running the tests, not starting Java, compiling or reporting - so
 				you can see when a change made them slower. The workspace's timeline shows each run's time in all,
@@ -361,7 +378,9 @@
 				of a file's runs, use <strong>Clear Profiles and XSpec Runs from Timeline (Current File)</strong> from
 				the Timeline view's <strong>...</strong> menu or the Command Palette - or <strong>(All Files)</strong>,
 				for every XSpec file and stylesheet in the workspace. For a run of more than one XSpec file, only the
-				current file's results are removed - the run is kept for the others. Other entries, such as Git
+				current file's results are removed - the run is kept for the others. In a stylesheet's or schema's
+				timeline, these remove the results of the XSpec files that test it, which are then gone from their
+				timelines too. Other entries, such as Git
 				commits, aren't removed.</p>
 			<h3 id="schematron">Testing a Schematron</h3>
 			<p>For an XSpec file whose <code>x:description</code> has a <code>schematron</code> attribute, two steps
@@ -537,6 +556,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#creating">Creating a test</a><ul><li><a href="#test-file">A test file for a whole stylesheet or package</a></li></ul></li><li><a href="#editing">Editing XSpec files</a></li><li><a href="#stylesheet-under-test">The stylesheet under test</a></li><li><a href="#navigation">Navigating between tests and the stylesheet</a></li><li><a href="#running">Running tests</a><ul><li><a href="#times">Test times</a></li><li><a href="#timeline">XSpec Timeline</a></li></ul></li><li><a href="#schematron">Testing a Schematron</a><ul><li><a href="#schematron-generated">Creating tests from the XML context file</a></li></ul></li><li><a href="#debugging">Debugging a test</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#settings">Settings</a></li><li><a href="#task-settings">The stylesheet's task</a></li><li><a href="#legacy">Tests written for older XSpec</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

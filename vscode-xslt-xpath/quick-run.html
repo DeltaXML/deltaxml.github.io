@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>Run XSLT in VS Code with Quick Run</title>
-	<meta name="description" content="Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="Run XSLT in VS Code with Quick Run"><meta property="og:description" content="Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Run XSLT in VS Code with Quick Run","description":"Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand.","url":"https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="Run XSLT in VS Code with Quick Run"><meta property="og:description" content="Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Run XSLT in VS Code with Quick Run","description":"Quick Run is the fastest way to run an XSLT stylesheet, without first creating a task by hand.","url":"https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/quick-run.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Running and Debugging › Quick Run</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html" class="active" aria-current="page">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -411,6 +424,7 @@
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#running-a-stylesheet">Running a stylesheet</a></li><li><a href="#modules">Running a module that another stylesheet imports</a></li><li><a href="#choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#first-use-a-task-is-created-for-you">First use: a task is created for you</a><ul><li><a href="#required-parameters">Required parameters</a></li></ul></li><li><a href="#subsequent-runs">Subsequent runs</a><ul><li><a href="#edit-task">Editing the task</a></li></ul></li><li><a href="#initial-template">Starting from xsl:initial-template</a></li><li><a href="#running-from-an-xml-file">Running from an XML file</a></li><li><a href="#context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE HTML><html lang="en"><head><meta charset="UTF-8"><title>XSLT and XPath for Visual Studio Code - User Guide</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="User Guide for DeltaXignia's XSLT/XPath Editor extension for Visual Studio Code."><meta name="author" content="Philip Fearon"><meta name="robots" content="noindex"><link rel="stylesheet" href="./resources/base.css"><link rel="stylesheet" href="./resources/skeleton.css"><link rel="stylesheet" href="./resources/layout.css"><link rel="stylesheet" href="./resources/custom.css"><link rel="icon" href="resources/tiny-white-logo.png" sizes="32x32"><link rel="stylesheet" href="./resources/all-pages.css"></head><body class="all-pages"><div class="all-pages-bar"><a href="index.html">Back to the guide</a><a href="vscode-xslt-xpath-guide.pdf">Download PDF</a><button type="button" onclick="window.print()">Print or save as PDF</button></div><section class="cover"><img src="../resources/tiny-white-logo.png" alt="DeltaXignia"><h1>XSLT and XPath<br>for Visual Studio Code</h1><p class="cover-subtitle">User Guide - Release 2.2</p></section><nav class="contents"><h2>Contents</h2><ul><li class="contents-page"><a href="#index">Overview</a><ul><li><a href="#index--getting-started">Getting started</a></li><li><a href="#index--writing">Writing XSLT</a></li><li><a href="#index--reviewing">Reviewing XSLT</a></li><li><a href="#index--running">Running XSLT</a></li><li><a href="#index--debugging">Debugging XSLT and Schematron</a></li><li><a href="#index--scope">Scope</a></li><li><a href="#index--edit-xml-xslt-or-xpath">Edit XML, XSLT or XPath</a></li><li><a href="#index--run-xslt-quick-start">Run XSLT - Quick Start</a></li></ul></li><li class="contents-page"><a href="#new-release">What's New</a><ul><li><a href="#new-release--release-2-2">Release 2.2</a></li><li><a href="#new-release--release-2-1">Release 2.1</a></li><li><a href="#new-release--release-2-0">Release 2.0</a></li></ul></li><li class="contents-page"><a href="#features">Features</a><ul><li><a href="#features--languages">XSLT and XPath languages</a></li><li><a href="#features--xslt40">XSLT 4.0</a></li><li><a href="#features--editing">Editing</a></li><li><a href="#features--linter">Linter</a></li><li><a href="#features--navigation">Navigation</a></li><li><a href="#features--refactoring">Refactoring</a></li><li><a href="#features--running">Running XSLT</a></li><li><a href="#features--debugging">Debugging and Profiling</a></li><li><a href="#features--xspec">Testing with XSpec</a></li><li><a href="#features--code-documentation">Code documentation</a></li></ul></li><li class="contents-page"><a href="#vscode">Using VS Code</a><ul><li><a href="#vscode--the-user-interface">The User Interface</a></li><li><a href="#vscode--the-command-palette">The Command Palette</a></li><li><a href="#vscode--opening-workspace-files">Opening Workspace Files</a></li><li><a href="#vscode--keyboard-shortcuts">Keyboard Shortcuts</a></li><li><a href="#vscode--settings">Settings</a></li><li><a href="#vscode--install-the-xslt-xpath-extension">Install the XSLT/XPath Extension</a></li><li><a href="#vscode--color-theme-extensions">Color Theme Extensions</a></li><li><a href="#vscode--viewing-html-output">Viewing HTML Output</a></li></ul></li><li class="contents-page"><a href="#settings">Settings</a><ul><li><a href="#settings--creating">Creating User and Workspace Settings</a></li><li><a href="#settings--xslt-settings">XSLT/XPath Extension Settings</a></li><li><a href="#settings--general-settings">General Settings for XSLT</a></li></ul></li><li class="contents-group">Editing</li><li class="contents-page"><a href="#editing">Editing XML</a><ul><li><a href="#editing--xml-elements">XML Elements</a></li><li><a href="#editing--auto-completion">Auto-Completion</a></li><li><a href="#editing--emmet">Emmet</a></li><li><a href="#editing--well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#editing--entities">Entities</a></li><li><a href="#editing--xmlformatting">XML Formatting</a></li><li><a href="#editing--xml-element-selection">XML Element Selection</a></li></ul></li><li class="contents-page"><a href="#editing-xslt">Editing XSLT/XPath</a><ul><li><a href="#editing-xslt--highlighting">Syntax Highlighting</a></li><li><a href="#editing-xslt--formatting">Formatting</a></li><li><a href="#editing-xslt--folding">Folding</a></li><li><a href="#editing-xslt--inferred-imports">Imports and Top-Level Stylesheets</a></li><li><a href="#editing-xslt--intellisense">IntelliSense (Auto Complete)</a></li><li><a href="#editing-xslt--bracket-matching">Bracket Matching</a></li><li><a href="#editing-xslt--renaming">Symbol Renaming</a></li><li><a href="#editing-xslt--refactoring">Code Refactoring</a></li><li><a href="#editing-xslt--checking">XSLT Linter</a></li></ul></li><li class="contents-page"><a href="#navigation">Code Navigation</a><ul><li><a href="#navigation--file-navigation">File Navigation</a></li><li><a href="#navigation--xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</a></li><li><a href="#navigation--outline-view">Outline View</a></li><li><a href="#navigation--peek-goto-definition">Peek/Go to Definition</a></li><li><a href="#navigation--goto-peek-references-find-all-references">Go to (Peek) References/Find All References</a></li><li><a href="#navigation--call-hierarchy">Call Hierarchy</a></li><li><a href="#navigation--goto-symbol">Go to Symbol</a></li><li><a href="#navigation--find-nodes-with-xpath">Find Nodes with XPath</a></li><li><a href="#navigation--xslt-imports-view">XSLT Imports View</a></li></ul></li><li class="contents-page"><a href="#refactoring-xslt">Refactoring</a><ul><li><a href="#refactoring-xslt--intro">Introduction</a></li><li><a href="#refactoring-xslt--example">A Sample Refactor</a></li><li><a href="#refactoring-xslt--restrictions">Known Restrictions</a></li><li><a href="#refactoring-xslt--context-properties">Context Properties</a></li></ul></li><li class="contents-page"><a href="#xml-catalogs">XML Catalogs</a><ul><li><a href="#xml-catalogs--setup">Setting up a catalog</a></li><li><a href="#xml-catalogs--catalog-files">Catalog files</a></li><li><a href="#xml-catalogs--editing">In the editor</a></li><li><a href="#xml-catalogs--running">Running stylesheets with the catalog</a></li><li><a href="#xml-catalogs--limitations">Limitations</a></li><li><a href="#xml-catalogs--demo">Catalog demo</a></li></ul></li><li class="contents-page"><a href="#xslt-packages">XSLT Packages</a><ul><li><a href="#xslt-packages--workspace-packages">Packages in the workspace</a></li><li><a href="#xslt-packages--setting">Packages outside the workspace</a></li><li><a href="#xslt-packages--versions">Which version is used</a></li><li><a href="#xslt-packages--visibility">What a stylesheet can use from a package</a></li><li><a href="#xslt-packages--overriding">Overriding package components</a></li><li><a href="#xslt-packages--package-problems">Problems with xsl:accept and xsl:override</a></li><li><a href="#xslt-packages--declared-modes">Declared modes</a></li><li><a href="#xslt-packages--hover">Hover help</a></li><li><a href="#xslt-packages--converting">Converting a library to a package</a></li><li><a href="#xslt-packages--running">Running and debugging</a></li><li><a href="#xslt-packages--not-found">A package that isn't found</a></li><li><a href="#xslt-packages--completion">Auto-completion</a></li><li><a href="#xslt-packages--navigation">Navigating to a package</a></li><li><a href="#xslt-packages--override-navigation">Navigating between overrides</a></li></ul></li><li class="contents-page"><a href="#schematron">Schematron</a><ul><li><a href="#schematron--validating">Validating an XML file</a></li><li><a href="#schematron--debugging">Debugging a schema</a></li><li><a href="#schematron--profiling">Profiling a schema</a></li><li><a href="#schematron--editing">Editing</a></li><li><a href="#schematron--navigation">Navigation</a></li><li><a href="#schematron--hover">Hover help</a></li><li><a href="#schematron--checks">Checks</a></li><li><a href="#schematron--xslt">XSLT in a schema</a></li><li><a href="#schematron--text-value-templates">Text value templates in messages</a></li><li><a href="#schematron--pipeline">Using a schema in a pipeline</a></li></ul></li><li class="contents-group">Running and Debugging</li><li class="contents-page"><a href="#quick-run">Quick Run</a><ul><li><a href="#quick-run--running-a-stylesheet">Running a stylesheet</a></li><li><a href="#quick-run--modules">Running a module that another stylesheet imports</a></li><li><a href="#quick-run--choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#quick-run--first-use-a-task-is-created-for-you">First use: a task is created for you</a></li><li><a href="#quick-run--subsequent-runs">Subsequent runs</a></li><li><a href="#quick-run--initial-template">Starting from xsl:initial-template</a></li><li><a href="#quick-run--running-from-an-xml-file">Running from an XML file</a></li><li><a href="#quick-run--context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#quick-run--the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></li><li class="contents-page"><a href="#run-xslt">Tasks</a><ul><li><a href="#run-xslt--saxonj-tasks">Saxon (Java) setup</a></li><li><a href="#run-xslt--saxonjs-tasks">Saxon-JS Tasks</a></li><li><a href="#run-xslt--saxonc-tasks">SaxonC Tasks</a></li><li><a href="#run-xslt--to-configure-the-initial-task">To configure the initial task:</a></li><li><a href="#run-xslt--references">Variable References in Tasks</a></li><li><a href="#run-xslt--command-options-for-pickfile">Command Options for 'pickFile'</a></li><li><a href="#run-xslt--configuring-more-tasks">Configuring more tasks</a></li><li><a href="#run-xslt--catalogs">XML catalogs</a></li><li><a href="#run-xslt--java-extension-functions">Java extension functions</a></li><li><a href="#run-xslt--the-visual-studio-code-terminal">The Visual Studio Code terminal</a></li></ul></li><li class="contents-page"><a href="#debugger">Debugger</a><ul><li><a href="#debugger--starting">Starting a debug session</a></li><li><a href="#debugger--breakpoints">Breakpoints</a></li><li><a href="#debugger--stepping">Stepping</a></li><li><a href="#debugger--call-stack">Call stack</a></li><li><a href="#debugger--variables">Variables</a></li><li><a href="#debugger--evaluating">Watch, hover and the Debug Console</a></li><li><a href="#debugger--output">Output while debugging</a></li><li><a href="#debugger--input-nodes">From the source XML to the XSLT instruction</a></li><li><a href="#debugger--demo">Sample: stepping through XPath</a></li><li><a href="#debugger--limitations">Limitations</a></li><li><a href="#debugger--troubleshooting">Troubleshooting</a></li></ul></li><li class="contents-page"><a href="#profiler">Profiler</a><ul><li><a href="#profiler--profiling">Profiling a stylesheet</a></li><li><a href="#profiler--view">The Profile view</a></li><li><a href="#profiler--codelens">Times in the editor</a></li><li><a href="#profiler--runs">Warm-up runs</a></li><li><a href="#profiler--timeline">Earlier profiles</a></li><li><a href="#profiler--schematron">Profiling a Schematron schema</a></li><li><a href="#profiler--accuracy">What the times show</a></li></ul></li><li class="contents-page"><a href="#xspec">XSpec Tests</a><ul><li><a href="#xspec--creating">Creating a test</a></li><li><a href="#xspec--editing">Editing XSpec files</a></li><li><a href="#xspec--stylesheet-under-test">The stylesheet under test</a></li><li><a href="#xspec--navigation">Navigating between tests and the stylesheet</a></li><li><a href="#xspec--running">Running tests</a></li><li><a href="#xspec--schematron">Testing a Schematron</a></li><li><a href="#xspec--debugging">Debugging a test</a></li><li><a href="#xspec--coverage">Coverage</a></li><li><a href="#xspec--settings">Settings</a></li><li><a href="#xspec--task-settings">The stylesheet's task</a></li><li><a href="#xspec--legacy">Tests written for older XSpec</a></li></ul></li><li class="contents-page"><a href="#code-diagnostics">Print Debugging</a><ul><li><a href="#code-diagnostics--diagnosing-state-of-in-scope-xslt-variables">Diagnosing state of in-scope XSLT variables</a></li><li><a href="#code-diagnostics--xdm-trace">Tracing a value within an expression: xdm:trace()</a></li></ul></li><li class="contents-group">Tools</li><li class="contents-page"><a href="#xpath-queries">Find Nodes with XPath</a><ul><li><a href="#xpath-queries--opening">Opening the query file</a></li><li><a href="#xpath-queries--writing">Writing expressions</a></li><li><a href="#xpath-queries--running">Running an expression</a></li><li><a href="#xpath-queries--results">Results</a></li><li><a href="#xpath-queries--switching">Switching between XML files</a></li><li><a href="#xpath-queries--limitations">Limitations</a></li></ul></li><li class="contents-page"><a href="#xpath-notebook">XPath Notebooks</a><ul><li><a href="#xpath-notebook--why-use-an-xpath-notebook">Why use an XPath Notebook?</a></li><li><a href="#xpath-notebook--quick-start">Quick Start</a></li></ul></li><li class="contents-page"><a href="#ai-assistants">AI Assistants</a><ul><li><a href="#ai-assistants--problems">Fixing problems</a></li><li><a href="#ai-assistants--mcp">The MCP server</a></li><li><a href="#ai-assistants--notes">Documentation notes</a></li><li><a href="#ai-assistants--debugging">Debugging output</a></li><li><a href="#ai-assistants--running">Running XSLT</a></li><li><a href="#ai-assistants--agents-window">The Agents window</a></li><li><a href="#ai-assistants--limitations">Current limitations</a></li></ul></li><li class="contents-group">XSLT Language</li><li class="contents-page"><a href="#xslt30">XSLT 3.0</a><ul><li><a href="#xslt30--learning-xslt-3-0">Learning XSLT 3.0</a></li><li><a href="#xslt30--supporting-xslt-processors">Supporting XSLT Processors</a></li></ul></li><li class="contents-page"><a href="#xslt40">XSLT 4.0</a><ul><li><a href="#xslt40--editing-xslt-4-0">Editing XSLT 4.0</a></li><li><a href="#xslt40--running-xslt-4-0">Running XSLT 4.0</a></li><li><a href="#xslt40--other-editors-for-xslt-4-0">Other Editors for XSLT 4.0</a></li></ul></li><li class="contents-page"><a href="#xslt40-records">Records and Enums</a><ul><li><a href="#xslt40-records--declaring">Declaring types</a></li><li><a href="#xslt40-records--building-records">Building records</a></li><li><a href="#xslt40-records--using-records">Using records</a></li><li><a href="#xslt40-records--record-refactoring">Refactoring: Extract record type</a></li><li><a href="#xslt40-records--enums">Enumeration types</a></li></ul></li><li class="contents-page"><a href="#xslt40-jnodes">JSON and JNodes</a><ul><li><a href="#xslt40-jnodes--navigating">Navigating JSON with JNodes</a></li><li><a href="#xslt40-jnodes--typed-jnodes">JNodes with a record type</a></li><li><a href="#xslt40-jnodes--debugging">Debugging: xdm:debug() shows JNode paths</a></li><li><a href="#xslt40-jnodes--limits">Things to know about JNodes and record types in Saxon 13</a></li><li><a href="#xslt40-jnodes--sample">Sample: JSON Schema to record types</a></li></ul></li><li class="contents-page"><a href="#xslt40-notes">Code Documentation</a><ul><li><a href="#xslt40-notes--writing">Writing a documentation note</a></li><li><a href="#xslt40-notes--adding">Adding a note</a></li><li><a href="#xslt40-notes--where-shown">Where notes are shown</a></li><li><a href="#xslt40-notes--references">References to other declarations</a></li><li><a href="#xslt40-notes--module-notes">Module notes</a></li><li><a href="#xslt40-notes--xslt30">Notes in XSLT 3.0</a></li><li><a href="#xslt40-notes--highlighting">Highlighting Details</a></li><li><a href="#xslt40-notes--xml">Notes as XML</a></li><li><a href="#xslt40-notes--checks">Tag Checks</a></li></ul></li></ul></nav><article class="main doc-page" id="index"><h2 class="pageTitle">Overview</h2>
+<!DOCTYPE HTML><html lang="en"><head><meta charset="UTF-8"><title>XSLT and XPath for Visual Studio Code - User Guide</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="User Guide for DeltaXignia's XSLT/XPath Editor extension for Visual Studio Code."><meta name="author" content="Philip Fearon"><meta name="robots" content="noindex"><link rel="stylesheet" href="./resources/base.css"><link rel="stylesheet" href="./resources/skeleton.css"><link rel="stylesheet" href="./resources/layout.css"><link rel="stylesheet" href="./resources/custom.css"><link rel="icon" href="resources/tiny-white-logo.png" sizes="32x32"><link rel="stylesheet" href="./resources/all-pages.css"></head><body class="all-pages"><div class="all-pages-bar"><a href="index.html">Back to the guide</a><a href="vscode-xslt-xpath-guide.pdf">Download PDF</a><button type="button" onclick="window.print()">Print or save as PDF</button></div><section class="cover"><img src="../resources/tiny-white-logo.png" alt="DeltaXignia"><h1>XSLT and XPath<br>for Visual Studio Code</h1><p class="cover-subtitle">User Guide - Release 2.3</p></section><nav class="contents"><h2>Contents</h2><ul><li class="contents-page"><a href="#index">Overview</a><ul><li><a href="#index--getting-started">Getting started</a></li><li><a href="#index--writing">Writing XSLT</a></li><li><a href="#index--reviewing">Reviewing XSLT</a></li><li><a href="#index--running">Running XSLT</a></li><li><a href="#index--debugging">Debugging XSLT and Schematron</a></li><li><a href="#index--scope">Scope</a></li><li><a href="#index--edit-xml-xslt-or-xpath">Edit XML, XSLT or XPath</a></li><li><a href="#index--run-xslt-quick-start">Run XSLT - Quick Start</a></li></ul></li><li class="contents-page"><a href="#new-release">What's New</a><ul><li><a href="#new-release--release-2-3">Release 2.3</a></li><li><a href="#new-release--release-2-2">Release 2.2</a></li><li><a href="#new-release--release-2-1">Release 2.1</a></li><li><a href="#new-release--release-2-0">Release 2.0</a></li></ul></li><li class="contents-page"><a href="#features">Features</a><ul><li><a href="#features--languages">XSLT and XPath languages</a></li><li><a href="#features--xslt40">XSLT 4.0</a></li><li><a href="#features--editing">Editing</a></li><li><a href="#features--linter">Linter</a></li><li><a href="#features--navigation">Navigation</a></li><li><a href="#features--refactoring">Refactoring</a></li><li><a href="#features--running">Running XSLT</a></li><li><a href="#features--debugging">Debugging and Profiling</a></li><li><a href="#features--xspec">Testing with XSpec</a></li><li><a href="#features--code-documentation">Code documentation</a></li></ul></li><li class="contents-page"><a href="#vscode">Using VS Code</a><ul><li><a href="#vscode--the-user-interface">The User Interface</a></li><li><a href="#vscode--the-command-palette">The Command Palette</a></li><li><a href="#vscode--opening-workspace-files">Opening Workspace Files</a></li><li><a href="#vscode--keyboard-shortcuts">Keyboard Shortcuts</a></li><li><a href="#vscode--settings">Settings</a></li><li><a href="#vscode--install-the-xslt-xpath-extension">Install the XSLT/XPath Extension</a></li><li><a href="#vscode--color-theme-extensions">Color Theme Extensions</a></li><li><a href="#vscode--viewing-html-output">Viewing HTML Output</a></li></ul></li><li class="contents-page"><a href="#settings">Settings</a><ul><li><a href="#settings--creating">Creating User and Workspace Settings</a></li><li><a href="#settings--xslt-settings">XSLT/XPath Extension Settings</a></li><li><a href="#settings--general-settings">General Settings for XSLT</a></li></ul></li><li class="contents-group">Editing</li><li class="contents-page"><a href="#editing">Editing XML</a><ul><li><a href="#editing--xml-elements">XML Elements</a></li><li><a href="#editing--xml-completion">Auto-Completion</a></li><li><a href="#editing--emmet">Emmet</a></li><li><a href="#editing--well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#editing--entities">Entities</a></li><li><a href="#editing--xmlformatting">XML Formatting</a></li><li><a href="#editing--xml-element-selection">XML Element Selection</a></li></ul></li><li class="contents-page"><a href="#editing-xslt">Editing XSLT/XPath</a><ul><li><a href="#editing-xslt--highlighting">Syntax Highlighting</a></li><li><a href="#editing-xslt--formatting">Formatting</a></li><li><a href="#editing-xslt--folding">Folding</a></li><li><a href="#editing-xslt--inferred-imports">Imports and Top-Level Stylesheets</a></li><li><a href="#editing-xslt--intellisense">IntelliSense (Auto Complete)</a></li><li><a href="#editing-xslt--bracket-matching">Bracket Matching</a></li><li><a href="#editing-xslt--renaming">Symbol Renaming</a></li><li><a href="#editing-xslt--refactoring">Code Refactoring</a></li><li><a href="#editing-xslt--checking">XSLT Linter</a></li></ul></li><li class="contents-page"><a href="#navigation">Code Navigation</a><ul><li><a href="#navigation--file-navigation">File Navigation</a></li><li><a href="#navigation--xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</a></li><li><a href="#navigation--outline-view">Outline View</a></li><li><a href="#navigation--peek-goto-definition">Peek/Go to Definition</a></li><li><a href="#navigation--goto-peek-references-find-all-references">Go to (Peek) References/Find All References</a></li><li><a href="#navigation--call-hierarchy">Call Hierarchy</a></li><li><a href="#navigation--goto-symbol">Go to Symbol</a></li><li><a href="#navigation--find-nodes-with-xpath">Find Nodes with XPath</a></li><li><a href="#navigation--xslt-imports-view">XSLT Imports View</a></li></ul></li><li class="contents-page"><a href="#refactoring-xslt">Refactoring</a><ul><li><a href="#refactoring-xslt--intro">Introduction</a></li><li><a href="#refactoring-xslt--example">A Sample Refactor</a></li><li><a href="#refactoring-xslt--restrictions">Known Restrictions</a></li><li><a href="#refactoring-xslt--context-properties">Context Properties</a></li></ul></li><li class="contents-page"><a href="#xml-catalogs">XML Catalogs</a><ul><li><a href="#xml-catalogs--setup">Setting up a catalog</a></li><li><a href="#xml-catalogs--catalog-files">Catalog files</a></li><li><a href="#xml-catalogs--editing">In the editor</a></li><li><a href="#xml-catalogs--running">Running stylesheets with the catalog</a></li><li><a href="#xml-catalogs--limitations">Limitations</a></li><li><a href="#xml-catalogs--demo">Catalog demo</a></li></ul></li><li class="contents-page"><a href="#xslt-packages">XSLT Packages</a><ul><li><a href="#xslt-packages--workspace-packages">Packages in the workspace</a></li><li><a href="#xslt-packages--setting">Packages outside the workspace</a></li><li><a href="#xslt-packages--versions">Which version is used</a></li><li><a href="#xslt-packages--visibility">What a stylesheet can use from a package</a></li><li><a href="#xslt-packages--overriding">Overriding package components</a></li><li><a href="#xslt-packages--package-problems">Problems with xsl:accept and xsl:override</a></li><li><a href="#xslt-packages--declared-modes">Declared modes</a></li><li><a href="#xslt-packages--hover">Hover help</a></li><li><a href="#xslt-packages--converting">Converting a library to a package</a></li><li><a href="#xslt-packages--running">Running and debugging</a></li><li><a href="#xslt-packages--not-found">A package that isn't found</a></li><li><a href="#xslt-packages--completion">Auto-completion</a></li><li><a href="#xslt-packages--navigation">Navigating to a package</a></li><li><a href="#xslt-packages--override-navigation">Navigating between overrides</a></li></ul></li><li class="contents-page"><a href="#schematron">Schematron</a><ul><li><a href="#schematron--validating">Validating an XML file</a></li><li><a href="#schematron--debugging">Debugging a schema</a></li><li><a href="#schematron--profiling">Profiling a schema</a></li><li><a href="#schematron--editing">Editing</a></li><li><a href="#schematron--navigation">Navigation</a></li><li><a href="#schematron--hover">Hover help</a></li><li><a href="#schematron--checks">Checks</a></li><li><a href="#schematron--xslt">XSLT in a schema</a></li><li><a href="#schematron--text-value-templates">Text value templates in messages</a></li><li><a href="#schematron--pipeline">Using a schema in a pipeline</a></li></ul></li><li class="contents-page"><a href="#invisible-xml">Invisible XML</a><ul><li><a href="#invisible-xml--highlighting">Syntax highlighting</a></li><li><a href="#invisible-xml--problems">Problems</a></li><li><a href="#invisible-xml--editing">Editing</a></li><li><a href="#invisible-xml--navigation">Navigation</a></li><li><a href="#invisible-xml--builder">Grammar builder</a></li><li><a href="#invisible-xml--xslt">Using a grammar in XSLT</a></li></ul></li><li class="contents-group">Running and Debugging</li><li class="contents-page"><a href="#quick-run">Quick Run</a><ul><li><a href="#quick-run--running-a-stylesheet">Running a stylesheet</a></li><li><a href="#quick-run--modules">Running a module that another stylesheet imports</a></li><li><a href="#quick-run--choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#quick-run--first-use-a-task-is-created-for-you">First use: a task is created for you</a></li><li><a href="#quick-run--subsequent-runs">Subsequent runs</a></li><li><a href="#quick-run--initial-template">Starting from xsl:initial-template</a></li><li><a href="#quick-run--running-from-an-xml-file">Running from an XML file</a></li><li><a href="#quick-run--context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#quick-run--the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></li><li class="contents-page"><a href="#run-xslt">Tasks</a><ul><li><a href="#run-xslt--saxonj-tasks">Saxon (Java) setup</a></li><li><a href="#run-xslt--saxonjs-tasks">Saxon-JS Tasks</a></li><li><a href="#run-xslt--saxonc-tasks">SaxonC Tasks</a></li><li><a href="#run-xslt--to-configure-the-initial-task">To configure the initial task:</a></li><li><a href="#run-xslt--references">Variable References in Tasks</a></li><li><a href="#run-xslt--command-options-for-pickfile">Command Options for 'pickFile'</a></li><li><a href="#run-xslt--configuring-more-tasks">Configuring more tasks</a></li><li><a href="#run-xslt--catalogs">XML catalogs</a></li><li><a href="#run-xslt--java-extension-functions">Java extension functions</a></li><li><a href="#run-xslt--the-visual-studio-code-terminal">The Visual Studio Code terminal</a></li></ul></li><li class="contents-page"><a href="#debugger">Debugger</a><ul><li><a href="#debugger--starting">Starting a debug session</a></li><li><a href="#debugger--breakpoints">Breakpoints</a></li><li><a href="#debugger--stepping">Stepping</a></li><li><a href="#debugger--call-stack">Call stack</a></li><li><a href="#debugger--variables">Variables</a></li><li><a href="#debugger--evaluating">Watch, hover and the Debug Console</a></li><li><a href="#debugger--output">Output while debugging</a></li><li><a href="#debugger--input-nodes">From the source XML to the XSLT instruction</a></li><li><a href="#debugger--demo">Sample: stepping through XPath</a></li><li><a href="#debugger--limitations">Limitations</a></li><li><a href="#debugger--troubleshooting">Troubleshooting</a></li></ul></li><li class="contents-page"><a href="#profiler">Profiler</a><ul><li><a href="#profiler--profiling">Profiling a stylesheet</a></li><li><a href="#profiler--view">The Profile view</a></li><li><a href="#profiler--codelens">Times in the editor</a></li><li><a href="#profiler--runs">Warm-up runs</a></li><li><a href="#profiler--timeline">Earlier profiles</a></li><li><a href="#profiler--schematron">Profiling a Schematron schema</a></li><li><a href="#profiler--accuracy">What the times show</a></li></ul></li><li class="contents-page"><a href="#xspec">XSpec Tests</a><ul><li><a href="#xspec--creating">Creating a test</a></li><li><a href="#xspec--editing">Editing XSpec files</a></li><li><a href="#xspec--stylesheet-under-test">The stylesheet under test</a></li><li><a href="#xspec--navigation">Navigating between tests and the stylesheet</a></li><li><a href="#xspec--running">Running tests</a></li><li><a href="#xspec--schematron">Testing a Schematron</a></li><li><a href="#xspec--debugging">Debugging a test</a></li><li><a href="#xspec--coverage">Coverage</a></li><li><a href="#xspec--settings">Settings</a></li><li><a href="#xspec--task-settings">The stylesheet's task</a></li><li><a href="#xspec--legacy">Tests written for older XSpec</a></li></ul></li><li class="contents-page"><a href="#code-diagnostics">Print Debugging</a><ul><li><a href="#code-diagnostics--diagnosing-state-of-in-scope-xslt-variables">Diagnosing state of in-scope XSLT variables</a></li><li><a href="#code-diagnostics--xdm-trace">Tracing a value within an expression: xdm:trace()</a></li></ul></li><li class="contents-group">Tools</li><li class="contents-page"><a href="#xpath-queries">Find Nodes with XPath</a><ul><li><a href="#xpath-queries--opening">Opening the query file</a></li><li><a href="#xpath-queries--writing">Writing expressions</a></li><li><a href="#xpath-queries--running">Running an expression</a></li><li><a href="#xpath-queries--chaining">Running on the results of another expression</a></li><li><a href="#xpath-queries--results">Results</a></li><li><a href="#xpath-queries--switching">Switching between XML files</a></li><li><a href="#xpath-queries--limitations">Limitations</a></li></ul></li><li class="contents-page"><a href="#xpath-notebook">XPath Notebooks</a><ul><li><a href="#xpath-notebook--why-use-an-xpath-notebook">Why use an XPath Notebook?</a></li><li><a href="#xpath-notebook--quick-start">Quick Start</a></li></ul></li><li class="contents-page"><a href="#ai-assistants">AI Assistants</a><ul><li><a href="#ai-assistants--problems">Fixing problems</a></li><li><a href="#ai-assistants--mcp">The MCP server</a></li><li><a href="#ai-assistants--notes">Documentation notes</a></li><li><a href="#ai-assistants--debugging">Debugging output</a></li><li><a href="#ai-assistants--running">Running XSLT</a></li><li><a href="#ai-assistants--agents-window">The Agents window</a></li><li><a href="#ai-assistants--limitations">Current limitations</a></li></ul></li><li class="contents-group">XSLT Language</li><li class="contents-page"><a href="#xslt30">XSLT 3.0</a><ul><li><a href="#xslt30--learning-xslt-3-0">Learning XSLT 3.0</a></li><li><a href="#xslt30--supporting-xslt-processors">Supporting XSLT Processors</a></li></ul></li><li class="contents-page"><a href="#xslt40">XSLT 4.0</a><ul><li><a href="#xslt40--editing-xslt-4-0">Editing XSLT 4.0</a></li><li><a href="#xslt40--running-xslt-4-0">Running XSLT 4.0</a></li><li><a href="#xslt40--other-editors-for-xslt-4-0">Other Editors for XSLT 4.0</a></li></ul></li><li class="contents-page"><a href="#xslt40-records">Records and Enums</a><ul><li><a href="#xslt40-records--declaring">Declaring types</a></li><li><a href="#xslt40-records--building-records">Building records</a></li><li><a href="#xslt40-records--using-records">Using records</a></li><li><a href="#xslt40-records--record-refactoring">Refactoring: Extract record type</a></li><li><a href="#xslt40-records--enums">Enumeration types</a></li></ul></li><li class="contents-page"><a href="#xslt40-jnodes">JSON and JNodes</a><ul><li><a href="#xslt40-jnodes--navigating">Navigating JSON with JNodes</a></li><li><a href="#xslt40-jnodes--typed-jnodes">JNodes with a record type</a></li><li><a href="#xslt40-jnodes--debugging">Debugging: xdm:debug() shows JNode paths</a></li><li><a href="#xslt40-jnodes--limits">Things to know about JNodes and record types in Saxon 13</a></li><li><a href="#xslt40-jnodes--sample">Sample: JSON Schema to record types</a></li></ul></li><li class="contents-page"><a href="#xslt40-notes">Code Documentation</a><ul><li><a href="#xslt40-notes--writing">Writing a documentation note</a></li><li><a href="#xslt40-notes--adding">Adding a note</a></li><li><a href="#xslt40-notes--where-shown">Where notes are shown</a></li><li><a href="#xslt40-notes--references">References to other declarations</a></li><li><a href="#xslt40-notes--module-notes">Module notes</a></li><li><a href="#xslt40-notes--xslt30">Notes in XSLT 3.0</a></li><li><a href="#xslt40-notes--highlighting">Highlighting Details</a></li><li><a href="#xslt40-notes--xml">Notes as XML</a></li><li><a href="#xslt40-notes--checks">Tag Checks</a></li></ul></li></ul></nav><article class="main doc-page" id="index"><h2 class="pageTitle">Overview</h2>
 			<div class="two-thirds column">
 				<p>
 					DeltaXignia's
@@ -148,9 +148,42 @@
         
         <div class="two-thirds column">
             <p>
-                Highlights of the features added in releases 2.0, 2.1 and 2.2:
+                Highlights of the features added in releases 2.0, 2.1, 2.2 and 2.3:
             </p>
+            <h3 id="new-release--release-2-3">Release 2.3</h3>
+            <p class="release-date"><time datetime="2026-12-08">8 December 2026</time></p>
+            <ul>
+                <li><strong><a href="#invisible-xml">Invisible XML</a></strong> - grammars in <code>.ixml</code>
+                    files are highlighted by what each rule makes - an element, an attribute or nothing - and checked as
+                    you type by the linter.
+                    Auto-completion of rule names, Unicode character classes and encoded characters by name, quick fixes,
+                    navigation, rename, and a hover showing the shape of the XML a rule makes</li>
+                <li><strong><a href="#invisible-xml--builder">Invisible XML grammar builder</a></strong> - a sample
+                    input beside the grammar, and the XML it parses to beside that, parsed again as you type. Where the
+                    sample doesn't match, it's marked with what was expected; click in the sample or the result to see
+                    the matching part of the other, and the rule that made it; ambiguous parses are marked. Works with
+                    any SaxonJ edition, including Saxon-HE</li>
+                <li><strong><a href="#editing--xml-completion">XML completion from the document</a></strong> - in
+                    an XML file without a schema, auto-completion offers the element names, attributes and values the
+                    document itself uses. In XSLT, <a href="#editing-xslt--literal-result-elements">literal result
+                    elements</a> get the same, with XSLT instructions between them taken as if they weren't there - and,
+                    for HTML output, HTML's elements, attributes and values</li>
+                <li><strong><a href="#xpath-queries--patterns">Find Nodes with XSLT match patterns</a></strong> - try
+                    out a template's <code>match</code> pattern on an XML file before writing it into a stylesheet: each
+                    pattern in the query file finds every node it matches</li>
+                <li><strong><a href="#xpath-queries--chaining">Find Nodes: chained queries</a></strong> - an
+                    expression indented under another runs on that one's results, with auto-completion of the names in
+                    that context</li>
+                <li><strong><a href="#editing-xslt--function-options">Options of built-in functions</a></strong> -
+                    the options map of e.g. <code>parse-json</code>, <code>serialize</code> or <code>transform</code> is
+                    checked against the options the function has, as Saxon 13 implements them, with auto-completion,
+                    hover and quick fixes</li>
+                <li><strong><a href="#xspec--timeline">XSpec runs in the tested file's timeline</a></strong> - each
+                    run is shown in the Timeline of the stylesheet or Schematron schema the XSpec file tests, as well as
+                    the XSpec file's own</li>
+            </ul>
             <h3 id="new-release--release-2-2">Release 2.2</h3>
+            <p class="release-date"><time datetime="2026-11-24">24 November 2026</time></p>
             <ul>
                 <li><strong><a href="#schematron">Schematron</a></strong> - For editing, Schematron files are checked as
                     SchXslt2, the processor XSpec uses. There are quick fixes for any XSLT instructions
@@ -198,6 +231,7 @@
                     long its tests took on each run</li>
             </ul>
             <h3 id="new-release--release-2-1">Release 2.1</h3>
+            <p class="release-date"><time datetime="2026-11-05">5 November 2026</time></p>
             <ul>
                 <li><strong><a href="#debugger">Step-through debugging</a></strong> - debug stylesheets with SaxonJ
                     (any edition, including Saxon-HE): breakpoints with conditions, hit counts and logpoints, stepping
@@ -233,6 +267,7 @@
                     the Refactor Preview before they're made</li>
             </ul>
             <h3 id="new-release--release-2-0">Release 2.0</h3>
+            <p class="release-date"><time datetime="2026-10-02">2 October 2026</time></p>
             <ul>
                 <li><strong><a href="#xslt40">Full language support for XSLT 4.0 in Saxon 13</a></strong> - type-aware
                     auto-completion, checks, hover help and refactoring for the XSLT 4.0 and XPath 4.0 features Saxon 13
@@ -284,6 +319,7 @@
 						<li class="notable"><a href="#xslt40">XSLT 4.0</a> and XPath 4.0 - as in Saxon 13</li>
 						<li class="notable"><a href="#xspec">XSpec</a> testing and coverage</li>
 						<li class="notable"><a href="#schematron">Schematron</a> with debugging</li>
+						<li class="notable"><a href="#invisible-xml">Invisible XML</a> grammars with a live grammar builder</li>
 						<li><a href="#editing">XML</a> editing, formatting and navigation</li>
 						<li><a href="#xml-catalogs">XML catalogs</a> and <a href="#xslt-packages--workspace-packages">package indexing</a> for imports</li>
 					</ul>
@@ -1156,27 +1192,49 @@
 			<h4 id="editing--auto-tag-close">Auto tag-close</h4>
 			<p>Element tags are auto-closed when typing <code>&lt;/</code> when an element is unclosed.
 				<i>Note that this feature is only enabled when the VS Code user-setting <em>Format on Type</em> is set (indentation is fixed at the same time).</i></p>
-			<h3 id="editing--auto-completion">Auto-Completion</h3>
-			<p>Outside of the auto-complete (IntelliSense) features for XSLT and XPath, a small set of snippets for general purpose XML elements is accessible
-			from the auto-completion list:</p>
-			<img src="resources/suggestions.png" class="scale-with-grid">
-			<p>After a <code>&lt;</code> within an element, press <span class="shortcut">⌃Space</span> for the tag snippets - in an
-				XML file, typing <code>&lt;</code> doesn't open the list. Each inserts an element with a placeholder for its name,
-				which is used for both the start and end tags:</p>
+			<h3 id="editing--xml-completion">Auto-Completion</h3>
+			<p>In an XML file without a schema, auto-completion offers the names the document itself uses - so a file of data,
+				test data or a sample source is quicker to extend, with the names spelled as they are elsewhere:</p>
 			<ul>
-				<li><code>block-start-end-tag</code> - start and end tags on separate lines, with the cursor on the indented line between them</li>
-				<li><code>inline-start-end-tag</code> - start and end tags on the same line, with a placeholder for the text between them</li>
-				<li><code>self-closed-tag</code> - a self-closed element</li>
+				<li><strong>Elements</strong> - after a <code>&lt;</code>, the child elements that other elements with the
+					parent's name have, in the order they first appear, with how often, e.g. <em>in order: 2 of 3</em>. The element is
+					inserted with its end tag - or self-closed, if it's always empty - and with the attributes it always has, as
+					placeholders. Within an element whose name has no children elsewhere, e.g. a new one, all the document's element
+					names are offered.</li>
+				<li><strong>Attributes</strong> - in a start tag, the attributes that other elements with its name have, the most used
+					first, and <code>xml:lang</code>, <code>xml:space</code> and <code>xml:base</code>. On the root element,
+					<code>xmlns:xsi</code> for the XML Schema instance namespace - and once it's declared,
+					<code>xsi:schemaLocation</code>, <code>xsi:noNamespaceSchemaLocation</code>, <code>xsi:type</code> and
+					<code>xsi:nil</code>.</li>
+				<li><strong>Attribute values</strong> - the values the attribute has on other elements with the name, the most used
+					first, where they repeat - not where each is different, as for an id.</li>
 			</ul>
-			<p>Each has a <code>-with</code> variant, such as <code>block-start-end-tag-with</code>, that also inserts an attribute.
-				Before the root element of a file, the <code>XML Root Element Snippet</code> inserts an XML declaration and a root element
-				with an attribute and a child element.</p>
-			<p>
-				With the cursor in the element start tag where you wish to add the attribute, press <span class="shortcut">⌃Space</span>
-				and select <code>attribute</code> to insert the code snippet:
-			</p>
-			<code class="block"><strong>name</strong>="<strong>value</strong>"</code>
-			<p>Edit the <code>name</code> and then press <span class="shortcut">Tab</span> to edit the <code>value</code>.</p>
+			<p>Typing <code>&lt;</code> opens the list where there are names to offer, and choosing an attribute opens the list
+				of its values. Nothing is offered in text, a comment or an end tag.</p>
+			<p>In an XSLT stylesheet, literal result elements are completed in the same way - see
+				<a href="#editing-xslt--literal-result-elements">Literal Result Elements</a>.</p>
+			<h4 id="editing--xml-markup-completion">Comments, CDATA Sections and Processing Instructions</h4>
+			<ul>
+				<li><strong><code>&lt;!</code></strong> - an XML comment, and within the root element a CDATA section.</li>
+				<li><strong><code>&lt;?</code></strong> - a processing instruction, with or without a value. Before the root
+					element, also an <code>xml-model</code> processing instruction associating a Schematron schema, as
+					<a href="#schematron--validating">Schematron: Validate</a> reads it - unless the file has one already -
+					and at the very start of the file, the XML declaration.</li>
+			</ul>
+			<h4 id="editing--large-files">Large files</h4>
+			<p>The names are read from the whole document - about 50ms a megabyte. For a document over 500KB, the names read
+				a moment ago are used while you type, and read again after a pause of a few seconds; a document over 5MB isn't
+				read for names.</p>
+			<h4 id="editing--with-red-hat-s-xml-extension">With Red Hat's XML extension</h4>
+			<p>With
+				<a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">Red Hat's XML extension</a>
+				installed, a file with a schema or DTD - associated by <code>xsi:schemaLocation</code>,
+				<code>xsi:noNamespaceSchemaLocation</code>, an <code>xml-model</code> processing instruction, a DOCTYPE, or the
+				<code>xml.fileAssociations</code> setting - has its element and attribute names from the schema, from Red Hat's
+				extension, so this extension doesn't offer the document's as well; Red Hat's extension also offers the
+				<code>xsi:</code> attributes, and the attribute values. A file without a schema or DTD still has the document's
+				names. Whether or not a file has a schema, the XML comment, CDATA section and XML declaration aren't
+				offered when Red Hat's extension is installed, as it offers them itself.</p>
 			<h3 id="editing--emmet">Emmet</h3>
 			<p>Emmet can be used to insert XML snippets using a shorthand notation. Emmet should be enabled in user settings.
 				See the <a href="#settings">Settings</a> section for an example.	
@@ -1449,12 +1507,54 @@
 			<code>return</code> or <code>satisfies</code> within a <code>for</code>, <code>let</code>,
 			<code>some</code> or <code>every</code> expression. Short operators such as <code>and</code>,
 			<code>eq</code> and <code>div</code> are quicker to type, so aren't included.</p>
+		<p>In the options map of a built-in function, e.g. <code>serialize($doc, map { |</code>, the suggestions are the
+			function's options - see <a href="#editing-xslt--function-options">Options of built-in functions</a>.</p>
 		<h4 id="editing-xslt--parameters-for-xsl-call-template">Parameters for xsl:call-template</h4>
 		<p>Typing <span class="shortcut">&lt;</span> within an <code>xsl:call-template</code> suggests an
 			<code>xsl:with-param</code> for each of the called template's parameters that isn't passed yet, for
 			example <code>xsl:with-param colour</code>, which inserts the parameter name. The same applies to the
 			parameters of the enclosing <code>xsl:iterate</code> within an <code>xsl:next-iteration</code>. The
 			<code>name</code> attribute of an <code>xsl:with-param</code> also offers the parameter names.</p>
+		<h4 id="editing-xslt--literal-result-elements">Literal Result Elements</h4>
+		<p>Auto-completion offers the names the stylesheet's literal result elements use, as in an
+			<a href="#editing--xml-completion">XML file</a> - so the HTML or XML a stylesheet writes is quicker to add
+			to, with the names spelled as they are elsewhere. XSLT instructions are taken as if they weren't there: in
+			<code>&lt;tr&gt;&lt;xsl:for-each …&gt;&lt;td&gt;</code>, <code>td</code> is a child of <code>tr</code>.</p>
+		<ul>
+			<li><strong>Elements</strong> - after a <code>&lt;</code>, with the XSLT instructions: first the children that
+				other literal result elements with the parent's name have, with how often, e.g. <em>in tr: 2 of 2</em>, then
+				- after the instructions - every other name the stylesheet uses, the most used first, as an element's
+				children are often written in another template, e.g. a <code>td</code> in a template a <code>tr</code>
+				applies. The element is inserted with its end tag - or self-closed, if it's always empty - and with the
+				attributes its start tag always has.</li>
+			<li><strong>Attributes</strong> - in a literal result element's start tag, the attributes that others with
+				its name have, the most used first - also those an <code>xsl:attribute</code> with a literal name adds
+				within one - but not XSLT attributes, e.g. <code>xsl:use-attribute-sets</code>.</li>
+			<li><strong>Attribute values</strong> - the values the attribute has elsewhere, where they repeat, e.g. a
+				<code>class</code>. Not attribute value templates, e.g. <code>title="{@t}"</code>, nor within one's
+				expression.</li>
+		</ul>
+		<p>The names come from the stylesheet in the editor, not from the modules it includes or imports. Elements at the
+			top level that aren't XSLT, e.g. a lookup table, and the content of <code>xsl:note</code> are left out.</p>
+		<p><strong>HTML output</strong> - within an HTML literal result element, e.g. a <code>div</code> or a
+			<code>tr</code>, in a stylesheet whose output is HTML - by <code>xsl:output</code> with <code>method="html"</code>
+			or <code>"xhtml"</code>, or an <code>html-version</code>, or literal result elements in the XHTML namespace, or an
+			<code>html</code> or <code>body</code> element - HTML's own names are offered too, after those the stylesheet
+			uses, with descriptions and links to MDN:</p>
+		<ul>
+			<li><strong>Elements</strong> - those HTML allows in the parent: only <code>li</code> in a <code>ul</code>,
+				<code>td</code> and <code>th</code> in a <code>tr</code>, or <code>option</code> in a <code>select</code>,
+				and only phrasing elements, e.g. <code>em</code> or <code>a</code>, in a <code>p</code> or a
+				<code>span</code> - and elsewhere none that belong only in the <code>head</code> or in a particular parent.
+				An empty element, e.g. <code>br</code>, is inserted self-closed: the serializer writes it as HTML.</li>
+			<li><strong>Attributes</strong> - the element's, then the global attributes, e.g. <code>class</code> and
+				<code>id</code> - not event handlers such as <code>onclick</code>.</li>
+			<li><strong>Attribute values</strong> - those HTML has for the attribute, e.g. for <code>input</code>'s
+				<code>type</code>; a boolean attribute, e.g. <code>checked</code>, has its name as its value.</li>
+		</ul>
+		<p>Directly in a template, with no HTML element around the <code>&lt;</code>, and where the output isn't HTML -
+			e.g. DocBook, which also has a <code>table</code> and a <code>title</code> - HTML's names aren't offered.
+			The HTML data is VS Code's own, from <a href="https://github.com/microsoft/vscode-custom-data">vscode-custom-data</a>.</p>
 		<h4 id="editing-xslt--xslt-instruction-snippets">XSLT Instruction Snippets</h4>
 		<p>In an empty file, the <code>xsl:stylesheet</code> and <code>xsl:package</code> suggestions insert a
 			boilerplate stylesheet complete with namespace declarations, including one for your own functions - an
@@ -1682,6 +1782,38 @@
 		</ul>
 		<p>Other stylesheets before 4.0 are run without the syntax extensions by default, so they keep XSLT 3.0's
 			rule.</p>
+		<h4 id="editing-xslt--function-options">Options of built-in functions</h4>
+		<p>Several built-in functions take a map of options, e.g. <code>parse-json($json, map { 'liberal': true() })</code>.
+			Where the options argument is a map constructor, its keys and values are checked against the options the function has,
+			as Saxon 13 implements them - which in places differ from the XPath 4.0 drafts:</p>
+		<ul>
+			<li>XPath 3.1: <code>parse-json</code>, <code>json-doc</code>, <code>json-to-xml</code>, <code>xml-to-json</code>,
+				<code>serialize</code>, <code>transform</code>, <code>load-xquery-module</code> and <code>map:merge</code></li>
+			<li>XPath and XSLT 4.0: <code>map:build</code>, <code>deep-equal</code>, <code>doc</code>, <code>doc-available</code>,
+				<code>parse-xml</code>, <code>parse-xml-fragment</code>, <code>unparsed-text</code>,
+				<code>unparsed-text-available</code>, <code>unparsed-text-lines</code>, <code>path</code> and
+				<code>apply-templates</code></li>
+		</ul>
+		<p>The linter reports:</p>
+		<ul>
+			<li><strong>An option the function doesn't have</strong>, e.g. <code>'liberall'</code> - with quick fixes for the closest
+				options. Saxon ignores it, unless the stylesheet is run with its syntax extensions - for XSLT 4.0, or when it uses
+				item types - when it raises XPTY0004: so it's a warning, or an error where the syntax extensions are on. A key that
+				isn't a string, e.g. a QName for one of Saxon's own serialization parameters, isn't checked.</li>
+			<li><strong>A value of the wrong type</strong>, e.g. <code>'indent': 'yes'</code> rather than <code>true()</code>,
+				<code>'initial-template': 'main'</code> rather than <code>QName('', 'main')</code> - a string isn't converted to a
+				QName - or <code>'standalone': 'omit'</code> rather than <code>()</code>.</li>
+			<li><strong>A value that isn't allowed</strong>, e.g. <code>'duplicates': 'retain'</code> for <code>parse-json</code>
+				(only <code>json-to-xml</code> allows it), or the serialization method <code>'csv'</code>.</li>
+		</ul>
+		<p>The serialization parameters of <code>transform</code>'s <code>serialization-params</code> are checked as
+			<code>serialize</code>'s options. Auto-completion within the map offers the options not yet used, with the values of
+			an option that has a fixed set of them, or <code>true()</code> and <code>false()</code>; hover over an option shows
+			its type, purpose and default, and whether it's XPath 4.0 or a Saxon extension.</p>
+		<p><code>system-property()</code>: auto-completion of the property names in the XSLT namespace, e.g.
+			<code>xsl:supports-streaming</code>, with the stylesheet's prefix for it, and hover for each. A name in the XSLT
+			namespace that isn't a system property, e.g. <code>'xsl:verson'</code>, is reported as a warning, as the function
+			returns an empty string for it.</p>
 		<h4 id="editing-xslt--unused-variables">Unused Variables</h4>
 		<p>The linter detects unused variables and parameters declared in either XSLT or XPath expressions. These are highlighted by being 'grayed out' in
 			the editor. Global variables are shown as unused if they are not referenced in the current file, the 'unused' state is not affected by
@@ -2897,6 +3029,13 @@
 					context matches it, so a rule with the same context as an earlier one, or one for elements after a
 					rule for every element, e.g. <code>context="*"</code>, is reported - not in a group, where every
 					matching rule is used</li>
+				<li><strong>Rule contexts with an XQuery binding</strong> - with <code>queryBinding="xquery31"</code>
+					(ISO Schematron 2025, e.g. for XQS), a rule's context is an XQuery expression evaluated from the
+					document node, not an XSLT pattern: <code>context="foo"</code> selects only a root
+					<code>foo</code> element, where with an XSLT binding it matches every <code>foo</code>. A context
+					that starts with a relative step - a name, <code>*</code>, <code>@</code> or a kind test such as
+					<code>text()</code> - is shown as information, with a quick fix that inserts <code>//</code>, which
+					means the same with either binding</li>
 				<li><strong>Required attributes</strong> - an element without an attribute ISO Schematron requires is
 					reported, with a quick fix that adds it: an error where SchXslt2 fails without it, e.g. a rule's
 					<code>context</code>, an assertion's <code>test</code> or <code>sch:ns</code>'s <code>uri</code>, and a
@@ -3000,6 +3139,169 @@
 				the pipeline controls everything it runs. If the schema uses text value templates, which other processors don't
 				know, <strong>Schematron: Export Standard Copy...</strong> - see above - writes a copy of it as standard
 				Schematron to compile instead.</p>
+		</div>
+	</article><article class="main doc-page" id="invisible-xml"><h2 class="pageTitle">Invisible XML</h2>
+
+		<div class="two-thirds column">
+			<p><a href="https://invisiblexml.org/">Invisible XML</a> (ixml) turns structured text into XML. You write
+				a grammar that describes a text format - a date, a CSV file, a log line, a programming language - and an
+				ixml processor uses it to parse text in that format into XML. In XSLT 4.0, the
+				<code>invisible-xml()</code> function, supported in Saxon 13, does this parsing.</p>
+			<p>The extension supports editing ixml grammars in <code>.ixml</code> files, and has a
+				<a href="#invisible-xml--builder">grammar builder</a> that parses sample input as you write the grammar.</p>
+			<figure>
+				<img src="resources/ixml-builder.png" class="scale-with-grid" alt="The ixml grammar builder with a CSV grammar, sample CSV input and the XML output">
+				<figcaption>
+					<p><i>The grammar builder: a CSV grammar (top left) parses the input (bottom left) to XML (right) as you type.</i></p>
+				</figcaption>
+			</figure>
+			<p>A short example - a grammar for dates such as <em>12 March 2026</em>:</p>
+			<code class="block">dates: date++-#a.
+date: day, -" ", month, -" ", year.
+@day: digit, digit?.
+@month: "January"; "February"; "March"; "April"; "May"; "June"; "July";
+        "August"; "September"; "October"; "November"; "December".
+@year: digit, digit, digit, digit.
+-digit: ["0"-"9"].</code>
+			<p>Each rule's mark says how what it matches appears in the XML: no mark (or <code>^</code>) for an
+				element, <code>@</code> for an attribute, and <code>-</code> for hidden - only its content is kept.
+				This grammar parses two lines of dates to
+				<code>&lt;dates&gt;&lt;date day="12" month="March" year="2026"/&gt;...&lt;/dates&gt;</code>.</p>
+
+			<h3 id="invisible-xml--highlighting">Syntax highlighting</h3>
+			<p>Rule names are colored by how they appear in the XML: elements, attributes and hidden rules each have
+				their own color, where the rule is defined and wherever it's used - a mark on a use, e.g.
+				<code>^day</code> for an attribute rule, changes it there. Strings, encoded characters such as
+				<code>#a0</code>, character classes, marks, repeats and comments - which nest - have colors of their
+				own too. Highlighting uses the theme's semantic colors, so works with any theme.</p>
+
+			<h3 id="invisible-xml--problems">Problems</h3>
+			<p>Problems are shown as you type, with messages that say what's wrong and where - when the grammar is
+				used, CoffeeFilter, the parser in Saxon 13, often says only <em>Failed to parse grammar</em>:</p>
+			<ul>
+				<li>syntax errors, e.g. <em>Expected '.' to end the rule 'date' before the next rule</em> - a
+					problem in one rule doesn't hide those in the others</li>
+				<li>a rule that's used but not defined, or defined twice</li>
+				<li>an empty string; an encoded character that isn't one, e.g. <code>#d800</code> or past
+					<code>#10FFFF</code>; a range whose ends aren't single characters, or are the wrong way round;
+					a character class that isn't a Unicode class</li>
+				<li>an attribute as the first rule, the root, or on a terminal - e.g. <code>@"x"</code></li>
+			</ul>
+			<p>Warnings are for grammars CoffeeFilter accepts but that are likely mistakes: a rule the root never
+				uses - shown faded - a rule that can't match anything, e.g. <code>b: b, "x".</code>, an empty set, and
+				an unknown <code>ixml version</code>. Renaming (<code>name&gt;alias</code>, ixml 1.1) in a grammar that
+				says it's version 1.0 is noted, as other processors may not allow it. So is a string with
+				<code>\n</code>, <code>\r</code> or <code>\t</code>: ixml strings have no escapes, so
+				<code>"\n"</code> is a backslash and an <em>n</em> - a quick fix splits the string around the encoded
+				character, e.g. <code>"a", #a, "b"</code> for <code>"a\nb"</code>.</p>
+
+			<h3 id="invisible-xml--editing">Editing</h3>
+			<p><strong>Auto-completion</strong> offers:</p>
+			<ul>
+				<li>rule names, where a nonterminal can go - those not used yet first, each with its kind and the
+					shape of the XML it makes</li>
+				<li>Unicode character classes in a set - after <code>[</code> or <code>;</code> - each with what it
+					is, e.g. <em>Nd: decimal digit</em></li>
+				<li>encoded characters, after <code>#</code> - so you needn't remember their code points: first the
+					common ones, e.g. <code>#a</code> <em>line feed</em>, <code>#9</code> <em>tab</em>,
+					<code>#a0</code> <em>no-break space</em>, the quotes, dashes and curly quotes, and zero-width
+					characters. Type a name to find any of about 2,000 named characters, e.g. <code>#degree</code> for
+					<code>#b0</code> (°) or <code>#arrow</code>; a hex code typed, e.g. <code>#a</code>, is kept when
+					you press <span class="shortcut">Enter</span></li>
+				<li>at the start of a rule, the names used but not yet defined - inserted as <code>name: .</code>
+					- and at the start of the file, the <code>ixml version</code> prolog</li>
+			</ul>
+			<p><strong>Quick fixes</strong> - from the light bulb, or <span class="shortcut">Ctrl+.</span>/<span class="shortcut">Cmd+.</span> - create a rule that's used but not defined, change a misspelt rule
+				name or character class to the closest, remove the <code>@</code> from the root, change a terminal's
+				<code>@</code> to <code>-</code>, fix the version, and remove an unused rule.</p>
+			<p><strong>Refactorings</strong> on a rule's name change how it appears in the XML: make it an element,
+				attribute or hidden - everywhere, from its definition, or for one use - and give it another name in
+				the XML (<code>name&gt;alias</code>), which makes the grammar ixml 1.1.</p>
+			<p><strong>Hover</strong> over a rule's name to see the shape of the XML it makes - e.g. for
+				<code>date</code>, <code>&lt;date day="…" month="…" year="…"/&gt;</code> - with hidden rules taken as
+				their content, and how often each child element can occur. Hover over an encoded character, e.g.
+				<code>#a0</code>, for the character, its code point and its Unicode class, and over a character class
+				for what it is.</p>
+
+			<h3 id="invisible-xml--navigation">Navigation</h3>
+			<p>The <strong>Outline</strong> view, breadcrumbs and <strong>Go to Symbol in Editor</strong> list the
+				rules, each with an icon for its kind. <strong>Go to Definition</strong>, <strong>Find All
+				References</strong> and <strong>Rename Symbol</strong> work on rule names - rename checks the new
+				name is one ixml allows and isn't already used. <strong>Show Call Hierarchy</strong> on a rule shows
+				the rules it uses, as a tree from the root, and the rules that use it. Rules on more than one line,
+				and comments, can be folded.</p>
+
+			<h3 id="invisible-xml--builder">Grammar builder</h3>
+			<p>To see what a grammar does with real input, open the grammar builder: with the grammar in the editor,
+				click the <strong>Open Grammar Builder</strong> button in the editor's title bar, or run
+				<strong>Invisible XML: Open Grammar Builder</strong>. The grammar is shown above its input, with the
+				XML the input parses to beside them - the builder arranges the window's editors for this. As you type
+				in either the grammar or the input, the input is parsed again.</p>
+			<p>The builder's own editors are named so they can't be mistaken for files - e.g. <code>(ixml input)
+				dates</code> and <code>(ixml output) dates</code> for a grammar <code>dates.ixml</code>. The builder
+				keeps each grammar's input for you, saving it as you type, so it's there next time; to use a file's
+				text as the input, click the folder button in the input's title bar, or run <strong>Invisible XML: Load the
+				Grammar Builder's Input from a File...</strong>.</p>
+			<ul>
+				<li>When the input doesn't match the grammar, the problem is shown in it, where the parse failed,
+					with what was expected - e.g. <em>'i' isn't expected here - expected 'r' or 'y' (in month)</em>
+					for <em>Mai</em></li>
+				<li>Click in the input to highlight the element or attribute it became in the output, and its rule
+					in the grammar - or in the output, to highlight the input it came from. Hover in the input to see
+					the path to it in the XML, e.g. <code>dates › date › @month</code></li>
+				<li>An ambiguous parse - where the input can be parsed in more than one way - is shown as a warning
+					in the input, at the characters the ways differ on, naming the rules that can match them - e.g.
+					<em>ambiguous - the line end can be matched by 'newline' or by 'url'</em>, when both a rule and
+					the rule using it end with a line end. Its links, in the <strong>Problems</strong> view, go to
+					where each rule can match them in the grammar, e.g. its <code>#a</code>. The output shows one of
+					the parses</li>
+			</ul>
+			<p>Below the output, <code>(ixml reference)</code> is a cheat sheet of ixml's syntax: rules, repeats, strings,
+				encoded characters, sets and Unicode classes, marks, insertions and renaming, common patterns - e.g. for line
+				ends - and the usual causes of ambiguity. Close it if you don't need it, and the builder opens without it;
+				to show it again, click <strong>Show Syntax Reference</strong> (the book) in the title bar of the grammar
+				or input, or run <strong>Invisible XML: Show Syntax Reference</strong>.</p>
+			<h4 id="invisible-xml--examples">Examples to start from</h4>
+			<p><strong>Invisible XML: New Grammar from Example...</strong> - also in the <strong>More Actions</strong>
+				(<strong>...</strong>) menu of a grammar's editor, and offered by <strong>Open Grammar Builder</strong>
+				when no grammar is open - opens the builder on an example grammar and its input, e.g. <code>(ixml)
+				dates</code>. Or choose <strong>New grammar...</strong>, for a grammar of lines of text to change for
+				your format. These grammars are the builder's own, kept for you as you change them; when one's ready,
+				click <strong>Save Grammar As</strong> in its editor's title bar to save it as an <code>.ixml</code> file
+				- the builder carries on with the file, and the same input. Each example shows an idea, explained in a
+				comment at its start:</p>
+			<ul>
+				<li><strong>Dates</strong> - marks: elements, attributes and hidden rules</li>
+				<li><strong>CSV</strong> - repeats with separators (<code>++</code>), line ends (<code>#a</code>) and
+					quoted fields</li>
+				<li><strong>Arithmetic</strong> - precedence, without ambiguity</li>
+				<li><strong>URL</strong> - optional parts (<code>?</code>) and sets that exclude characters
+					(<code>~</code>)</li>
+				<li><strong>Log lines</strong> - insertions (<code>+</code>): text that isn't in the input</li>
+				<li><strong>Phone numbers</strong> - Unicode classes (<code>Nd</code>), and leaving characters out of
+					the XML</li>
+				<li><strong>Time ranges</strong> - ixml 1.1 renaming: one rule, two names in the XML</li>
+				<li><strong>xdoc-md notes</strong> - a real grammar, the one the extension uses for the
+					<a href="#xslt40-notes">documentation notes</a> of <code>xsl:note</code>: tags that continue on
+					the following lines, quoted names, and renaming together</li>
+			</ul>
+			<aside><strong>Requirements:</strong> a SaxonJ download - any edition, including Saxon-HE - set with the
+				<code>XSLT.tasks.saxonJar</code> setting. The builder uses CoffeeFilter, the parser Saxon 13 uses, from
+				the <code>lib</code> folder beside the Saxon jar. (From XSLT, <code>invisible-xml()</code> needs
+				Saxon-PE or Saxon-EE, with syntax extensions on.)</aside>
+			<p>The time to parse grows steeply with the length of the input, so an input of more than 4,000
+				characters is parsed when you pause typing for 2 seconds, not after each change, and a parse that takes
+				more than 10 seconds is stopped. A short input that shows each case is the most useful while writing a
+				grammar.</p>
+
+			<h3 id="invisible-xml--xslt">Using a grammar in XSLT</h3>
+			<p>Keep the grammar in its <code>.ixml</code> file, for the editing support above, and load it with
+				<code>unparsed-text()</code>:</p>
+			<code class="block">&lt;xsl:variable name="parse-dates" select="invisible-xml(unparsed-text('dates.ixml'))"/&gt;
+&lt;xsl:sequence select="$parse-dates(unparsed-text('dates.txt'))"/&gt;</code>
+			<p><code>invisible-xml()</code> needs Saxon-PE or Saxon-EE 13 with syntax extensions on, and
+				CoffeeFilter's jars on the classpath - the extension adds those from the <code>lib</code> folder beside
+				the Saxon jar when it runs a stylesheet.</p>
 		</div>
 	</article><article class="main doc-page" id="quick-run"><h2 class="pageTitle">Quick Run</h2>
 
@@ -4550,6 +4852,10 @@ npm install --save-dev xslt3</code>
 				The Timeline view for the selected XSpec file shows these timeline events, along with other events for
 				this file such as git commits. Hover over an XSpec event in the timeline to see a list of scenarios that failed.
 			</p>
+			<p>The stylesheet or Schematron schema an XSpec file tests has the run in its timeline too, with the XSpec
+				file's results and name, e.g. <strong>XSpec run: 3 passed, 1 failed</strong> <em>tests.xspec</em> -
+				one event for each XSpec file that tests it - so you can see how the tests went alongside the
+				stylesheet's own history, such as its commits and <a href="#profiler">profiles</a>.</p>
 			<p>With <a href="#xspec--times">test times</a>, an event also shows how long the file's tests took to run, e.g.
 				<strong>tests 36.7 ms</strong> - just running the tests, not starting Java, compiling or reporting - so
 				you can see when a change made them slower. The workspace's timeline shows each run's time in all,
@@ -4558,7 +4864,9 @@ npm install --save-dev xslt3</code>
 				of a file's runs, use <strong>Clear Profiles and XSpec Runs from Timeline (Current File)</strong> from
 				the Timeline view's <strong>...</strong> menu or the Command Palette - or <strong>(All Files)</strong>,
 				for every XSpec file and stylesheet in the workspace. For a run of more than one XSpec file, only the
-				current file's results are removed - the run is kept for the others. Other entries, such as Git
+				current file's results are removed - the run is kept for the others. In a stylesheet's or schema's
+				timeline, these remove the results of the XSpec files that test it, which are then gone from their
+				timelines too. Other entries, such as Git
 				commits, aren't removed.</p>
 			<h3 id="xspec--schematron">Testing a Schematron</h3>
 			<p>For an XSpec file whose <code>x:description</code> has a <code>schematron</code> attribute, two steps
@@ -4910,7 +5218,8 @@ xdm:trace($value as item()*, $label as xs:string?, $useColor as xs:boolean) as i
 
 			<aside><strong>Requirements:</strong> SaxonJ - any edition, including Saxon-HE - set with the
 				<code>XSLT.tasks.saxonJar</code> setting, and a Java runtime on the PATH. Expressions are XPath 4.0 or
-				XPath 3.1 - see <a href="#xpath-queries--version">XPath version</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
+				XPath 3.1 - see <a href="#xpath-queries--version">XPath version</a> - or XSLT match patterns - see
+				<a href="#xpath-queries--patterns">XSLT match patterns</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
 
 			<h3 id="xpath-queries--opening">Opening the query file</h3>
 			<p>In the editor of an XML file, click the search button in the editor's title bar, or run
@@ -4939,9 +5248,10 @@ count(//item)
 				the names of the elements and attributes in the XML file. Each expression is checked on its own.</p>
 			<h4 id="xpath-queries--version">XPath version</h4>
 			<p>While the query file is in the editor, the status bar shows the XPath version of its expressions:
-				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it to switch between them, or run
-				<strong>XML: Switch XPath Version of Queries (3.1 / 4.0)</strong>. The version is kept for the
-				workspace.</p>
+				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it, or run <strong>XML: Choose Query Kind
+				(XPath 3.1 / 4.0, XSLT Patterns)</strong>, to choose another version - or
+				<a href="#xpath-queries--patterns">XSLT match patterns</a>. <strong>XML: Switch XPath Version of Queries (3.1 /
+				4.0)</strong> switches the version alone. The choice is kept for the workspace.</p>
 			<p>Expressions are checked, auto-completed and run as that version:</p>
 			<ul>
 				<li><strong>XPath 4.0</strong> - with XPath 4.0's syntax and functions, e.g. <code>{ 'a': 1 }</code> or
@@ -4955,6 +5265,22 @@ count(//item)
 			<aside>Saxon-HE runs XPath 3.1 only. If XPath 4.0 is chosen with Saxon-HE, the status bar item shows a
 				warning, and the <strong>XPath Query</strong> output panel says the expression was run as XPath
 				3.1.</aside>
+			<h4 id="xpath-queries--patterns">XSLT match patterns</h4>
+			<p>To try out the <code>match</code> pattern of an <code>xsl:template</code> before you write it, choose
+				<strong>XSLT 3.0 Patterns</strong> or <strong>XSLT 4.0 Patterns</strong> from the status bar item. Each
+				entry in the query file is then a pattern, and running it finds every node it matches - elements,
+				attributes, text, comments, processing instructions or the document node - in document order.</p>
+			<code class="block">order[@status = 'late']
+
+item[@qty &gt; 10] | item[not(@qty)]
+
+order/text()</code>
+			<p>A pattern can't use what an XSLT pattern can't, such as a function call other than those patterns
+				allow. Saxon reports these, e.g. <code>XTSE0340</code>, in the Problems view. XSLT 3.0 patterns use XPath
+				3.1, and XSLT 4.0 patterns use XPath 4.0, which needs Saxon-PE or Saxon-EE.</p>
+			<aside>As with expressions, a name without a prefix matches an element in the root element's default
+				namespace (see <a href="#xpath-queries--namespaces">Namespaces</a>). In a stylesheet, the same pattern matches it only
+				with <code>xpath-default-namespace</code> set to that namespace.</aside>
 			<h4 id="xpath-queries--namespaces">Namespaces</h4>
 			<p>The namespaces declared on the XML file's root element can be used without declaring them:</p>
 			<ul>
@@ -4968,7 +5294,8 @@ count(//item)
 				expression with a <code>declare namespace</code> line:</p>
 			<code class="block">declare namespace svg = "http://www.w3.org/2000/svg";
 //svg:rect</code>
-			<p>A declaration applies only to its own expression.</p>
+			<p>A declaration applies only to its own expression - and to those <a href="#xpath-queries--chaining">indented under
+				it</a>.</p>
 			<h4 id="xpath-queries--locations">Inserting the location of a node</h4>
 			<p>To start from a node in the XML file, put the cursor on it - on an element or an attribute - and press
 				<span class="shortcut">⌥G</span> / <span class="shortcut">Alt+G</span>
@@ -4991,6 +5318,34 @@ count(//item)
 				expression's line.</aside>
 			<p>If Saxon reports an error, such as a syntax error, it's shown in the Problems view, at the place in the
 				expression where Saxon found it.</p>
+
+			<h3 id="xpath-queries--chaining">Running on the results of another expression</h3>
+			<p>Indent an expression under another to run it on that one's results, not on the whole file. Indent
+				another under it to go further:</p>
+			<code class="block">//order[@status = 'late']
+
+  item[@qty &gt; 10]
+
+    @sku</code>
+			<p>The <strong>▶ Run</strong> of an indented expression names the expression it runs on, such as
+				<strong>▶ Run on results of //order[@status = 'late']</strong>. Running it runs the expressions it's
+				indented under first, in turn. An expression is under the nearest expression before it that's
+				indented less. Indent each one more than the one it's under, and it doesn't matter by how much.
+				Enter keeps an expression's indentation, and its next lines are indented from it - as is each expression
+				when the query file is formatted.</p>
+			<ul>
+				<li><strong>XPath expressions</strong> - each item of the results is the context item of the indented
+					expression, in turn, and what it finds for each is put together. Nodes are in document order,
+					each once, as <code>/</code> gives them. So <code>item[@qty &gt; 10]</code> above finds the items of
+					late orders.</li>
+				<li><strong>XSLT match patterns</strong> - the indented pattern finds the nodes it matches within the
+					results: in them, at any depth, and the results themselves. This is like a template rule for
+					nodes within those an outer rule matched.</li>
+			</ul>
+			<p>Auto-completion in an indented expression offers names in that context: for XPath, the children and
+				attributes of the elements found by the expressions above, and for patterns, any element within
+				them.</p>
+			<p>If an expression it's indented under has an error, Saxon's error is shown at that expression.</p>
 
 			<h3 id="xpath-queries--results">Results</h3>
 			<p>After each expression run, its result is shown in brief, at the end of its last line:</p>
@@ -5137,7 +5492,17 @@ count(//item)
 							checked with its imports, includes and packages - whether or not it's open. Optionally, only those of a severity or
 							worse. A module that another stylesheet imports or includes is checked with that top-level
 							stylesheet's declarations too, as in the editor: the one found for it in the workspace, or one the
-							assistant gives - for example, a stylesheet outside the workspace.</td>
+							assistant gives - for example, a stylesheet outside the workspace.
+							<br>Also an XML file - <code>.xml</code>, or another file VS Code opens as XML, such as <code>.xsd</code>:
+							its well-formedness and, when <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">Red Hat's
+							XML extension</a> is installed, its validation against the schema or DTD associated with it, e.g. by
+							<code>xsi:schemaLocation</code>, a DOCTYPE or an <code>xml-model</code> processing instruction. Red Hat's problems
+							are marked as its, and a problem both report is given once. The result says what the file was checked with - for
+							example, that no schema is associated with it. A file outside the workspace folders that has changed since VS Code
+							opened it is checked for well-formedness only, as VS Code doesn't reload it, so Red Hat's problems would be for
+							the older version.
+							<br>Also an <a href="#invisible-xml">Invisible XML</a> grammar (<code>.ixml</code>): its syntax,
+							and rules used but not defined, defined twice or unused, as its editor shows them.</td>
 					</tr>
 					<tr>
 						<td><code class="title">lint_files</code></td>
@@ -5348,7 +5713,11 @@ count(//item)
 				assistant how to use the tools above together:</p>
 			<ul>
 				<li><code class="title">xslt-xpath</code>, for writing XSLT and XPath: find the XSLT version and never raise it, and look up what a
-					module already declares before writing a second copy of a function (<code>list_declarations</code>); try an XPath
+					module already declares before writing a second copy of a function (<code>list_declarations</code>); summarize an XML
+					file before writing XSLT for it - its source, a lookup file or its expected output - rather than reading it, which for
+					a large file may not be possible: with <code>evaluate_xpath</code>, a line for each element name, with how many
+					there are, the elements they're in, their attributes and whether they have text, and the namespaces the file uses -
+					then, where it matters, the values of an attribute with how often each occurs; try an XPath
 					expression on the stylesheet's source XML (<code>evaluate_xpath</code>) - including how it differs from a
 					stylesheet's: the default namespace, and the <code>map</code>, <code>array</code> and <code>math</code> prefixes a
 					stylesheet has to declare; check each change with <code>lint_file</code>, read warnings that come from imports it

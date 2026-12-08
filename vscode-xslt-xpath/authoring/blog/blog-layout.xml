@@ -11,6 +11,8 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js, as in the user guide -->
+	<script>document.documentElement.classList.add('js');</script>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
 	<!-- The page shell for the blog, which xsl/create-blog.xsl fills with each post: the title and description here are
@@ -52,8 +54,16 @@
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current post, filled in by create-blog.xsl, as a button that shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Blog posts - this post: </span>
+			<span class="nav-bar-label">Blog posts</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Blog posts">
+		<nav id="site-nav" aria-label="Blog posts">
 			<ul>
 				<li class="nav-heading">Posts</li>
 				<li><a href="an-xslt-editor-for-today.html">An XSLT editor for today</a></li>
@@ -65,6 +75,7 @@
 		</nav>
 		<div class="main"></div>
 	</div>
+	<script src="../resources/nav-toggle.js" defer="defer"></script>
 </body>
 
 </html>

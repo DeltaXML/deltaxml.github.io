@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>XSLT Print Debugging in VS Code</title>
-	<meta name="description" content="Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XSLT Print Debugging in VS Code"><meta property="og:description" content="Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XSLT Print Debugging in VS Code","description":"Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression.","url":"https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XSLT Print Debugging in VS Code"><meta property="og:description" content="Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XSLT Print Debugging in VS Code","description":"Print debugging for XSLT: xsl:message completions that write in-scope variables with xdm:debug(), in color, and xdm:trace() for a value within an expression.","url":"https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/code-diagnostics.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Running and Debugging › Print Debugging</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -275,6 +288,7 @@ xdm:trace($value as item()*, $label as xs:string?, $useColor as xs:boolean) as i
 	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#diagnosing-state-of-in-scope-xslt-variables">Diagnosing state of in-scope XSLT variables</a><ul><li><a href="#1-use-auto-complete-for-xsl-message">1. Use Auto-complete for xsl:message</a></li><li><a href="#2-review-inserted-xsl-message">2. Review Inserted xsl:message</a></li><li><a href="#3-quick-fix-include-the-xdm-view-library">3. Quick Fix: Include the xdm-view Library</a></li><li><a href="#4-run-xslt-and-review-state-in-terminal">4. Run XSLT and Review State in Terminal</a></li><li><a href="#5-benefits-of-xdm-debug-over-fn-serialize">5. Benefits of xdm:debug() over fn:serialize()</a></li></ul></li><li><a href="#xdm-trace">Tracing a value within an expression: xdm:trace()</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

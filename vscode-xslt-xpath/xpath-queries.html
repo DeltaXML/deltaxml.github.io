@@ -10,13 +10,16 @@
 
 		gtag('config', 'G-GEZCTHQENJ');
 	</script>
+	<!-- with scripts, phones show the nav behind the button in .nav-bar - nav-toggle.js; without, the nav is above the
+	     content. The class is set here, before the page is drawn, so that the nav doesn't show and then go -->
+	<script>document.documentElement.classList.add('js');</script>
 	
 
 	<!-- Basic Page Needs
 							==================================================-->
 
 	<title>XPath Tester in VS Code: Find Nodes with XPath</title>
-	<meta name="description" content="To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XPath Tester in VS Code: Find Nodes with XPath"><meta property="og:description" content="To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XPath Tester in VS Code: Find Nodes with XPath","description":"To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time.","url":"https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.2"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
+	<meta name="description" content="To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time."><link rel="canonical" href="https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html"><meta property="og:type" content="article"><meta property="og:site_name" content="VS Code XSLT/XPath"><meta property="og:title" content="XPath Tester in VS Code: Find Nodes with XPath"><meta property="og:description" content="To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time."><meta property="og:url" content="https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html"><meta property="og:image" content="https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The XSLT debugger in Visual Studio Code, stopped at a breakpoint in a stylesheet"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"XPath Tester in VS Code: Find Nodes with XPath","description":"To find nodes in an XML file with XPath, write expressions in a query file, an XPath editor below the XML file, and run them one at a time.","url":"https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html","mainEntityOfPage":"https://deltaxml.github.io/vscode-xslt-xpath/xpath-queries.html","image":"https://deltaxml.github.io/vscode-xslt-xpath/resources/og-image.png","about":{"@type":"SoftwareApplication","name":"XSLT/XPath for Visual Studio Code","url":"https://deltaxml.github.io/vscode-xslt-xpath/","softwareVersion":"2.3"},"isPartOf":{"@type":"WebSite","name":"VS Code XSLT/XPath","url":"https://deltaxml.github.io/vscode-xslt-xpath/"},"author":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"},"publisher":{"@type":"Organization","name":"DeltaXignia","url":"https://www.deltaxml.com/"}}</script>
 	<meta name="author" content="Philip Fearon">
 
 	<!-- Mobile Specific Metas
@@ -58,12 +61,21 @@
 			<div class="six columns topTitle">
 				<h3 class="remove-bottom" style="color: #aaeaaa">XSLT and XPath</h3>
 				<h5 style="color: #aaeaaa;padding-bottom:2px">for Visual Studio Code</h5>
-				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.2</span></p>
+				<p class="remove-bottom" style="color: white"><span>144K Installs</span><span class="release-version">Release 2.3</span></p>
 			</div>
 		</div>
 	</div>
+	<!-- phones only: the current page - its nav heading and label, filled in by createPages.xsl - as a button that
+	     shows the nav -->
+	<div class="nav-bar">
+		<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
+			<span class="nav-toggle-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Guide pages - this page: </span>
+			<span class="nav-bar-label">Tools › Find Nodes with XPath</span>
+		</button>
+	</div>
 	<div class="wrapper">
-		<nav aria-label="Guide pages">
+		<nav id="site-nav" aria-label="Guide pages">
 			<div class="search">
 				<input type="search" id="search-input" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off" spellcheck="false">
 			</div>
@@ -81,6 +93,7 @@
 				<li><a href="xml-catalogs.html">XML Catalogs</a></li>
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
+				<li><a href="invisible-xml.html">Invisible XML</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -121,7 +134,8 @@
 
 			<aside><strong>Requirements:</strong> SaxonJ - any edition, including Saxon-HE - set with the
 				<code>XSLT.tasks.saxonJar</code> setting, and a Java runtime on the PATH. Expressions are XPath 4.0 or
-				XPath 3.1 - see <a href="#version">XPath version</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
+				XPath 3.1 - see <a href="#version">XPath version</a> - or XSLT match patterns - see
+				<a href="#patterns">XSLT match patterns</a>. XPath 4.0 needs Saxon-PE or Saxon-EE.</aside>
 
 			<h3 id="opening">Opening the query file</h3>
 			<p>In the editor of an XML file, click the search button in the editor's title bar, or run
@@ -150,9 +164,10 @@ count(//item)
 				the names of the elements and attributes in the XML file. Each expression is checked on its own.</p>
 			<h4 id="version">XPath version</h4>
 			<p>While the query file is in the editor, the status bar shows the XPath version of its expressions:
-				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it to switch between them, or run
-				<strong>XML: Switch XPath Version of Queries (3.1 / 4.0)</strong>. The version is kept for the
-				workspace.</p>
+				<strong>XPath 4.0</strong> or <strong>XPath 3.1</strong>. Click it, or run <strong>XML: Choose Query Kind
+				(XPath 3.1 / 4.0, XSLT Patterns)</strong>, to choose another version - or
+				<a href="#patterns">XSLT match patterns</a>. <strong>XML: Switch XPath Version of Queries (3.1 /
+				4.0)</strong> switches the version alone. The choice is kept for the workspace.</p>
 			<p>Expressions are checked, auto-completed and run as that version:</p>
 			<ul>
 				<li><strong>XPath 4.0</strong> - with XPath 4.0's syntax and functions, e.g. <code>{ 'a': 1 }</code> or
@@ -166,6 +181,22 @@ count(//item)
 			<aside>Saxon-HE runs XPath 3.1 only. If XPath 4.0 is chosen with Saxon-HE, the status bar item shows a
 				warning, and the <strong>XPath Query</strong> output panel says the expression was run as XPath
 				3.1.</aside>
+			<h4 id="patterns">XSLT match patterns</h4>
+			<p>To try out the <code>match</code> pattern of an <code>xsl:template</code> before you write it, choose
+				<strong>XSLT 3.0 Patterns</strong> or <strong>XSLT 4.0 Patterns</strong> from the status bar item. Each
+				entry in the query file is then a pattern, and running it finds every node it matches - elements,
+				attributes, text, comments, processing instructions or the document node - in document order.</p>
+			<code class="block">order[@status = 'late']
+
+item[@qty &gt; 10] | item[not(@qty)]
+
+order/text()</code>
+			<p>A pattern can't use what an XSLT pattern can't, such as a function call other than those patterns
+				allow. Saxon reports these, e.g. <code>XTSE0340</code>, in the Problems view. XSLT 3.0 patterns use XPath
+				3.1, and XSLT 4.0 patterns use XPath 4.0, which needs Saxon-PE or Saxon-EE.</p>
+			<aside>As with expressions, a name without a prefix matches an element in the root element's default
+				namespace (see <a href="#namespaces">Namespaces</a>). In a stylesheet, the same pattern matches it only
+				with <code>xpath-default-namespace</code> set to that namespace.</aside>
 			<h4 id="namespaces">Namespaces</h4>
 			<p>The namespaces declared on the XML file's root element can be used without declaring them:</p>
 			<ul>
@@ -179,7 +210,8 @@ count(//item)
 				expression with a <code>declare namespace</code> line:</p>
 			<code class="block">declare namespace svg = "http://www.w3.org/2000/svg";
 //svg:rect</code>
-			<p>A declaration applies only to its own expression.</p>
+			<p>A declaration applies only to its own expression - and to those <a href="#chaining">indented under
+				it</a>.</p>
 			<h4 id="locations">Inserting the location of a node</h4>
 			<p>To start from a node in the XML file, put the cursor on it - on an element or an attribute - and press
 				<span class="shortcut">⌥G</span> / <span class="shortcut">Alt+G</span>
@@ -202,6 +234,34 @@ count(//item)
 				expression's line.</aside>
 			<p>If Saxon reports an error, such as a syntax error, it's shown in the Problems view, at the place in the
 				expression where Saxon found it.</p>
+
+			<h3 id="chaining">Running on the results of another expression</h3>
+			<p>Indent an expression under another to run it on that one's results, not on the whole file. Indent
+				another under it to go further:</p>
+			<code class="block">//order[@status = 'late']
+
+  item[@qty &gt; 10]
+
+    @sku</code>
+			<p>The <strong>▶ Run</strong> of an indented expression names the expression it runs on, such as
+				<strong>▶ Run on results of //order[@status = 'late']</strong>. Running it runs the expressions it's
+				indented under first, in turn. An expression is under the nearest expression before it that's
+				indented less. Indent each one more than the one it's under, and it doesn't matter by how much.
+				Enter keeps an expression's indentation, and its next lines are indented from it - as is each expression
+				when the query file is formatted.</p>
+			<ul>
+				<li><strong>XPath expressions</strong> - each item of the results is the context item of the indented
+					expression, in turn, and what it finds for each is put together. Nodes are in document order,
+					each once, as <code>/</code> gives them. So <code>item[@qty &gt; 10]</code> above finds the items of
+					late orders.</li>
+				<li><strong>XSLT match patterns</strong> - the indented pattern finds the nodes it matches within the
+					results: in them, at any depth, and the results themselves. This is like a template rule for
+					nodes within those an outer rule matched.</li>
+			</ul>
+			<p>Auto-completion in an indented expression offers names in that context: for XPath, the children and
+				attributes of the elements found by the expressions above, and for patterns, any element within
+				them.</p>
+			<p>If an expression it's indented under has an error, Saxon's error is shown at that expression.</p>
 
 			<h3 id="results">Results</h3>
 			<p>After each expression run, its result is shown in brief, at the end of its last line:</p>
@@ -255,9 +315,10 @@ count(//item)
 			</ul>
 		</div>
 	</main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#opening">Opening the query file</a></li><li><a href="#writing">Writing expressions</a><ul><li><a href="#version">XPath version</a></li><li><a href="#namespaces">Namespaces</a></li><li><a href="#locations">Inserting the location of a node</a></li></ul></li><li><a href="#running">Running an expression</a></li><li><a href="#results">Results</a></li><li><a href="#switching">Switching between XML files</a></li><li><a href="#limitations">Limitations</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#opening">Opening the query file</a></li><li><a href="#writing">Writing expressions</a><ul><li><a href="#version">XPath version</a></li><li><a href="#patterns">XSLT match patterns</a></li><li><a href="#namespaces">Namespaces</a></li><li><a href="#locations">Inserting the location of a node</a></li></ul></li><li><a href="#running">Running an expression</a></li><li><a href="#chaining">Running on the results of another expression</a></li><li><a href="#results">Results</a></li><li><a href="#switching">Switching between XML files</a></li><li><a href="#limitations">Limitations</a></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
+	<script src="resources/nav-toggle.js" defer></script>
 </body>
 
 </html>

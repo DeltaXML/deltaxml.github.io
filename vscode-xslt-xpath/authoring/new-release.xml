@@ -3,15 +3,48 @@
 	<head>
 		<title>What's New in the XSLT/XPath Extension for VS Code</title>
 		<!-- the page's description for search results, in place of its first paragraph -->
-		<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0, 2.1 and 2.2, from the debugger and XSpec to Schematron and profiling."/>
+		<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML."/>
 	</head>
     <div class="main">
         
         <div class="two-thirds column">
             <p>
-                Highlights of the features added in releases 2.0, 2.1 and 2.2:
+                Highlights of the features added in releases 2.0, 2.1, 2.2 and 2.3:
             </p>
+            <h3>Release 2.3</h3>
+            <p class="release-date"><time datetime="2026-12-08">8 December 2026</time></p>
+            <ul>
+                <li><strong><a href="invisible-xml.html">Invisible XML</a></strong> - grammars in <code>.ixml</code>
+                    files are highlighted by what each rule makes - an element, an attribute or nothing - and checked as
+                    you type by the linter.
+                    Auto-completion of rule names, Unicode character classes and encoded characters by name, quick fixes,
+                    navigation, rename, and a hover showing the shape of the XML a rule makes</li>
+                <li><strong><a href="invisible-xml.html#builder">Invisible XML grammar builder</a></strong> - a sample
+                    input beside the grammar, and the XML it parses to beside that, parsed again as you type. Where the
+                    sample doesn't match, it's marked with what was expected; click in the sample or the result to see
+                    the matching part of the other, and the rule that made it; ambiguous parses are marked. Works with
+                    any SaxonJ edition, including Saxon-HE</li>
+                <li><strong><a href="editing.html#xml-completion">XML completion from the document</a></strong> - in
+                    an XML file without a schema, auto-completion offers the element names, attributes and values the
+                    document itself uses. In XSLT, <a href="editing-xslt.html#literal-result-elements">literal result
+                    elements</a> get the same, with XSLT instructions between them taken as if they weren't there - and,
+                    for HTML output, HTML's elements, attributes and values</li>
+                <li><strong><a href="xpath-queries.html#patterns">Find Nodes with XSLT match patterns</a></strong> - try
+                    out a template's <code>match</code> pattern on an XML file before writing it into a stylesheet: each
+                    pattern in the query file finds every node it matches</li>
+                <li><strong><a href="xpath-queries.html#chaining">Find Nodes: chained queries</a></strong> - an
+                    expression indented under another runs on that one's results, with auto-completion of the names in
+                    that context</li>
+                <li><strong><a href="editing-xslt.html#function-options">Options of built-in functions</a></strong> -
+                    the options map of e.g. <code>parse-json</code>, <code>serialize</code> or <code>transform</code> is
+                    checked against the options the function has, as Saxon 13 implements them, with auto-completion,
+                    hover and quick fixes</li>
+                <li><strong><a href="xspec.html#timeline">XSpec runs in the tested file's timeline</a></strong> - each
+                    run is shown in the Timeline of the stylesheet or Schematron schema the XSpec file tests, as well as
+                    the XSpec file's own</li>
+            </ul>
             <h3>Release 2.2</h3>
+            <p class="release-date"><time datetime="2026-11-24">24 November 2026</time></p>
             <ul>
                 <li><strong><a href="schematron.html">Schematron</a></strong> - For editing, Schematron files are checked as
                     SchXslt2, the processor XSpec uses. There are quick fixes for any XSLT instructions
@@ -59,6 +92,7 @@
                     long its tests took on each run</li>
             </ul>
             <h3>Release 2.1</h3>
+            <p class="release-date"><time datetime="2026-11-05">5 November 2026</time></p>
             <ul>
                 <li><strong><a href="debugger.html">Step-through debugging</a></strong> - debug stylesheets with SaxonJ
                     (any edition, including Saxon-HE): breakpoints with conditions, hit counts and logpoints, stepping
@@ -94,6 +128,7 @@
                     the Refactor Preview before they're made</li>
             </ul>
             <h3>Release 2.0</h3>
+            <p class="release-date"><time datetime="2026-10-02">2 October 2026</time></p>
             <ul>
                 <li><strong><a href="xslt40.html">Full language support for XSLT 4.0 in Saxon 13</a></strong> - type-aware
                     auto-completion, checks, hover help and refactoring for the XSLT 4.0 and XPath 4.0 features Saxon 13

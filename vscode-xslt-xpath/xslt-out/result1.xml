@@ -11,6 +11,8 @@
 		gtag('config', 'G-GEZCTHQENJ');
 	
 	
+	document.documentElement.classList.add('js');
+	
 
 	
 
@@ -58,6 +60,14 @@
 		
 	
 	
+	
+		
+			
+			Guide pages - this page: 
+			Guide pages
+		
+	
+	
 		
 			
 				
@@ -71,6 +81,7 @@
 			
 		
 		
+	
 	
 	
 	
