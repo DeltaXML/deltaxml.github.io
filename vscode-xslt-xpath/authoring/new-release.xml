@@ -28,6 +28,12 @@
                     document itself uses. In XSLT, <a href="editing-xslt.html#literal-result-elements">literal result
                     elements</a> get the same, with XSLT instructions between them taken as if they weren't there - and,
                     for HTML output, HTML's elements, attributes and values</li>
+                <li><strong><a href="xpath-queries.html#patterns">Find Nodes with XSLT match patterns</a></strong> - try
+                    out a template's <code>match</code> pattern on an XML file before writing it into a stylesheet: each
+                    pattern in the query file finds every node it matches</li>
+                <li><strong><a href="xpath-queries.html#chaining">Find Nodes: chained queries</a></strong> - an
+                    expression indented under another runs on that one's results, with auto-completion of the names in
+                    that context</li>
                 <li><strong><a href="editing-xslt.html#function-options">Options of built-in functions</a></strong> -
                     the options map of e.g. <code>parse-json</code>, <code>serialize</code> or <code>transform</code> is
                     checked against the options the function has, as Saxon 13 implements them, with auto-completion,
