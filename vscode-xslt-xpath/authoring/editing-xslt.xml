@@ -347,10 +347,11 @@
 				content</strong> - for an <code>xsl:switch</code> on an enumeration type that doesn't test all its values, see
 				<a href="xslt40-records.html#switch">xsl:switch on an enumeration</a></li>
 			<li><strong>Remove duplicate enum value</strong> - for an enumeration type with a duplicate value</li>
-			<li><strong>Add missing @param</strong>, <strong>Add missing @field</strong> and <strong>Add missing
-				@variable</strong> - for a documentation note without an <code>@param</code> for each parameter, an
-				<code>@field</code> for each record field, or (in a module note) an <code>@variable</code> for each global
-				variable, see <a href="xslt40-notes.html#checks">Code Documentation</a></li>
+			<li><strong>Add missing @param</strong>, <strong>Add missing @field</strong>, <strong>Add missing
+				@value</strong> and <strong>Add missing @variable</strong> - for a documentation note without an
+				<code>@param</code> for each parameter, an <code>@field</code> for each record field, an
+				<code>@value</code> for each enumeration value, or (in a module note) an <code>@variable</code> for each
+				global variable, see <a href="xslt40-notes.html#checks">Code Documentation</a></li>
 			<li><strong>Exclude with use-when="false()"</strong> - for an <code>xsl:note</code> in an XSLT 3.0 stylesheet, see
 				<a href="xslt40-notes.html#xslt30">Notes in XSLT 3.0</a></li>
 			<li><strong>Add mode="#current"</strong> (preferred) and <strong>Add mode="#default"</strong> - for an

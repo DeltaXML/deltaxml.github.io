@@ -346,24 +346,31 @@
 			<p>Hovering over the name of an enumeration type - or a global variable or parameter, a parameter of a
 				function or template, or a record field, with the type - lists its values - on one line for a few values, otherwise as a list. For a type declared as another, or as a
 				choice of enumeration types, the values are those it resolves to.</p>
+			<p>When the <code>xsl:item-type</code> has a <a href="xslt40-notes.html">documentation note</a> with
+				<code>@value</code> tags, e.g. <code>@value red for warnings</code>, each value's text is shown with it
+				in these hovers, with the value in the auto-completion suggestions, and when hovering over a string
+				literal that's a value of the type, e.g. <code>'red'</code> in <code>select="'red'"</code>.</p>
 			<p>
 				<figure>
 					<img src="resources/enum-values-hover.png" class="scale-with-grid">
 					<figcaption style="margin:auto"><i>Hover over the name of an enumeration type, showing its values</i></figcaption>
 				</figure>
 			</p>
-			<h4 id="renaming-a-value">Renaming a value</h4>
+			<h4 id="rename-value">Renaming a value</h4>
 			<p>Rename Symbol (<span class="shortcut">F2</span>) on an enumeration value - in its <code>enum(...)</code>
-				declaration, or a string literal for it - renames the value and the string literals that refer to it:
+				declaration, a string literal for it, or an <code>@value</code> tag of a documentation note - renames the
+				value and the string literals that refer to it:
 				variable values, function arguments (including keyword arguments), record field values in
-				map constructors, typed <code>let</code> bindings and <code>xsl:switch</code> cases. Find All References
+				map constructors, typed <code>let</code> bindings and <code>xsl:switch</code> cases - and its
+				<code>@value</code> tags, quoted if the new value isn't an NCName. Find All References
 				(<span class="shortcut">⌥⇧F12</span>) lists them.</p>
 			<ul>
 				<li>Only the values of that type are renamed - not the same value in another enumeration type. An
 					inline <code>enum(...)</code> type is identified by its values.</li>
 				<li>The value is renamed in imported modules too.</li>
 				<li>A new name that's already a value of the type is rejected. A quote in the new value must be
-					doubled, e.g. <code>don''t</code>.</li>
+					doubled, e.g. <code>don''t</code> - except when renaming from an <code>@value</code> tag, where the
+					value is typed as it is.</li>
 			</ul>
 			<h4 id="switch">xsl:switch on an enumeration</h4>
 			<p>The XSLT 4.0 <code>xsl:switch</code> instruction selects an <code>xsl:when</code> by comparing a
@@ -396,7 +403,7 @@
 		</div>
 
 	</main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#declaring">Declaring types</a><ul><li><a href="#auto-completion-for-types">Auto-completion for types</a></li><li><a href="#checks-on-declarations">Checks on declarations</a></li></ul></li><li><a href="#building-records">Building records</a><ul><li><a href="#map-constructors">Map constructors</a></li><li><a href="#the-xsl-map-instruction">The xsl:map instruction</a></li><li><a href="#the-xsl-record-instruction">The xsl:record instruction</a></li><li><a href="#checks-on-records">Checks on records</a></li><li><a href="#where-the-record-type-comes-from">Where the record type comes from</a></li></ul></li><li><a href="#using-records">Using records</a><ul><li><a href="#lookups">Lookups</a></li><li><a href="#hover-and-navigation">Hover and navigation</a></li><li><a href="#rename-field">Renaming a field</a></li><li><a href="#path-steps-on-records-jnodes">Path steps on records (JNodes)</a></li></ul></li><li><a href="#record-refactoring">Refactoring: Extract record type</a></li><li><a href="#enums">Enumeration types</a><ul><li><a href="#auto-completion-for-values">Auto-completion for values</a></li><li><a href="#renaming-a-value">Renaming a value</a></li><li><a href="#switch">xsl:switch on an enumeration</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#declaring">Declaring types</a><ul><li><a href="#auto-completion-for-types">Auto-completion for types</a></li><li><a href="#checks-on-declarations">Checks on declarations</a></li></ul></li><li><a href="#building-records">Building records</a><ul><li><a href="#map-constructors">Map constructors</a></li><li><a href="#the-xsl-map-instruction">The xsl:map instruction</a></li><li><a href="#the-xsl-record-instruction">The xsl:record instruction</a></li><li><a href="#checks-on-records">Checks on records</a></li><li><a href="#where-the-record-type-comes-from">Where the record type comes from</a></li></ul></li><li><a href="#using-records">Using records</a><ul><li><a href="#lookups">Lookups</a></li><li><a href="#hover-and-navigation">Hover and navigation</a></li><li><a href="#rename-field">Renaming a field</a></li><li><a href="#path-steps-on-records-jnodes">Path steps on records (JNodes)</a></li></ul></li><li><a href="#record-refactoring">Refactoring: Extract record type</a></li><li><a href="#enums">Enumeration types</a><ul><li><a href="#auto-completion-for-values">Auto-completion for values</a></li><li><a href="#rename-value">Renaming a value</a></li><li><a href="#switch">xsl:switch on an enumeration</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
 	<script src="resources/nav-toggle.js" defer></script>

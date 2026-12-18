@@ -39,6 +39,7 @@
 					parameter</li>
 				<li><code>@return</code> - the result of a function or template</li>
 				<li><code>@field name</code> - a field of a record type, for an <code>xsl:item-type</code></li>
+				<li><code>@value value</code> - a value of an enumeration type, for an <code>xsl:item-type</code></li>
 				<li><code>@variable $name</code> - a global variable, in a module note</li>
 				<li><code>@see</code> - a related function, template, item type, variable or URI - see
 					<a href="#references">References to other declarations</a></li>
@@ -50,6 +51,18 @@
 			<p><code>@field</code> isn't an xqDoc tag: the extension adds it, in the same style, for documenting
 				records. A field name that isn't an NCName is quoted, as in the record type - for example
 				<code>@field 'unit name' e.g. cm</code>.</p>
+			<p><code>@value</code> isn't an xqDoc tag either: it documents each value of an enumeration type in the same
+				way. A value that isn't an NCName is quoted - for example <code>@value 'dark red'</code>, or
+				<code>@value ''</code> for an empty string:</p>
+			<code class="block">&lt;xsl:item-type name="cx:colour" as="enum('red', 'green', 'dark red')"&gt;
+  &lt;xsl:note format="xdoc-md"&gt;
+    A fill colour.
+
+    @value red for warnings
+    @value green the default
+    @value 'dark red' for errors
+  &lt;/xsl:note&gt;
+&lt;/xsl:item-type&gt;</code>
 			<figure>
 				<img src="resources/xsl-note-field-tags.png" class="scale-with-grid" />
 				<figcaption style="margin:auto"><i>A note on an <code>xsl:item-type</code>, with an <code>@field</code> tag for each field of its record type.</i></figcaption>
@@ -70,7 +83,8 @@
 			<ul>
 				<li>an <code>@param</code> for each parameter, and an <code>@return</code> for a function (or a
 					template with an <code>as</code> attribute)</li>
-				<li>for an <code>xsl:item-type</code> with a record type, an <code>@field</code> for each field</li>
+				<li>for an <code>xsl:item-type</code> with a record type, an <code>@field</code> for each field - or
+					with an enumeration type, an <code>@value</code> for each value</li>
 				<li>for a module note, an <code>@param</code> or <code>@variable</code> for each global parameter or
 					variable that has no note of its own</li>
 			</ul>
@@ -88,12 +102,13 @@
 				<code>xdoc-md</code> as its value.</p>
 			<p>Within a note, typing <code>@</code> offers the tags that apply: <code>@see</code>, <code>@since</code>
 				and <code>@deprecated</code> for every note, with <code>@field</code> for an
-				<code>xsl:item-type</code>; <code>@param</code>, <code>@return</code> and <code>@error</code> for a
+				<code>xsl:item-type</code> with a record type, or <code>@value</code> for one with an enumeration type; <code>@param</code>, <code>@return</code> and <code>@error</code> for a
 				function or template; and <code>@param</code>, <code>@variable</code>, <code>@author</code> and
 				<code>@version</code> for a module note. The note of a global <code>xsl:param</code> or
 				<code>xsl:variable</code> is offered only <code>@see</code>, <code>@since</code> and
 				<code>@deprecated</code>. After <code>@param</code>, the parameter names without an
-				<code>@param</code> yet are offered - and likewise after <code>@field</code> and <code>@variable</code>.</p>
+				<code>@param</code> yet are offered - and likewise after <code>@field</code>, <code>@value</code> and
+				<code>@variable</code>.</p>
 			<figure>
 				<img src="resources/add-documentation.png" class="scale-with-grid" />
 				<figcaption style="margin:auto"><i>The code action 'Add documentation note' is offered on selecting a function element.</i></figcaption>
@@ -117,6 +132,12 @@
 					lookup, a child step on a JNode, a map constructor key and an <code>xsl:map-entry</code>. For an item
 					type declared as another, e.g. <code>as="cx:point"</code>, the other type's <code>@field</code> text
 					is used.</li>
+				<li><strong>Enumeration values</strong> - the <code>@value</code> text is shown in hover help on a string
+					literal that's a value of the type, e.g. <code>'red'</code> in <code>select="'red'"</code>, with each
+					value in the hover help on the type - or on a variable, parameter or record field with the type - and
+					with the value suggestions of auto-completion. For an item type declared as another, or as a choice of
+					types, e.g. <code>as="(cx:colour | enum('none'))"</code>, the <code>@value</code> text of the type
+					declaring the value is used.</li>
 				<li><strong>Variable references</strong> - on a reference to a global parameter or variable, e.g.
 					<code>$scale</code>, or the <code>name</code> of its declaration, its type and documentation are
 					shown - see <a href="#module-notes">Module notes</a>. On a reference to a parameter of a function or
@@ -246,7 +267,7 @@
 				<a href="settings.html#xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</a>.</aside>
 
 			<h3 id="highlighting">Highlighting Details</h3>
-			<p>The content of a note is highlighted as documentation: tags, parameter and field names, code, bold and
+			<p>The content of a note is highlighted as documentation: tags, parameter and field names, values, code, bold and
 				italic text, headings and links each have their own semantic token type. The token types have fallbacks, so
 				they're highlighted in most color themes. To change their colors, add rules for the token types
 				<code>xdocText</code>, <code>xdocTag</code>, <code>xdocParam</code>, <code>xdocCode</code>,
@@ -261,22 +282,28 @@
 
 			<h3 id="checks">Tag Checks</h3>
 			<p>The <code>@param</code> tags are checked against the <code>xsl:param</code> elements of the function
-				or template, and the <code>@field</code> tags against the fields of the item type's record type:</p>
+				or template, the <code>@field</code> tags against the fields of the item type's record type, and the
+				<code>@value</code> tags against the values of its enumeration type:</p>
 			<ul>
-				<li>an <code>@param</code> for a name that isn't a parameter, or an <code>@field</code> for a name that
-					isn't a field, is a warning</li>
-				<li>a second <code>@param</code> for the same parameter, or <code>@field</code> for the same field, is a
-					warning</li>
+				<li>an <code>@param</code> for a name that isn't a parameter, an <code>@field</code> for a name that
+					isn't a field, or an <code>@value</code> for a value that isn't one of the type's, is a warning</li>
+				<li>a second <code>@param</code> for the same parameter, <code>@field</code> for the same field, or
+					<code>@value</code> for the same value, is a warning</li>
 				<li>when a note has <code>@param</code> tags, parameters without one are reported as information, with
 					an <strong>Add missing @param</strong> quick fix - and likewise fields without an <code>@field</code>,
-					with an <strong>Add missing @field</strong> quick fix</li>
+					with an <strong>Add missing @field</strong> quick fix, and values without an <code>@value</code>, with
+					an <strong>Add missing @value</strong> quick fix</li>
 				<li>an <code>@field</code> in the note of a function or template, or of an item type that isn't a record
-					type, is a warning</li>
+					type, is a warning - and so is an <code>@value</code> where there's no enumeration type</li>
 				<li>an <code>@param</code>, <code>@return</code> or <code>@error</code> in the note of an
 					<code>xsl:item-type</code> is a warning</li>
 				<li>an <code>@see</code> reference that refers to no declaration, e.g. <code>@see my:aera#2</code>, is a
 					warning - but not other text, e.g. a URL, or a built-in function or type, e.g. <code>fn:sum#1</code></li>
 			</ul>
+			<p>Renaming a record field or an enumeration value renames its <code>@field</code> or <code>@value</code>
+				tags too - and either can be renamed from the tag - see
+				<a href="xslt40-records.html#rename-field">Renaming a field</a> and
+				<a href="xslt40-records.html#rename-value">Renaming a value</a>.</p>
 			<p>In a module note, the <code>@param</code> and <code>@variable</code> tags are checked against the global
 				parameters and variables in the same way: when the note has <code>@variable</code> tags, global variables
 				without one are reported as information, with an <strong>Add missing @variable</strong> quick fix - as

@@ -182,7 +182,7 @@
 						<li><a href="xslt40-notes.html#where-shown">Shown in hover and signature help</a></li>
 						<li><a href="xslt40-notes.html#references"><code>@see</code> references</a>, with navigation and
 							rename</li>
-						<li><a href="xslt40-notes.html#checks">Checks</a> of <code>@param</code> and <code>@field</code> tags</li>
+						<li><a href="xslt40-notes.html#checks">Checks</a> of <code>@param</code>, <code>@field</code> and <code>@value</code> tags</li>
 						<li><a href="xslt40-notes.html#module-notes">Module notes</a> for stylesheets</li>
 						<li><a href="xslt40-notes.html#highlighting">Highlighting</a> and auto-completion for tags and
 							references</li>
