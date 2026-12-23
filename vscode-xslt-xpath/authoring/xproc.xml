@@ -75,6 +75,9 @@
 				<li><strong>connections</strong> - a <code>pipe</code>, <code>p:pipe</code> or <code>depends</code> that
 					names a step or port that can't be read there, steps connected in a loop, two steps with the same
 					name, and a step whose primary input has nothing to read</li>
+				<li><strong>files</strong> - an <code>href</code> whose file isn't found, unless the pipeline itself writes
+					the file. It's a warning where the file may not be needed, e.g. the default of a
+					<code>p:input</code></li>
 			</ul>
 			<p>Quick fixes add a required option or attribute, connect an input port, and import the library of an
 				extension step. The checks are made without running XML Calabash, which reports anything else when the
@@ -94,7 +97,8 @@
 					names, ports, options, variables and step types. For a step type, and its ports and options, they
 					include the other pipelines in the workspace</li>
 				<li><strong>Links</strong> - Cmd/Ctrl+click on an <code>href</code> to open the file: an imported library,
-					a stylesheet, a schema or another document</li>
+					a stylesheet, a schema or another document. If the file doesn't exist, VS Code offers to create
+					it</li>
 				<li><strong>Outline</strong> - each element is shown with what identifies it: a step's name and type, a
 					port, the file of an import, the test of a <code>p:when</code>. The breadcrumbs and Go to Symbol show
 					the same</li>
