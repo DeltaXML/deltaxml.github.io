@@ -196,6 +196,13 @@
 				extension step. The checks are made without running XML Calabash, which reports anything else when the
 				pipeline runs.</p>
 
+			<h4 id="inline-xslt">Inline stylesheets</h4>
+			<p>A stylesheet written inside the pipeline, for a step's <code>stylesheet</code> port, is checked as an XSLT file
+				is, with the namespaces the pipeline declares. It isn't checked if the pipeline changes it before it's run -
+				e.g. where an attribute in it has a value template that the pipeline expands.</p>
+			<aside>It's better to keep a stylesheet in its own file and refer to it with <code>href</code>: auto-completion,
+				navigation, quick fixes, Quick Run and the debugger for XSLT only work there.</aside>
+
 			<h3 id="navigation">Navigation</h3>
 			<ul>
 				<li><strong>Go to Definition</strong> (<span class="shortcut">F12</span>), <strong>Find All
@@ -401,7 +408,7 @@
 		</div>
 
 	</main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#editing">Editing pipelines</a><ul><li><a href="#highlighting">Syntax highlighting</a></li><li><a href="#completion">Auto-completion</a></li><li><a href="#hover">Hover help</a></li></ul></li><li><a href="#problems">Problems</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#running">Running a pipeline</a><ul><li><a href="#setup">Setting up XML Calabash</a></li><li><a href="#quick-run">Quick Run</a></li><li><a href="#port-files">Opening the input and result files</a></li><li><a href="#edit-task">Editing the task</a></li><li><a href="#task-properties">Task properties</a></li></ul></li><li><a href="#processors">Schematron, Invisible XML and XSpec in pipelines</a><ul><li><a href="#schematron-steps">Schematron</a></li><li><a href="#ixml-steps">Invisible XML</a></li><li><a href="#xspec-steps">XSpec</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#editing">Editing pipelines</a><ul><li><a href="#highlighting">Syntax highlighting</a></li><li><a href="#completion">Auto-completion</a></li><li><a href="#hover">Hover help</a></li></ul></li><li><a href="#problems">Problems</a><ul><li><a href="#inline-xslt">Inline stylesheets</a></li></ul></li><li><a href="#navigation">Navigation</a></li><li><a href="#running">Running a pipeline</a><ul><li><a href="#setup">Setting up XML Calabash</a></li><li><a href="#quick-run">Quick Run</a></li><li><a href="#port-files">Opening the input and result files</a></li><li><a href="#edit-task">Editing the task</a></li><li><a href="#task-properties">Task properties</a></li></ul></li><li><a href="#processors">Schematron, Invisible XML and XSpec in pipelines</a><ul><li><a href="#schematron-steps">Schematron</a></li><li><a href="#ixml-steps">Invisible XML</a></li><li><a href="#xspec-steps">XSpec</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
 	<script src="resources/nav-toggle.js" defer></script>

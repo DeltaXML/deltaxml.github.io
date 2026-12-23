@@ -3420,6 +3420,13 @@ date: day, -" ", month, -" ", year.
 				extension step. The checks are made without running XML Calabash, which reports anything else when the
 				pipeline runs.</p>
 
+			<h4 id="xproc--inline-xslt">Inline stylesheets</h4>
+			<p>A stylesheet written inside the pipeline, for a step's <code>stylesheet</code> port, is checked as an XSLT file
+				is, with the namespaces the pipeline declares. It isn't checked if the pipeline changes it before it's run -
+				e.g. where an attribute in it has a value template that the pipeline expands.</p>
+			<aside>It's better to keep a stylesheet in its own file and refer to it with <code>href</code>: auto-completion,
+				navigation, quick fixes, Quick Run and the debugger for XSLT only work there.</aside>
+
 			<h3 id="xproc--navigation">Navigation</h3>
 			<ul>
 				<li><strong>Go to Definition</strong> (<span class="shortcut">F12</span>), <strong>Find All
