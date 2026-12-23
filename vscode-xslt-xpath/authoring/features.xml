@@ -3,7 +3,7 @@
 	<head>
 		<title>XSLT/XPath Extension for VS Code: Features</title>
 		<!-- the page's description for search results, in place of its first paragraph -->
-		<meta name="description" content="Features of the XSLT/XPath extension for VS Code: XSLT 4.0, checks that understand XPath, a debugger that steps into XPath, XSpec, Schematron and profiling."/>
+		<meta name="description" content="Features of the XSLT/XPath extension for VS Code: XSLT 4.0, checks that understand XPath, a debugger that steps into XPath, XSpec, Schematron, XProc and profiling."/>
 	</head>
 	<div class="main">
 
@@ -23,6 +23,7 @@
 						<li class="notable"><a href="xspec.html">XSpec</a> testing and coverage</li>
 						<li class="notable"><a href="schematron.html">Schematron</a> with debugging</li>
 						<li class="notable"><a href="invisible-xml.html">Invisible XML</a> grammars with a live grammar builder</li>
+						<li><a href="xproc.html">XProc 3</a> pipelines, with checks of steps, ports and options</li>
 						<li><a href="editing.html">XML</a> editing, formatting and navigation</li>
 						<li><a href="xml-catalogs.html">XML catalogs</a> and <a href="xslt-packages.html#workspace-packages">package indexing</a> for imports</li>
 					</ul>
@@ -127,6 +128,7 @@
 							<span class="shortcut">Ctrl+Alt+R</span>)</li>
 						<li><a href="run-xslt.html">Tasks</a> for <a href="run-xslt.html#saxonj-tasks">SaxonJ</a>,
 							<a href="run-xslt.html#saxonjs-tasks">SaxonJS</a> and <a href="run-xslt.html#saxonc-tasks">SaxonC</a></li>
+						<li><a href="xproc.html#running">XProc pipelines</a> with XML Calabash 3</li>
 						<li><code>xsl:param</code> values set by tasks or user prompts</li>
 						<li><a href="xml-catalogs.html">XML catalogs</a> for <code>xsl:import</code> URIs</li>
 						<li class="notable">Configuration free <a href="xslt-packages.html">XSLT Packages</a></li>

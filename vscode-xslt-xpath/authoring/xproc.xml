@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>XProc 3 Pipelines in VS Code</title>
+		<meta name="description" content="XProc 3 in VS Code: pipelines checked as you type, completion of steps, options and ports, navigation of steps and ports, and Quick Run with XML Calabash."/>
+	</head>
+	<div class="main">
+
+		<div class="two-thirds column">
+			<p><a href="https://xproc.org/">XProc</a> is an XML language for pipelines: a series of steps - transform with
+				XSLT, validate with Schematron, expand XIncludes, read or write files - where the output of one is the
+				input of the next. The extension supports editing XProc 3 pipelines, in <code>.xpl</code> and
+				<code>.xproc</code> files, and running them with
+				<a href="https://docs.xmlcalabash.com/">XML Calabash 3</a>.</p>
+			<p>A short example - it expands a report's XIncludes, validates it, then transforms it to HTML:</p>
+			<code class="block">&lt;p:declare-step xmlns:p="http://www.w3.org/ns/xproc" version="3.1">
+  &lt;p:input port="source"/>
+  &lt;p:output port="result"/>
+  &lt;p:option name="theme" select="'light'"/>
+
+  &lt;p:xinclude/>
+
+  &lt;p:validate-with-schematron>
+    &lt;p:with-input port="schema" href="report.sch"/>
+  &lt;/p:validate-with-schematron>
+
+  &lt;p:xslt parameters="map { 'theme': $theme }">
+    &lt;p:with-input port="stylesheet" href="report.xsl"/>
+  &lt;/p:xslt>
+&lt;/p:declare-step></code>
+			<p>Editing needs no setup. To run a pipeline, <a href="#setup">set the path of XML Calabash</a>, then press the
+				play button in the editor's title bar - see <a href="#running">Running a pipeline</a>.</p>
+			<aside>The extension follows XProc 3.1 as XML Calabash implements it, so other XProc processors may differ. A
+				pipeline with <code>version="3.0"</code> is checked in the same way. An XProc 1.0 pipeline is only checked
+				as XML, and can't be run.</aside>
+
+			<h3 id="editing">Editing pipelines</h3>
+			<h4 id="highlighting">Syntax highlighting</h4>
+			<p>XPath is highlighted wherever a pipeline has it - in <code>select</code>, <code>test</code> and
+				<code>match</code> attributes, in a step's options that are XPath expressions, and in the value templates
+				of attributes and inline documents.</p>
+
+			<h4 id="completion">Auto-completion</h4>
+			<ul>
+				<li><strong>Steps</strong> - the standard steps, XML Calabash's extension steps (<code>cx:</code>), and
+					those the pipeline declares or imports. A step is inserted with its required options, and a
+					<code>p:with-input</code> for each input port that must be connected. For an extension step, the
+					<code>p:import</code> of its library is added too</li>
+				<li><strong>Options</strong> - in a step's start tag, the options not yet set, and the values of an option
+					that has a list of them</li>
+				<li><strong>Ports and step names</strong> - in <code>port</code>, <code>pipe</code>, <code>step</code>
+					and <code>depends</code> attributes, those that can be used there</li>
+				<li><strong>XPath</strong> - functions, including XProc's own such as <code>p:document-property</code>,
+					and the options and variables in scope</li>
+			</ul>
+			<p>In an empty file, auto-completion offers a new <code>p:declare-step</code> or <code>p:library</code>.</p>
+
+			<h4 id="hover">Hover help</h4>
+			<p>Hover over a step for what it does, with its ports and options; over an option or port for its description;
+				and over an XProc function for its signature. A step name, port or variable shows the tag that declares
+				it.</p>
+
+			<h3 id="problems">Problems</h3>
+			<p>Problems are shown as you type, with the XProc error code where there is one. As well as errors in XPath
+				expressions, and options and variables that aren't declared or used, they include:</p>
+			<ul>
+				<li><strong>steps</strong> - a step that isn't declared or imported, or has an element it can't
+					contain</li>
+				<li><strong>options</strong> - one the step doesn't have, a required option that's missing, one set twice,
+					or a value that isn't allowed - e.g. <em>XS0031: p:xinclude has no option 'nme' - its options are:
+					fixup-xml-base, fixup-xml-lang</em></li>
+				<li><strong>ports</strong> - one the step doesn't have, a port connected twice, or an input port that must
+					be connected and isn't - e.g. <em>XS0003: the input port 'schema' of p:validate-with-schematron isn't
+					connected</em></li>
+				<li><strong>connections</strong> - a <code>pipe</code>, <code>p:pipe</code> or <code>depends</code> that
+					names a step or port that can't be read there, steps connected in a loop, two steps with the same
+					name, and a step whose primary input has nothing to read</li>
+			</ul>
+			<p>Quick fixes add a required option or attribute, connect an input port, and import the library of an
+				extension step. The checks are made without running XML Calabash, which reports anything else when the
+				pipeline runs.</p>
+
+			<h3 id="navigation">Navigation</h3>
+			<ul>
+				<li><strong>Go to Definition</strong> (<span class="shortcut">F12</span>), <strong>Find All
+					References</strong> and <strong>Rename Symbol</strong> (<span class="shortcut">F2</span>) work for step
+					names, ports, options, variables and step types. For a step type, and its ports and options, they
+					include the other pipelines in the workspace</li>
+				<li><strong>Links</strong> - Cmd/Ctrl+click on an <code>href</code> to open the file: an imported library,
+					a stylesheet, a schema or another document</li>
+				<li><strong>Outline</strong> - each element is shown with what identifies it: a step's name and type, a
+					port, the file of an import, the test of a <code>p:when</code>. The breadcrumbs and Go to Symbol show
+					the same</li>
+			</ul>
+
+			<h3 id="running">Running a pipeline</h3>
+			<p>Pipelines are run by <strong>XML Calabash 3</strong>, a separate download. As with
+				<a href="quick-run.html">Quick Run</a> for XSLT, the first run creates a task for you, and later runs
+				reuse it.</p>
+
+			<h4 id="setup">Setting up XML Calabash</h4>
+			<ol>
+				<li>Install <a href="https://adoptium.net/">Java</a> 11 or later, if you don't have it, with
+					<code>java</code> on the PATH.</li>
+				<li>Download XML Calabash 3 from its
+					<a href="https://codeberg.org/xmlcalabash/xmlcalabash3/releases">releases page</a> and unzip it.</li>
+				<li>Set <code>XSLT.tasks.xmlCalabashPath</code> to the unzipped folder, usually as a user setting:</li>
+			</ol>
+			<code class="block">"XSLT.tasks.xmlCalabashPath": "/Users/me/xmlcalabash-3.1.4"</code>
+			<p>The setting can also be the path of the <code>xmlcalabash-app</code> jar in that folder. On Windows, write
+				each <code>\</code> as <code>\\</code>.</p>
+			<aside>XML Calabash comes with its own copy of Saxon-HE, in its <code>lib</code> folder, and uses that for
+				<code>p:xslt</code> and other steps - not the Saxon jar of the <code>XSLT.tasks.saxonJar</code>
+				setting.</aside>
+
+			<h4 id="quick-run">Quick Run</h4>
+			<p>Open the folder your pipeline is in - its task is saved in the folder's <code>.vscode/tasks.json</code>.
+				Then, with the pipeline in the active editor, click the play button in the editor's title bar, or run
+				<strong>XProc: Quick Run with XML Calabash</strong> from the Command Palette.</p>
+			<p>The first time, you're asked for a file for each input port that needs one. These are saved in a new task,
+				named after the pipeline, so you aren't asked for them again. Each time, you're asked for:</p>
+			<ul>
+				<li>the file to write the result to</li>
+				<li>a value for each required option</li>
+			</ul>
+			<p>For a <code>p:library</code>, you choose which of its steps to run.</p>
+			<p>XML Calabash's messages are shown in the terminal, and its errors are listed in the Problems view, linked to
+				the pipeline.</p>
+
+			<h4 id="edit-task">Editing the task</h4>
+			<p>To change the input files, set options or avoid being asked for the result file, run <strong>XProc: Edit
+				Quick Run Task (XML Calabash)</strong> from the <strong>More Actions...</strong> menu of the editor's title
+				bar, or the Command Palette. It opens <code>tasks.json</code> at the pipeline's task:</p>
+			<code class="block">{
+  "type": "xproc",
+  "label": "report (XML Calabash)",
+  "calabashPath": "${config:XSLT.tasks.xmlCalabashPath}",
+  "pipelineFile": "${workspaceFolder}/report.xpl",
+  "inputPorts": {
+    "source": "${workspaceFolder}/report.xml"
+  },
+  "outputPorts": {
+    "result": "${workspaceFolder}/out/report.html"
+  },
+  "pipelineOptions": {
+    "theme": "dark"
+  }
+}</code>
+			<p>To run the pipeline with other inputs too, copy the task and give the copy its own <code>label</code>. When
+				a pipeline has more than one task, Quick Run asks which to use.</p>
+
+			<h4 id="task-properties">Task properties</h4>
+			<p>A task needs a <code>label</code> and a <code>pipelineFile</code>. These are the other properties used most;
+				auto-completion in <code>tasks.json</code> lists them all, with a description of each:</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Property</th>
+						<th>What it does</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><code>inputPorts</code></td>
+						<td>The file, or URI, for each input port - or an array of them, for a port that takes a
+							sequence.</td>
+					</tr>
+					<tr>
+						<td><code>outputPorts</code></td>
+						<td>The file to write each output port to. With <code>%d</code> in its name, each document of a
+							sequence has its own numbered file. A port that isn't listed is written to the terminal.</td>
+					</tr>
+					<tr>
+						<td><code>pipelineOptions</code></td>
+						<td>The pipeline's options. A value is text, unless it starts with <code>?</code>: then it's an
+							XPath expression, e.g. <code>"?true()"</code>. An array is a sequence of values.</td>
+					</tr>
+					<tr>
+						<td><code>step</code></td>
+						<td>For a <code>p:library</code>, the step to run. Without it, the first is run.</td>
+					</tr>
+					<tr>
+						<td><code>serialization</code></td>
+						<td>Serialization parameters for the output, e.g. <code>"indent": "true"</code>.</td>
+					</tr>
+					<tr>
+						<td><code>catalogFilenames</code></td>
+						<td>The XML catalog to use, in place of that of the <code>XSLT.resources.catalog</code> setting -
+							see <a href="xml-catalogs.html#running">XML Catalogs</a>.</td>
+					</tr>
+					<tr>
+						<td><code>assertions</code></td>
+						<td>Check the Schematron assertions a pipeline has for its ports, in <code>p:pipeinfo</code>:
+							<code>error</code>, <code>warning</code> or <code>ignore</code>. By default, they aren't
+							checked.</td>
+					</tr>
+					<tr>
+						<td><code>verbosity</code></td>
+						<td>How much XML Calabash reports while the pipeline runs.</td>
+					</tr>
+					<tr>
+						<td><code>execute</code></td>
+						<td><code>false</code> only compiles the pipeline, to check it for errors.</td>
+					</tr>
+					<tr>
+						<td><code>graphsDirectory</code></td>
+						<td>A folder for diagrams of the pipeline, as SVG. It needs
+							<a href="https://graphviz.org/">Graphviz</a>, set up in XML Calabash's configuration file.
+							<strong>Everything already in the folder is deleted</strong>, so use one just for
+							this.</td>
+					</tr>
+					<tr>
+						<td><code>classPathEntries</code></td>
+						<td>Other jars for the Java classpath, e.g. of your own extension steps. Those in XML Calabash's
+							<code>extra</code> folder are always included.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>An <code>xproc</code> task is a normal VS Code task, so it can be run with <strong>Run Build Task</strong>
+				or <strong>Run Task</strong>, chained to other tasks, and use the same
+				<a href="run-xslt.html#references">variable references</a> as an XSLT task.</p>
+		</div>
+
+	</div>
+</html>

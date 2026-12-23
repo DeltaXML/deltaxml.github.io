@@ -3,14 +3,29 @@
 	<head>
 		<title>What's New in the XSLT/XPath Extension for VS Code</title>
 		<!-- the page's description for search results, in place of its first paragraph -->
-		<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML."/>
+		<meta name="description" content="What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.4, from the debugger and XSpec to Schematron, profiling, Invisible XML and XProc."/>
 	</head>
     <div class="main">
         
         <div class="two-thirds column">
             <p>
-                Highlights of the features added in releases 2.0, 2.1, 2.2 and 2.3:
+                Highlights of the features added in releases 2.0, 2.1, 2.2, 2.3 and 2.4:
             </p>
+            <h3>Release 2.4</h3>
+            <p class="release-date">Not yet released</p>
+            <ul>
+                <li><strong><a href="xproc.html">XProc 3</a></strong> - pipelines in <code>.xpl</code> and
+                    <code>.xproc</code> files are checked as you type: their steps, options, ports and the connections
+                    between steps, and the XPath in them. Auto-completion inserts a step with its required options and
+                    ports, including XML Calabash's extension steps, with hover help, quick fixes, navigation and rename
+                    for step names, ports, options and variables</li>
+                <li><strong><a href="xproc.html#running">Running XProc pipelines</a></strong> - Quick Run for a pipeline,
+                    with XML Calabash 3: the first run asks for the input files and creates a task, which later runs
+                    reuse. Errors are listed in the Problems view, linked to the pipeline</li>
+                <li><strong><a href="xslt40-notes.html#tags">Documentation of enumeration values</a></strong> -
+                    <code>@value</code> tags in the note of an enumeration type describe each of its values, shown in
+                    hover help and auto-completion wherever a value is used</li>
+            </ul>
             <h3>Release 2.3</h3>
             <p class="release-date"><time datetime="2026-12-08">8 December 2026</time></p>
             <ul>

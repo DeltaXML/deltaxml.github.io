@@ -94,6 +94,7 @@
 				<li><a href="xslt-packages.html">XSLT Packages</a></li>
 				<li><a href="schematron.html">Schematron</a></li>
 				<li><a href="invisible-xml.html">Invisible XML</a></li>
+				<li><a href="xproc.html">XProc</a></li>
 				<li class="nav-heading">Running and Debugging</li>
 				<li><a href="quick-run.html">Quick Run</a></li>
 				<li><a href="run-xslt.html">Tasks</a></li>
@@ -215,6 +216,12 @@
             <td>The path of the <a href="https://mvnrepository.com/artifact/nu.validator.htmlparser/htmlparser/1.4">nu.validator
               htmlparser</a> jar, added to SaxonJ's classpath for XSLT 4.0 stylesheets, for Saxon's
               <code>parse-html()</code> function.</td>
+          </tr>
+          <tr>
+            <td><code>XSLT.<wbr>tasks.<wbr>xmlCalabashPath</code></td>
+            <td>-</td>
+            <td>The folder XML Calabash 3 is installed in, or the path of its <code>xmlcalabash-app</code> jar, needed
+              to run XProc pipelines - see <a href="#xml-calabash">XML Calabash</a>.</td>
           </tr>
           <tr>
             <td><code>XSLT.<wbr>debug.<wbr>openOutput</code></td>
@@ -397,6 +404,14 @@
       <p>XSLT tasks refer to the setting as <code>${config:XSLT.tasks.saxonJar}</code>. For downloading Saxon and
         Java, see <a href="run-xslt.html#saxonj-tasks">SaxonJ tasks</a>.</p>
 
+      <h4 id="xml-calabash">XML Calabash</h4>
+      <p>To run <a href="xproc.html">XProc</a> pipelines, set <code>XSLT.tasks.xmlCalabashPath</code> to the folder XML
+        Calabash 3 is installed in, usually as a user setting. A Java runtime, version 11 or later, must be on the
+        PATH:</p>
+      <code class="block">"XSLT.tasks.xmlCalabashPath": "/Users/me/xmlcalabash-3.1.4"</code>
+      <p>XML Calabash uses its own copy of Saxon, not that of <code>XSLT.tasks.saxonJar</code>. For downloading it, see
+        <a href="xproc.html#setup">Setting up XML Calabash</a>.</p>
+
       <h4 id="xslt-packages">XSLT packages</h4>
       <p>Packages in the workspace are found without a setting. For a package outside the workspace, add its path
         to <code>XSLT.resources.xsltPackages</code> - its name and version are read from its
@@ -420,7 +435,8 @@
       <code class="block">"XSLT.tasks.java.enabled": true,
 "XSLT.tasks.js.enabled": true,
 "XSLT.tasks.saxonc.enabled": true</code>
-      <p>See <a href="run-xslt.html">Tasks</a> for configuring each task type.</p>
+      <p>See <a href="run-xslt.html">Tasks</a> for configuring each task type. XProc pipelines have a task type too,
+        <code>xproc</code> - see <a href="xproc.html#edit-task">Editing the task</a>.</p>
 
       <h4 id="xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</h4>
       <p>Saxon PE and EE 12.8 or later, run with syntax extensions, accept XSLT 4.0's named item types and
@@ -678,7 +694,7 @@
     </div>
 
   </main>
-	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#creating">Creating User and Workspace Settings</a></li><li><a href="#xslt-settings">XSLT/XPath Extension Settings</a><ul><li><a href="#settings-running">Running and debugging</a></li><li><a href="#settings-editing">Editing and checking</a></li><li><a href="#settings-xspec">XSpec tests</a></li><li><a href="#settings-ai">AI assistants</a></li><li><a href="#saxon-jar">The Saxon jar</a></li><li><a href="#xslt-packages">XSLT packages</a></li><li><a href="#xml-catalog">XML catalog</a></li><li><a href="#task-types">Task types</a></li><li><a href="#xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</a></li><li><a href="#saxon-type-aliases">Converting Saxon type aliases</a></li></ul></li><li><a href="#general-settings">General Settings for XSLT</a><ul><li><a href="#default-settings">Default Editor Settings for XSLT, XPath and XML</a></li><li><a href="#language-behaviour">Built-in Editing Behaviour for XSLT</a></li><li><a href="#code-formatting">Code Formatting</a></li><li><a href="#syntax-highlighting">Syntax Highlighting</a></li><li><a href="#word-separators">Word Separators</a></li><li><a href="#agents-window">The Agents Window</a></li><li><a href="#emmet">Emmet Snippets</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
+	<div class="page-toc" role="navigation" aria-label="On this page"><p class="page-toc-title">On this page</p><ul><li><a href="#creating">Creating User and Workspace Settings</a></li><li><a href="#xslt-settings">XSLT/XPath Extension Settings</a><ul><li><a href="#settings-running">Running and debugging</a></li><li><a href="#settings-editing">Editing and checking</a></li><li><a href="#settings-xspec">XSpec tests</a></li><li><a href="#settings-ai">AI assistants</a></li><li><a href="#saxon-jar">The Saxon jar</a></li><li><a href="#xml-calabash">XML Calabash</a></li><li><a href="#xslt-packages">XSLT packages</a></li><li><a href="#xml-catalog">XML catalog</a></li><li><a href="#task-types">Task types</a></li><li><a href="#xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</a></li><li><a href="#saxon-type-aliases">Converting Saxon type aliases</a></li></ul></li><li><a href="#general-settings">General Settings for XSLT</a><ul><li><a href="#default-settings">Default Editor Settings for XSLT, XPath and XML</a></li><li><a href="#language-behaviour">Built-in Editing Behaviour for XSLT</a></li><li><a href="#code-formatting">Code Formatting</a></li><li><a href="#syntax-highlighting">Syntax Highlighting</a></li><li><a href="#word-separators">Word Separators</a></li><li><a href="#agents-window">The Agents Window</a></li><li><a href="#emmet">Emmet Snippets</a></li></ul></li></ul></div><script src="resources/page-toc.js" defer></script></div>
 	<script src="resources/search-index.js" defer></script>
 	<script src="resources/search.js" defer></script>
 	<script src="resources/nav-toggle.js" defer></script>

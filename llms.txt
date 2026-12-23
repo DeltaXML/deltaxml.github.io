@@ -9,8 +9,8 @@ The pages below are the extension's user guide. The whole guide is also availabl
 ## Guide
 
 - [XSLT Editor and XPath Editor for VS Code](https://deltaxml.github.io/vscode-xslt-xpath/): DeltaXignia's XSLT/XPath extension for Visual Studio Code supports XSLT 3.0 and XPath 3.1, and the XSLT 4.0 and XPath 4.0 features implemented in Saxon 13.
-- [What's New in the XSLT/XPath Extension for VS Code](https://deltaxml.github.io/vscode-xslt-xpath/new-release.html): What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.3, from the debugger and XSpec to Schematron, profiling and Invisible XML.
-- [XSLT/XPath Extension for VS Code: Features](https://deltaxml.github.io/vscode-xslt-xpath/features.html): Features of the XSLT/XPath extension for VS Code: XSLT 4.0, checks that understand XPath, a debugger that steps into XPath, XSpec, Schematron and profiling.
+- [What's New in the XSLT/XPath Extension for VS Code](https://deltaxml.github.io/vscode-xslt-xpath/new-release.html): What's new in the XSLT/XPath extension for VS Code: the features of releases 2.0 to 2.4, from the debugger and XSpec to Schematron, profiling, Invisible XML and XProc.
+- [XSLT/XPath Extension for VS Code: Features](https://deltaxml.github.io/vscode-xslt-xpath/features.html): Features of the XSLT/XPath extension for VS Code: XSLT 4.0, checks that understand XPath, a debugger that steps into XPath, XSpec, Schematron, XProc and profiling.
 - [Using VS Code for XSLT and XPath Development](https://deltaxml.github.io/vscode-xslt-xpath/vscode.html): Visual Studio Code for XSLT developers: the user interface, the Command Palette, keyboard shortcuts, settings, and installing the XSLT/XPath extension.
 - [XSLT/XPath Extension Settings for VS Code](https://deltaxml.github.io/vscode-xslt-xpath/settings.html): How to set up user and workspace settings for the XSLT/XPath extension in Visual Studio Code, with a table of every extension setting, including Saxon, catalogs, packages and the MCP server.
 
@@ -24,6 +24,7 @@ The pages below are the extension's user guide. The whole guide is also availabl
 - [XSLT Packages in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/xslt-packages.html): An XSLT package is a stylesheet module whose root element is xsl:package, with a name - usually a URI - and optionally a package-version.
 - [Schematron Editor for VS Code: Validation and Debugger](https://deltaxml.github.io/vscode-xslt-xpath/schematron.html): Schematron in VS Code: checked as SchXslt2 runs it, with quick fixes and completion, validation of XML files, and a debugger for rules and assertions.
 - [Invisible XML Grammars in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/invisible-xml.html): Invisible XML (ixml) turns structured text into XML.
+- [XProc 3 Pipelines in VS Code](https://deltaxml.github.io/vscode-xslt-xpath/xproc.html): XProc 3 in VS Code: pipelines checked as you type, completion of steps, options and ports, navigation of steps and ports, and Quick Run with XML Calabash.
 
 ## Running and Debugging
 

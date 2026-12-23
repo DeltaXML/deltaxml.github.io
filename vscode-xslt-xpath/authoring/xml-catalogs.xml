@@ -134,6 +134,8 @@
 			<aside>Saxon uses the catalog for all the URIs it resolves - including <code>doc()</code>,
 				<code>document()</code> and <code>unparsed-text()</code>, and DTDs - not only imports. So the catalog is
 				always passed, even when the stylesheet's imports don't need it.</aside>
+			<p>The tasks that run <a href="xproc.html#running">XProc pipelines</a> pass the catalog to XML Calabash in the
+				same way.</p>
 
 			<h3 id="limitations">Limitations</h3>
 			<ul>

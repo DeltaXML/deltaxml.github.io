@@ -102,6 +102,12 @@
               <code>parse-html()</code> function.</td>
           </tr>
           <tr>
+            <td><code>XSLT.<wbr/>tasks.<wbr/>xmlCalabashPath</code></td>
+            <td>-</td>
+            <td>The folder XML Calabash 3 is installed in, or the path of its <code>xmlcalabash-app</code> jar, needed
+              to run XProc pipelines - see <a href="#xml-calabash">XML Calabash</a>.</td>
+          </tr>
+          <tr>
             <td><code>XSLT.<wbr/>debug.<wbr/>openOutput</code></td>
             <td><code>false</code></td>
             <td>When debugging, open the output written so far beside the stylesheet, at the first pause where
@@ -282,6 +288,14 @@
       <p>XSLT tasks refer to the setting as <code>${config:XSLT.tasks.saxonJar}</code>. For downloading Saxon and
         Java, see <a href="run-xslt.html#saxonj-tasks">SaxonJ tasks</a>.</p>
 
+      <h4 id="xml-calabash">XML Calabash</h4>
+      <p>To run <a href="xproc.html">XProc</a> pipelines, set <code>XSLT.tasks.xmlCalabashPath</code> to the folder XML
+        Calabash 3 is installed in, usually as a user setting. A Java runtime, version 11 or later, must be on the
+        PATH:</p>
+      <code class="block">"XSLT.tasks.xmlCalabashPath": "/Users/me/xmlcalabash-3.1.4"</code>
+      <p>XML Calabash uses its own copy of Saxon, not that of <code>XSLT.tasks.saxonJar</code>. For downloading it, see
+        <a href="xproc.html#setup">Setting up XML Calabash</a>.</p>
+
       <h4 id="xslt-packages">XSLT packages</h4>
       <p>Packages in the workspace are found without a setting. For a package outside the workspace, add its path
         to <code>XSLT.resources.xsltPackages</code> - its name and version are read from its
@@ -305,7 +319,8 @@
       <code class="block">"XSLT.tasks.java.enabled": true,
 "XSLT.tasks.js.enabled": true,
 "XSLT.tasks.saxonc.enabled": true</code>
-      <p>See <a href="run-xslt.html">Tasks</a> for configuring each task type.</p>
+      <p>See <a href="run-xslt.html">Tasks</a> for configuring each task type. XProc pipelines have a task type too,
+        <code>xproc</code> - see <a href="xproc.html#edit-task">Editing the task</a>.</p>
 
       <h4 id="xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</h4>
       <p>Saxon PE and EE 12.8 or later, run with syntax extensions, accept XSLT 4.0's named item types and

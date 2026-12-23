@@ -288,6 +288,8 @@ npm install --save-dev xslt3</code>
 				section of the Visual Studio Code <a href="https://code.visualstudio.com/docs/debugtest/tasks">Tasks documentation</a>
 				covers this concept in more detail.				
 			</p>
+			<p>XProc pipelines have a task type of their own, <code>xproc</code>, which runs XML Calabash - see
+				<a href="xproc.html#running">Running a pipeline</a>.</p>
 			<h3 id="catalogs">XML catalogs</h3>
 			<p>The <code>xslt</code> and <code>xslt-c</code> tasks pass the catalog of the
 				<code>XSLT.resources.catalog</code> setting to Saxon, with the <code>-catalog</code> option - unless the

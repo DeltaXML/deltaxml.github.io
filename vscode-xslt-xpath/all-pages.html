@@ -1,4 +1,4 @@
-<!DOCTYPE HTML><html lang="en"><head><meta charset="UTF-8"><title>XSLT and XPath for Visual Studio Code - User Guide</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="User Guide for DeltaXignia's XSLT/XPath Editor extension for Visual Studio Code."><meta name="author" content="Philip Fearon"><meta name="robots" content="noindex"><link rel="stylesheet" href="./resources/base.css"><link rel="stylesheet" href="./resources/skeleton.css"><link rel="stylesheet" href="./resources/layout.css"><link rel="stylesheet" href="./resources/custom.css"><link rel="icon" href="resources/tiny-white-logo.png" sizes="32x32"><link rel="stylesheet" href="./resources/all-pages.css"></head><body class="all-pages"><div class="all-pages-bar"><a href="index.html">Back to the guide</a><a href="vscode-xslt-xpath-guide.pdf">Download PDF</a><button type="button" onclick="window.print()">Print or save as PDF</button></div><section class="cover"><img src="../resources/tiny-white-logo.png" alt="DeltaXignia"><h1>XSLT and XPath<br>for Visual Studio Code</h1><p class="cover-subtitle">User Guide - Release 2.3</p></section><nav class="contents"><h2>Contents</h2><ul><li class="contents-page"><a href="#index">Overview</a><ul><li><a href="#index--getting-started">Getting started</a></li><li><a href="#index--writing">Writing XSLT</a></li><li><a href="#index--reviewing">Reviewing XSLT</a></li><li><a href="#index--running">Running XSLT</a></li><li><a href="#index--debugging">Debugging XSLT and Schematron</a></li><li><a href="#index--scope">Scope</a></li><li><a href="#index--edit-xml-xslt-or-xpath">Edit XML, XSLT or XPath</a></li><li><a href="#index--run-xslt-quick-start">Run XSLT - Quick Start</a></li></ul></li><li class="contents-page"><a href="#new-release">What's New</a><ul><li><a href="#new-release--release-2-3">Release 2.3</a></li><li><a href="#new-release--release-2-2">Release 2.2</a></li><li><a href="#new-release--release-2-1">Release 2.1</a></li><li><a href="#new-release--release-2-0">Release 2.0</a></li></ul></li><li class="contents-page"><a href="#features">Features</a><ul><li><a href="#features--languages">XSLT and XPath languages</a></li><li><a href="#features--xslt40">XSLT 4.0</a></li><li><a href="#features--editing">Editing</a></li><li><a href="#features--linter">Linter</a></li><li><a href="#features--navigation">Navigation</a></li><li><a href="#features--refactoring">Refactoring</a></li><li><a href="#features--running">Running XSLT</a></li><li><a href="#features--debugging">Debugging and Profiling</a></li><li><a href="#features--xspec">Testing with XSpec</a></li><li><a href="#features--code-documentation">Code documentation</a></li></ul></li><li class="contents-page"><a href="#vscode">Using VS Code</a><ul><li><a href="#vscode--the-user-interface">The User Interface</a></li><li><a href="#vscode--the-command-palette">The Command Palette</a></li><li><a href="#vscode--opening-workspace-files">Opening Workspace Files</a></li><li><a href="#vscode--keyboard-shortcuts">Keyboard Shortcuts</a></li><li><a href="#vscode--settings">Settings</a></li><li><a href="#vscode--install-the-xslt-xpath-extension">Install the XSLT/XPath Extension</a></li><li><a href="#vscode--color-theme-extensions">Color Theme Extensions</a></li><li><a href="#vscode--viewing-html-output">Viewing HTML Output</a></li></ul></li><li class="contents-page"><a href="#settings">Settings</a><ul><li><a href="#settings--creating">Creating User and Workspace Settings</a></li><li><a href="#settings--xslt-settings">XSLT/XPath Extension Settings</a></li><li><a href="#settings--general-settings">General Settings for XSLT</a></li></ul></li><li class="contents-group">Editing</li><li class="contents-page"><a href="#editing">Editing XML</a><ul><li><a href="#editing--xml-elements">XML Elements</a></li><li><a href="#editing--xml-completion">Auto-Completion</a></li><li><a href="#editing--emmet">Emmet</a></li><li><a href="#editing--well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#editing--entities">Entities</a></li><li><a href="#editing--xmlformatting">XML Formatting</a></li><li><a href="#editing--xml-element-selection">XML Element Selection</a></li></ul></li><li class="contents-page"><a href="#editing-xslt">Editing XSLT/XPath</a><ul><li><a href="#editing-xslt--highlighting">Syntax Highlighting</a></li><li><a href="#editing-xslt--formatting">Formatting</a></li><li><a href="#editing-xslt--folding">Folding</a></li><li><a href="#editing-xslt--inferred-imports">Imports and Top-Level Stylesheets</a></li><li><a href="#editing-xslt--intellisense">IntelliSense (Auto Complete)</a></li><li><a href="#editing-xslt--bracket-matching">Bracket Matching</a></li><li><a href="#editing-xslt--renaming">Symbol Renaming</a></li><li><a href="#editing-xslt--refactoring">Code Refactoring</a></li><li><a href="#editing-xslt--checking">XSLT Linter</a></li></ul></li><li class="contents-page"><a href="#navigation">Code Navigation</a><ul><li><a href="#navigation--file-navigation">File Navigation</a></li><li><a href="#navigation--xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</a></li><li><a href="#navigation--outline-view">Outline View</a></li><li><a href="#navigation--peek-goto-definition">Peek/Go to Definition</a></li><li><a href="#navigation--goto-peek-references-find-all-references">Go to (Peek) References/Find All References</a></li><li><a href="#navigation--call-hierarchy">Call Hierarchy</a></li><li><a href="#navigation--goto-symbol">Go to Symbol</a></li><li><a href="#navigation--find-nodes-with-xpath">Find Nodes with XPath</a></li><li><a href="#navigation--xslt-imports-view">XSLT Imports View</a></li></ul></li><li class="contents-page"><a href="#refactoring-xslt">Refactoring</a><ul><li><a href="#refactoring-xslt--intro">Introduction</a></li><li><a href="#refactoring-xslt--example">A Sample Refactor</a></li><li><a href="#refactoring-xslt--restrictions">Known Restrictions</a></li><li><a href="#refactoring-xslt--context-properties">Context Properties</a></li></ul></li><li class="contents-page"><a href="#xml-catalogs">XML Catalogs</a><ul><li><a href="#xml-catalogs--setup">Setting up a catalog</a></li><li><a href="#xml-catalogs--catalog-files">Catalog files</a></li><li><a href="#xml-catalogs--editing">In the editor</a></li><li><a href="#xml-catalogs--running">Running stylesheets with the catalog</a></li><li><a href="#xml-catalogs--limitations">Limitations</a></li><li><a href="#xml-catalogs--demo">Catalog demo</a></li></ul></li><li class="contents-page"><a href="#xslt-packages">XSLT Packages</a><ul><li><a href="#xslt-packages--workspace-packages">Packages in the workspace</a></li><li><a href="#xslt-packages--setting">Packages outside the workspace</a></li><li><a href="#xslt-packages--versions">Which version is used</a></li><li><a href="#xslt-packages--visibility">What a stylesheet can use from a package</a></li><li><a href="#xslt-packages--overriding">Overriding package components</a></li><li><a href="#xslt-packages--package-problems">Problems with xsl:accept and xsl:override</a></li><li><a href="#xslt-packages--declared-modes">Declared modes</a></li><li><a href="#xslt-packages--hover">Hover help</a></li><li><a href="#xslt-packages--converting">Converting a library to a package</a></li><li><a href="#xslt-packages--running">Running and debugging</a></li><li><a href="#xslt-packages--not-found">A package that isn't found</a></li><li><a href="#xslt-packages--completion">Auto-completion</a></li><li><a href="#xslt-packages--navigation">Navigating to a package</a></li><li><a href="#xslt-packages--override-navigation">Navigating between overrides</a></li></ul></li><li class="contents-page"><a href="#schematron">Schematron</a><ul><li><a href="#schematron--validating">Validating an XML file</a></li><li><a href="#schematron--debugging">Debugging a schema</a></li><li><a href="#schematron--profiling">Profiling a schema</a></li><li><a href="#schematron--editing">Editing</a></li><li><a href="#schematron--navigation">Navigation</a></li><li><a href="#schematron--hover">Hover help</a></li><li><a href="#schematron--checks">Checks</a></li><li><a href="#schematron--xslt">XSLT in a schema</a></li><li><a href="#schematron--text-value-templates">Text value templates in messages</a></li><li><a href="#schematron--pipeline">Using a schema in a pipeline</a></li></ul></li><li class="contents-page"><a href="#invisible-xml">Invisible XML</a><ul><li><a href="#invisible-xml--highlighting">Syntax highlighting</a></li><li><a href="#invisible-xml--problems">Problems</a></li><li><a href="#invisible-xml--editing">Editing</a></li><li><a href="#invisible-xml--navigation">Navigation</a></li><li><a href="#invisible-xml--builder">Grammar builder</a></li><li><a href="#invisible-xml--xslt">Using a grammar in XSLT</a></li></ul></li><li class="contents-group">Running and Debugging</li><li class="contents-page"><a href="#quick-run">Quick Run</a><ul><li><a href="#quick-run--running-a-stylesheet">Running a stylesheet</a></li><li><a href="#quick-run--modules">Running a module that another stylesheet imports</a></li><li><a href="#quick-run--choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#quick-run--first-use-a-task-is-created-for-you">First use: a task is created for you</a></li><li><a href="#quick-run--subsequent-runs">Subsequent runs</a></li><li><a href="#quick-run--initial-template">Starting from xsl:initial-template</a></li><li><a href="#quick-run--running-from-an-xml-file">Running from an XML file</a></li><li><a href="#quick-run--context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#quick-run--the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></li><li class="contents-page"><a href="#run-xslt">Tasks</a><ul><li><a href="#run-xslt--saxonj-tasks">Saxon (Java) setup</a></li><li><a href="#run-xslt--saxonjs-tasks">Saxon-JS Tasks</a></li><li><a href="#run-xslt--saxonc-tasks">SaxonC Tasks</a></li><li><a href="#run-xslt--to-configure-the-initial-task">To configure the initial task:</a></li><li><a href="#run-xslt--references">Variable References in Tasks</a></li><li><a href="#run-xslt--command-options-for-pickfile">Command Options for 'pickFile'</a></li><li><a href="#run-xslt--configuring-more-tasks">Configuring more tasks</a></li><li><a href="#run-xslt--catalogs">XML catalogs</a></li><li><a href="#run-xslt--java-extension-functions">Java extension functions</a></li><li><a href="#run-xslt--the-visual-studio-code-terminal">The Visual Studio Code terminal</a></li></ul></li><li class="contents-page"><a href="#debugger">Debugger</a><ul><li><a href="#debugger--starting">Starting a debug session</a></li><li><a href="#debugger--breakpoints">Breakpoints</a></li><li><a href="#debugger--stepping">Stepping</a></li><li><a href="#debugger--call-stack">Call stack</a></li><li><a href="#debugger--variables">Variables</a></li><li><a href="#debugger--evaluating">Watch, hover and the Debug Console</a></li><li><a href="#debugger--output">Output while debugging</a></li><li><a href="#debugger--input-nodes">From the source XML to the XSLT instruction</a></li><li><a href="#debugger--demo">Sample: stepping through XPath</a></li><li><a href="#debugger--limitations">Limitations</a></li><li><a href="#debugger--troubleshooting">Troubleshooting</a></li></ul></li><li class="contents-page"><a href="#profiler">Profiler</a><ul><li><a href="#profiler--profiling">Profiling a stylesheet</a></li><li><a href="#profiler--view">The Profile view</a></li><li><a href="#profiler--codelens">Times in the editor</a></li><li><a href="#profiler--runs">Warm-up runs</a></li><li><a href="#profiler--timeline">Earlier profiles</a></li><li><a href="#profiler--schematron">Profiling a Schematron schema</a></li><li><a href="#profiler--accuracy">What the times show</a></li></ul></li><li class="contents-page"><a href="#xspec">XSpec Tests</a><ul><li><a href="#xspec--creating">Creating a test</a></li><li><a href="#xspec--editing">Editing XSpec files</a></li><li><a href="#xspec--stylesheet-under-test">The stylesheet under test</a></li><li><a href="#xspec--navigation">Navigating between tests and the stylesheet</a></li><li><a href="#xspec--running">Running tests</a></li><li><a href="#xspec--schematron">Testing a Schematron</a></li><li><a href="#xspec--debugging">Debugging a test</a></li><li><a href="#xspec--coverage">Coverage</a></li><li><a href="#xspec--settings">Settings</a></li><li><a href="#xspec--task-settings">The stylesheet's task</a></li><li><a href="#xspec--legacy">Tests written for older XSpec</a></li></ul></li><li class="contents-page"><a href="#code-diagnostics">Print Debugging</a><ul><li><a href="#code-diagnostics--diagnosing-state-of-in-scope-xslt-variables">Diagnosing state of in-scope XSLT variables</a></li><li><a href="#code-diagnostics--xdm-trace">Tracing a value within an expression: xdm:trace()</a></li></ul></li><li class="contents-group">Tools</li><li class="contents-page"><a href="#xpath-queries">Find Nodes with XPath</a><ul><li><a href="#xpath-queries--opening">Opening the query file</a></li><li><a href="#xpath-queries--writing">Writing expressions</a></li><li><a href="#xpath-queries--running">Running an expression</a></li><li><a href="#xpath-queries--chaining">Running on the results of another expression</a></li><li><a href="#xpath-queries--results">Results</a></li><li><a href="#xpath-queries--switching">Switching between XML files</a></li><li><a href="#xpath-queries--limitations">Limitations</a></li></ul></li><li class="contents-page"><a href="#xpath-notebook">XPath Notebooks</a><ul><li><a href="#xpath-notebook--why-use-an-xpath-notebook">Why use an XPath Notebook?</a></li><li><a href="#xpath-notebook--quick-start">Quick Start</a></li></ul></li><li class="contents-page"><a href="#ai-assistants">AI Assistants</a><ul><li><a href="#ai-assistants--problems">Fixing problems</a></li><li><a href="#ai-assistants--mcp">The MCP server</a></li><li><a href="#ai-assistants--notes">Documentation notes</a></li><li><a href="#ai-assistants--debugging">Debugging output</a></li><li><a href="#ai-assistants--running">Running XSLT</a></li><li><a href="#ai-assistants--agents-window">The Agents window</a></li><li><a href="#ai-assistants--limitations">Current limitations</a></li></ul></li><li class="contents-group">XSLT Language</li><li class="contents-page"><a href="#xslt30">XSLT 3.0</a><ul><li><a href="#xslt30--learning-xslt-3-0">Learning XSLT 3.0</a></li><li><a href="#xslt30--supporting-xslt-processors">Supporting XSLT Processors</a></li></ul></li><li class="contents-page"><a href="#xslt40">XSLT 4.0</a><ul><li><a href="#xslt40--editing-xslt-4-0">Editing XSLT 4.0</a></li><li><a href="#xslt40--running-xslt-4-0">Running XSLT 4.0</a></li><li><a href="#xslt40--other-editors-for-xslt-4-0">Other Editors for XSLT 4.0</a></li></ul></li><li class="contents-page"><a href="#xslt40-records">Records and Enums</a><ul><li><a href="#xslt40-records--declaring">Declaring types</a></li><li><a href="#xslt40-records--building-records">Building records</a></li><li><a href="#xslt40-records--using-records">Using records</a></li><li><a href="#xslt40-records--record-refactoring">Refactoring: Extract record type</a></li><li><a href="#xslt40-records--enums">Enumeration types</a></li></ul></li><li class="contents-page"><a href="#xslt40-jnodes">JSON and JNodes</a><ul><li><a href="#xslt40-jnodes--navigating">Navigating JSON with JNodes</a></li><li><a href="#xslt40-jnodes--typed-jnodes">JNodes with a record type</a></li><li><a href="#xslt40-jnodes--debugging">Debugging: xdm:debug() shows JNode paths</a></li><li><a href="#xslt40-jnodes--limits">Things to know about JNodes and record types in Saxon 13</a></li><li><a href="#xslt40-jnodes--sample">Sample: JSON Schema to record types</a></li></ul></li><li class="contents-page"><a href="#xslt40-notes">Code Documentation</a><ul><li><a href="#xslt40-notes--writing">Writing a documentation note</a></li><li><a href="#xslt40-notes--adding">Adding a note</a></li><li><a href="#xslt40-notes--where-shown">Where notes are shown</a></li><li><a href="#xslt40-notes--references">References to other declarations</a></li><li><a href="#xslt40-notes--module-notes">Module notes</a></li><li><a href="#xslt40-notes--xslt30">Notes in XSLT 3.0</a></li><li><a href="#xslt40-notes--highlighting">Highlighting Details</a></li><li><a href="#xslt40-notes--xml">Notes as XML</a></li><li><a href="#xslt40-notes--checks">Tag Checks</a></li></ul></li></ul></nav><article class="main doc-page" id="index"><h2 class="pageTitle">Overview</h2>
+<!DOCTYPE HTML><html lang="en"><head><meta charset="UTF-8"><title>XSLT and XPath for Visual Studio Code - User Guide</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="User Guide for DeltaXignia's XSLT/XPath Editor extension for Visual Studio Code."><meta name="author" content="Philip Fearon"><meta name="robots" content="noindex"><link rel="stylesheet" href="./resources/base.css"><link rel="stylesheet" href="./resources/skeleton.css"><link rel="stylesheet" href="./resources/layout.css"><link rel="stylesheet" href="./resources/custom.css"><link rel="icon" href="resources/tiny-white-logo.png" sizes="32x32"><link rel="stylesheet" href="./resources/all-pages.css"></head><body class="all-pages"><div class="all-pages-bar"><a href="index.html">Back to the guide</a><a href="vscode-xslt-xpath-guide.pdf">Download PDF</a><button type="button" onclick="window.print()">Print or save as PDF</button></div><section class="cover"><img src="../resources/tiny-white-logo.png" alt="DeltaXignia"><h1>XSLT and XPath<br>for Visual Studio Code</h1><p class="cover-subtitle">User Guide - Release 2.3</p></section><nav class="contents"><h2>Contents</h2><ul><li class="contents-page"><a href="#index">Overview</a><ul><li><a href="#index--getting-started">Getting started</a></li><li><a href="#index--writing">Writing XSLT</a></li><li><a href="#index--reviewing">Reviewing XSLT</a></li><li><a href="#index--running">Running XSLT</a></li><li><a href="#index--debugging">Debugging XSLT and Schematron</a></li><li><a href="#index--scope">Scope</a></li><li><a href="#index--edit-xml-xslt-or-xpath">Edit XML, XSLT or XPath</a></li><li><a href="#index--run-xslt-quick-start">Run XSLT - Quick Start</a></li></ul></li><li class="contents-page"><a href="#new-release">What's New</a><ul><li><a href="#new-release--release-2-4">Release 2.4</a></li><li><a href="#new-release--release-2-3">Release 2.3</a></li><li><a href="#new-release--release-2-2">Release 2.2</a></li><li><a href="#new-release--release-2-1">Release 2.1</a></li><li><a href="#new-release--release-2-0">Release 2.0</a></li></ul></li><li class="contents-page"><a href="#features">Features</a><ul><li><a href="#features--languages">XSLT and XPath languages</a></li><li><a href="#features--xslt40">XSLT 4.0</a></li><li><a href="#features--editing">Editing</a></li><li><a href="#features--linter">Linter</a></li><li><a href="#features--navigation">Navigation</a></li><li><a href="#features--refactoring">Refactoring</a></li><li><a href="#features--running">Running XSLT</a></li><li><a href="#features--debugging">Debugging and Profiling</a></li><li><a href="#features--xspec">Testing with XSpec</a></li><li><a href="#features--code-documentation">Code documentation</a></li></ul></li><li class="contents-page"><a href="#vscode">Using VS Code</a><ul><li><a href="#vscode--the-user-interface">The User Interface</a></li><li><a href="#vscode--the-command-palette">The Command Palette</a></li><li><a href="#vscode--opening-workspace-files">Opening Workspace Files</a></li><li><a href="#vscode--keyboard-shortcuts">Keyboard Shortcuts</a></li><li><a href="#vscode--settings">Settings</a></li><li><a href="#vscode--install-the-xslt-xpath-extension">Install the XSLT/XPath Extension</a></li><li><a href="#vscode--color-theme-extensions">Color Theme Extensions</a></li><li><a href="#vscode--viewing-html-output">Viewing HTML Output</a></li></ul></li><li class="contents-page"><a href="#settings">Settings</a><ul><li><a href="#settings--creating">Creating User and Workspace Settings</a></li><li><a href="#settings--xslt-settings">XSLT/XPath Extension Settings</a></li><li><a href="#settings--general-settings">General Settings for XSLT</a></li></ul></li><li class="contents-group">Editing</li><li class="contents-page"><a href="#editing">Editing XML</a><ul><li><a href="#editing--xml-elements">XML Elements</a></li><li><a href="#editing--xml-completion">Auto-Completion</a></li><li><a href="#editing--emmet">Emmet</a></li><li><a href="#editing--well-formed-xml-checks">Well-Formed XML Checks</a></li><li><a href="#editing--entities">Entities</a></li><li><a href="#editing--xmlformatting">XML Formatting</a></li><li><a href="#editing--xml-element-selection">XML Element Selection</a></li></ul></li><li class="contents-page"><a href="#editing-xslt">Editing XSLT/XPath</a><ul><li><a href="#editing-xslt--highlighting">Syntax Highlighting</a></li><li><a href="#editing-xslt--formatting">Formatting</a></li><li><a href="#editing-xslt--folding">Folding</a></li><li><a href="#editing-xslt--inferred-imports">Imports and Top-Level Stylesheets</a></li><li><a href="#editing-xslt--intellisense">IntelliSense (Auto Complete)</a></li><li><a href="#editing-xslt--bracket-matching">Bracket Matching</a></li><li><a href="#editing-xslt--renaming">Symbol Renaming</a></li><li><a href="#editing-xslt--refactoring">Code Refactoring</a></li><li><a href="#editing-xslt--checking">XSLT Linter</a></li></ul></li><li class="contents-page"><a href="#navigation">Code Navigation</a><ul><li><a href="#navigation--file-navigation">File Navigation</a></li><li><a href="#navigation--xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</a></li><li><a href="#navigation--outline-view">Outline View</a></li><li><a href="#navigation--peek-goto-definition">Peek/Go to Definition</a></li><li><a href="#navigation--goto-peek-references-find-all-references">Go to (Peek) References/Find All References</a></li><li><a href="#navigation--call-hierarchy">Call Hierarchy</a></li><li><a href="#navigation--goto-symbol">Go to Symbol</a></li><li><a href="#navigation--find-nodes-with-xpath">Find Nodes with XPath</a></li><li><a href="#navigation--xslt-imports-view">XSLT Imports View</a></li></ul></li><li class="contents-page"><a href="#refactoring-xslt">Refactoring</a><ul><li><a href="#refactoring-xslt--intro">Introduction</a></li><li><a href="#refactoring-xslt--example">A Sample Refactor</a></li><li><a href="#refactoring-xslt--restrictions">Known Restrictions</a></li><li><a href="#refactoring-xslt--context-properties">Context Properties</a></li></ul></li><li class="contents-page"><a href="#xml-catalogs">XML Catalogs</a><ul><li><a href="#xml-catalogs--setup">Setting up a catalog</a></li><li><a href="#xml-catalogs--catalog-files">Catalog files</a></li><li><a href="#xml-catalogs--editing">In the editor</a></li><li><a href="#xml-catalogs--running">Running stylesheets with the catalog</a></li><li><a href="#xml-catalogs--limitations">Limitations</a></li><li><a href="#xml-catalogs--demo">Catalog demo</a></li></ul></li><li class="contents-page"><a href="#xslt-packages">XSLT Packages</a><ul><li><a href="#xslt-packages--workspace-packages">Packages in the workspace</a></li><li><a href="#xslt-packages--setting">Packages outside the workspace</a></li><li><a href="#xslt-packages--versions">Which version is used</a></li><li><a href="#xslt-packages--visibility">What a stylesheet can use from a package</a></li><li><a href="#xslt-packages--overriding">Overriding package components</a></li><li><a href="#xslt-packages--package-problems">Problems with xsl:accept and xsl:override</a></li><li><a href="#xslt-packages--declared-modes">Declared modes</a></li><li><a href="#xslt-packages--hover">Hover help</a></li><li><a href="#xslt-packages--converting">Converting a library to a package</a></li><li><a href="#xslt-packages--running">Running and debugging</a></li><li><a href="#xslt-packages--not-found">A package that isn't found</a></li><li><a href="#xslt-packages--completion">Auto-completion</a></li><li><a href="#xslt-packages--navigation">Navigating to a package</a></li><li><a href="#xslt-packages--override-navigation">Navigating between overrides</a></li></ul></li><li class="contents-page"><a href="#schematron">Schematron</a><ul><li><a href="#schematron--validating">Validating an XML file</a></li><li><a href="#schematron--debugging">Debugging a schema</a></li><li><a href="#schematron--profiling">Profiling a schema</a></li><li><a href="#schematron--editing">Editing</a></li><li><a href="#schematron--navigation">Navigation</a></li><li><a href="#schematron--hover">Hover help</a></li><li><a href="#schematron--checks">Checks</a></li><li><a href="#schematron--xslt">XSLT in a schema</a></li><li><a href="#schematron--text-value-templates">Text value templates in messages</a></li><li><a href="#schematron--pipeline">Using a schema in a pipeline</a></li></ul></li><li class="contents-page"><a href="#invisible-xml">Invisible XML</a><ul><li><a href="#invisible-xml--highlighting">Syntax highlighting</a></li><li><a href="#invisible-xml--problems">Problems</a></li><li><a href="#invisible-xml--editing">Editing</a></li><li><a href="#invisible-xml--navigation">Navigation</a></li><li><a href="#invisible-xml--builder">Grammar builder</a></li><li><a href="#invisible-xml--xslt">Using a grammar in XSLT</a></li></ul></li><li class="contents-page"><a href="#xproc">XProc</a><ul><li><a href="#xproc--editing">Editing pipelines</a></li><li><a href="#xproc--problems">Problems</a></li><li><a href="#xproc--navigation">Navigation</a></li><li><a href="#xproc--running">Running a pipeline</a></li></ul></li><li class="contents-group">Running and Debugging</li><li class="contents-page"><a href="#quick-run">Quick Run</a><ul><li><a href="#quick-run--running-a-stylesheet">Running a stylesheet</a></li><li><a href="#quick-run--modules">Running a module that another stylesheet imports</a></li><li><a href="#quick-run--choosing-the-processor-saxonj-saxonjs-or-saxonc">Choosing the processor: SaxonJ, SaxonJS or SaxonC</a></li><li><a href="#quick-run--first-use-a-task-is-created-for-you">First use: a task is created for you</a></li><li><a href="#quick-run--subsequent-runs">Subsequent runs</a></li><li><a href="#quick-run--initial-template">Starting from xsl:initial-template</a></li><li><a href="#quick-run--running-from-an-xml-file">Running from an XML file</a></li><li><a href="#quick-run--context-per-stylesheet">Each stylesheet has its own XML context file</a></li><li><a href="#quick-run--the-xml-context-file-is-remembered">The XML context file is remembered</a></li></ul></li><li class="contents-page"><a href="#run-xslt">Tasks</a><ul><li><a href="#run-xslt--saxonj-tasks">Saxon (Java) setup</a></li><li><a href="#run-xslt--saxonjs-tasks">Saxon-JS Tasks</a></li><li><a href="#run-xslt--saxonc-tasks">SaxonC Tasks</a></li><li><a href="#run-xslt--to-configure-the-initial-task">To configure the initial task:</a></li><li><a href="#run-xslt--references">Variable References in Tasks</a></li><li><a href="#run-xslt--command-options-for-pickfile">Command Options for 'pickFile'</a></li><li><a href="#run-xslt--configuring-more-tasks">Configuring more tasks</a></li><li><a href="#run-xslt--catalogs">XML catalogs</a></li><li><a href="#run-xslt--java-extension-functions">Java extension functions</a></li><li><a href="#run-xslt--the-visual-studio-code-terminal">The Visual Studio Code terminal</a></li></ul></li><li class="contents-page"><a href="#debugger">Debugger</a><ul><li><a href="#debugger--starting">Starting a debug session</a></li><li><a href="#debugger--breakpoints">Breakpoints</a></li><li><a href="#debugger--stepping">Stepping</a></li><li><a href="#debugger--call-stack">Call stack</a></li><li><a href="#debugger--variables">Variables</a></li><li><a href="#debugger--evaluating">Watch, hover and the Debug Console</a></li><li><a href="#debugger--output">Output while debugging</a></li><li><a href="#debugger--input-nodes">From the source XML to the XSLT instruction</a></li><li><a href="#debugger--demo">Sample: stepping through XPath</a></li><li><a href="#debugger--limitations">Limitations</a></li><li><a href="#debugger--troubleshooting">Troubleshooting</a></li></ul></li><li class="contents-page"><a href="#profiler">Profiler</a><ul><li><a href="#profiler--profiling">Profiling a stylesheet</a></li><li><a href="#profiler--view">The Profile view</a></li><li><a href="#profiler--codelens">Times in the editor</a></li><li><a href="#profiler--runs">Warm-up runs</a></li><li><a href="#profiler--timeline">Earlier profiles</a></li><li><a href="#profiler--schematron">Profiling a Schematron schema</a></li><li><a href="#profiler--accuracy">What the times show</a></li></ul></li><li class="contents-page"><a href="#xspec">XSpec Tests</a><ul><li><a href="#xspec--creating">Creating a test</a></li><li><a href="#xspec--editing">Editing XSpec files</a></li><li><a href="#xspec--stylesheet-under-test">The stylesheet under test</a></li><li><a href="#xspec--navigation">Navigating between tests and the stylesheet</a></li><li><a href="#xspec--running">Running tests</a></li><li><a href="#xspec--schematron">Testing a Schematron</a></li><li><a href="#xspec--debugging">Debugging a test</a></li><li><a href="#xspec--coverage">Coverage</a></li><li><a href="#xspec--settings">Settings</a></li><li><a href="#xspec--task-settings">The stylesheet's task</a></li><li><a href="#xspec--legacy">Tests written for older XSpec</a></li></ul></li><li class="contents-page"><a href="#code-diagnostics">Print Debugging</a><ul><li><a href="#code-diagnostics--diagnosing-state-of-in-scope-xslt-variables">Diagnosing state of in-scope XSLT variables</a></li><li><a href="#code-diagnostics--xdm-trace">Tracing a value within an expression: xdm:trace()</a></li></ul></li><li class="contents-group">Tools</li><li class="contents-page"><a href="#xpath-queries">Find Nodes with XPath</a><ul><li><a href="#xpath-queries--opening">Opening the query file</a></li><li><a href="#xpath-queries--writing">Writing expressions</a></li><li><a href="#xpath-queries--running">Running an expression</a></li><li><a href="#xpath-queries--chaining">Running on the results of another expression</a></li><li><a href="#xpath-queries--results">Results</a></li><li><a href="#xpath-queries--switching">Switching between XML files</a></li><li><a href="#xpath-queries--limitations">Limitations</a></li></ul></li><li class="contents-page"><a href="#xpath-notebook">XPath Notebooks</a><ul><li><a href="#xpath-notebook--why-use-an-xpath-notebook">Why use an XPath Notebook?</a></li><li><a href="#xpath-notebook--quick-start">Quick Start</a></li></ul></li><li class="contents-page"><a href="#ai-assistants">AI Assistants</a><ul><li><a href="#ai-assistants--problems">Fixing problems</a></li><li><a href="#ai-assistants--mcp">The MCP server</a></li><li><a href="#ai-assistants--notes">Documentation notes</a></li><li><a href="#ai-assistants--debugging">Debugging output</a></li><li><a href="#ai-assistants--running">Running XSLT</a></li><li><a href="#ai-assistants--agents-window">The Agents window</a></li><li><a href="#ai-assistants--limitations">Current limitations</a></li></ul></li><li class="contents-group">XSLT Language</li><li class="contents-page"><a href="#xslt30">XSLT 3.0</a><ul><li><a href="#xslt30--learning-xslt-3-0">Learning XSLT 3.0</a></li><li><a href="#xslt30--supporting-xslt-processors">Supporting XSLT Processors</a></li></ul></li><li class="contents-page"><a href="#xslt40">XSLT 4.0</a><ul><li><a href="#xslt40--editing-xslt-4-0">Editing XSLT 4.0</a></li><li><a href="#xslt40--running-xslt-4-0">Running XSLT 4.0</a></li><li><a href="#xslt40--other-editors-for-xslt-4-0">Other Editors for XSLT 4.0</a></li></ul></li><li class="contents-page"><a href="#xslt40-records">Records and Enums</a><ul><li><a href="#xslt40-records--declaring">Declaring types</a></li><li><a href="#xslt40-records--building-records">Building records</a></li><li><a href="#xslt40-records--using-records">Using records</a></li><li><a href="#xslt40-records--record-refactoring">Refactoring: Extract record type</a></li><li><a href="#xslt40-records--enums">Enumeration types</a></li></ul></li><li class="contents-page"><a href="#xslt40-jnodes">JSON and JNodes</a><ul><li><a href="#xslt40-jnodes--navigating">Navigating JSON with JNodes</a></li><li><a href="#xslt40-jnodes--typed-jnodes">JNodes with a record type</a></li><li><a href="#xslt40-jnodes--debugging">Debugging: xdm:debug() shows JNode paths</a></li><li><a href="#xslt40-jnodes--limits">Things to know about JNodes and record types in Saxon 13</a></li><li><a href="#xslt40-jnodes--sample">Sample: JSON Schema to record types</a></li></ul></li><li class="contents-page"><a href="#xslt40-notes">Code Documentation</a><ul><li><a href="#xslt40-notes--writing">Writing a documentation note</a></li><li><a href="#xslt40-notes--adding">Adding a note</a></li><li><a href="#xslt40-notes--where-shown">Where notes are shown</a></li><li><a href="#xslt40-notes--references">References to other declarations</a></li><li><a href="#xslt40-notes--module-notes">Module notes</a></li><li><a href="#xslt40-notes--xslt30">Notes in XSLT 3.0</a></li><li><a href="#xslt40-notes--highlighting">Highlighting Details</a></li><li><a href="#xslt40-notes--xml">Notes as XML</a></li><li><a href="#xslt40-notes--checks">Tag Checks</a></li></ul></li></ul></nav><article class="main doc-page" id="index"><h2 class="pageTitle">Overview</h2>
 			<div class="two-thirds column">
 				<p>
 					DeltaXignia's
@@ -7,7 +7,9 @@
 					the <a href="#xslt40">XSLT 4.0</a> and XPath 4.0 features implemented in Saxon 13.
 				</p>
 				<p>
-					The aim is to make writing, reviewing, testing and debugging XSLT, XPath, XSpec and Schematron easier.
+					The aim is to make writing, reviewing, testing and debugging XSLT, XPath, XSpec and Schematron easier. The
+					extension also supports <a href="#xproc">XProc 3</a> pipelines and
+					<a href="#invisible-xml">Invisible XML</a> grammars.
 				</p>
 				<p>The extension understands XPath expressions within the XSLT semantically,
 				so it can detect problems immediately, whether code is written manually or generated by an <a href="#ai-assistants">AI assistant</a>,
@@ -62,7 +64,8 @@
 					Quick Run runs the stylesheet in the active editor with SaxonJ, SaxonJS or SaxonC. The first run
 					creates a task in <code>tasks.json</code>, which you can edit - and you're asked for the values of
 					any required stylesheet parameters. Saxon's errors are listed in the Problems view, linked to the
-					code. See <a href="#quick-run">Quick Run</a>.
+					code. See <a href="#quick-run">Quick Run</a>. XProc pipelines have a Quick Run too, with XML
+					Calabash - see <a href="#xproc--running">Running a pipeline</a>.
 				</p>
 				<figure>
 					<img src="resources/quick-run.png" class="scale-with-grid">
@@ -148,8 +151,23 @@
         
         <div class="two-thirds column">
             <p>
-                Highlights of the features added in releases 2.0, 2.1, 2.2 and 2.3:
+                Highlights of the features added in releases 2.0, 2.1, 2.2, 2.3 and 2.4:
             </p>
+            <h3 id="new-release--release-2-4">Release 2.4</h3>
+            <p class="release-date">Not yet released</p>
+            <ul>
+                <li><strong><a href="#xproc">XProc 3</a></strong> - pipelines in <code>.xpl</code> and
+                    <code>.xproc</code> files are checked as you type: their steps, options, ports and the connections
+                    between steps, and the XPath in them. Auto-completion inserts a step with its required options and
+                    ports, including XML Calabash's extension steps, with hover help, quick fixes, navigation and rename
+                    for step names, ports, options and variables</li>
+                <li><strong><a href="#xproc--running">Running XProc pipelines</a></strong> - Quick Run for a pipeline,
+                    with XML Calabash 3: the first run asks for the input files and creates a task, which later runs
+                    reuse. Errors are listed in the Problems view, linked to the pipeline</li>
+                <li><strong><a href="#xslt40-notes--tags">Documentation of enumeration values</a></strong> -
+                    <code>@value</code> tags in the note of an enumeration type describe each of its values, shown in
+                    hover help and auto-completion wherever a value is used</li>
+            </ul>
             <h3 id="new-release--release-2-3">Release 2.3</h3>
             <p class="release-date"><time datetime="2026-12-08">8 December 2026</time></p>
             <ul>
@@ -320,6 +338,7 @@
 						<li class="notable"><a href="#xspec">XSpec</a> testing and coverage</li>
 						<li class="notable"><a href="#schematron">Schematron</a> with debugging</li>
 						<li class="notable"><a href="#invisible-xml">Invisible XML</a> grammars with a live grammar builder</li>
+						<li><a href="#xproc">XProc 3</a> pipelines, with checks of steps, ports and options</li>
 						<li><a href="#editing">XML</a> editing, formatting and navigation</li>
 						<li><a href="#xml-catalogs">XML catalogs</a> and <a href="#xslt-packages--workspace-packages">package indexing</a> for imports</li>
 					</ul>
@@ -424,6 +443,7 @@
 							<span class="shortcut">Ctrl+Alt+R</span>)</li>
 						<li><a href="#run-xslt">Tasks</a> for <a href="#run-xslt--saxonj-tasks">SaxonJ</a>,
 							<a href="#run-xslt--saxonjs-tasks">SaxonJS</a> and <a href="#run-xslt--saxonc-tasks">SaxonC</a></li>
+						<li><a href="#xproc--running">XProc pipelines</a> with XML Calabash 3</li>
 						<li><code>xsl:param</code> values set by tasks or user prompts</li>
 						<li><a href="#xml-catalogs">XML catalogs</a> for <code>xsl:import</code> URIs</li>
 						<li class="notable">Configuration free <a href="#xslt-packages">XSLT Packages</a></li>
@@ -704,6 +724,12 @@
               <code>parse-html()</code> function.</td>
           </tr>
           <tr>
+            <td><code>XSLT.<wbr>tasks.<wbr>xmlCalabashPath</code></td>
+            <td>-</td>
+            <td>The folder XML Calabash 3 is installed in, or the path of its <code>xmlcalabash-app</code> jar, needed
+              to run XProc pipelines - see <a href="#settings--xml-calabash">XML Calabash</a>.</td>
+          </tr>
+          <tr>
             <td><code>XSLT.<wbr>debug.<wbr>openOutput</code></td>
             <td><code>false</code></td>
             <td>When debugging, open the output written so far beside the stylesheet, at the first pause where
@@ -884,6 +910,14 @@
       <p>XSLT tasks refer to the setting as <code>${config:XSLT.tasks.saxonJar}</code>. For downloading Saxon and
         Java, see <a href="#run-xslt--saxonj-tasks">SaxonJ tasks</a>.</p>
 
+      <h4 id="settings--xml-calabash">XML Calabash</h4>
+      <p>To run <a href="#xproc">XProc</a> pipelines, set <code>XSLT.tasks.xmlCalabashPath</code> to the folder XML
+        Calabash 3 is installed in, usually as a user setting. A Java runtime, version 11 or later, must be on the
+        PATH:</p>
+      <code class="block">"XSLT.tasks.xmlCalabashPath": "/Users/me/xmlcalabash-3.1.4"</code>
+      <p>XML Calabash uses its own copy of Saxon, not that of <code>XSLT.tasks.saxonJar</code>. For downloading it, see
+        <a href="#xproc--setup">Setting up XML Calabash</a>.</p>
+
       <h4 id="settings--xslt-packages">XSLT packages</h4>
       <p>Packages in the workspace are found without a setting. For a package outside the workspace, add its path
         to <code>XSLT.resources.xsltPackages</code> - its name and version are read from its
@@ -907,7 +941,8 @@
       <code class="block">"XSLT.tasks.java.enabled": true,
 "XSLT.tasks.js.enabled": true,
 "XSLT.tasks.saxonc.enabled": true</code>
-      <p>See <a href="#run-xslt">Tasks</a> for configuring each task type.</p>
+      <p>See <a href="#run-xslt">Tasks</a> for configuring each task type. XProc pipelines have a task type too,
+        <code>xproc</code> - see <a href="#xproc--edit-task">Editing the task</a>.</p>
 
       <h4 id="settings--xslt30-item-types">XSLT 4.0 Item Types and Notes in XSLT 3.0</h4>
       <p>Saxon PE and EE 12.8 or later, run with syntax extensions, accept XSLT 4.0's named item types and
@@ -1869,6 +1904,8 @@
 			<h4 id="navigation--file-links">File Links</h4>
 			<p>In XSLT, the <code>href</code> attribute values of <code>xsl:import</code>, <code>xsl:include</code> and <code>xsl:use-package</code> have a solid underline if the file path is resolved.
 			Press <span class="shortcut">⌘+Click</span> on the file path to navigate to that file.</p>
+			<p>In an XProc pipeline, <code>href</code> values are links too - see <a href="#xproc--navigation">Navigation</a>
+				for this and the names of steps, ports and options.</p>
 			<h3 id="navigation--xslt-xml-breadcrumbs">XSLT/XML Breadcrumbs</h3>
 			<p>
 				The Breadcrumb View, shown at the top of the editor, shows the current element or attribute location
@@ -2236,6 +2273,8 @@
 			<aside>Saxon uses the catalog for all the URIs it resolves - including <code>doc()</code>,
 				<code>document()</code> and <code>unparsed-text()</code>, and DTDs - not only imports. So the catalog is
 				always passed, even when the stylesheet's imports don't need it.</aside>
+			<p>The tasks that run <a href="#xproc--running">XProc pipelines</a> pass the catalog to XML Calabash in the
+				same way.</p>
 
 			<h3 id="xml-catalogs--limitations">Limitations</h3>
 			<ul>
@@ -3304,6 +3343,223 @@ date: day, -" ", month, -" ", year.
 				CoffeeFilter's jars on the classpath - the extension adds those from the <code>lib</code> folder beside
 				the Saxon jar when it runs a stylesheet.</p>
 		</div>
+	</article><article class="main doc-page" id="xproc"><h2 class="pageTitle">XProc</h2>
+
+		<div class="two-thirds column">
+			<p><a href="https://xproc.org/">XProc</a> is an XML language for pipelines: a series of steps - transform with
+				XSLT, validate with Schematron, expand XIncludes, read or write files - where the output of one is the
+				input of the next. The extension supports editing XProc 3 pipelines, in <code>.xpl</code> and
+				<code>.xproc</code> files, and running them with
+				<a href="https://docs.xmlcalabash.com/">XML Calabash 3</a>.</p>
+			<p>A short example - it expands a report's XIncludes, validates it, then transforms it to HTML:</p>
+			<code class="block">&lt;p:declare-step xmlns:p="http://www.w3.org/ns/xproc" version="3.1"&gt;
+  &lt;p:input port="source"/&gt;
+  &lt;p:output port="result"/&gt;
+  &lt;p:option name="theme" select="'light'"/&gt;
+
+  &lt;p:xinclude/&gt;
+
+  &lt;p:validate-with-schematron&gt;
+    &lt;p:with-input port="schema" href="report.sch"/&gt;
+  &lt;/p:validate-with-schematron&gt;
+
+  &lt;p:xslt parameters="map { 'theme': $theme }"&gt;
+    &lt;p:with-input port="stylesheet" href="report.xsl"/&gt;
+  &lt;/p:xslt&gt;
+&lt;/p:declare-step&gt;</code>
+			<p>Editing needs no setup. To run a pipeline, <a href="#xproc--setup">set the path of XML Calabash</a>, then press the
+				play button in the editor's title bar - see <a href="#xproc--running">Running a pipeline</a>.</p>
+			<aside>The extension follows XProc 3.1 as XML Calabash implements it, so other XProc processors may differ. A
+				pipeline with <code>version="3.0"</code> is checked in the same way. An XProc 1.0 pipeline is only checked
+				as XML, and can't be run.</aside>
+
+			<h3 id="xproc--editing">Editing pipelines</h3>
+			<h4 id="xproc--highlighting">Syntax highlighting</h4>
+			<p>XPath is highlighted wherever a pipeline has it - in <code>select</code>, <code>test</code> and
+				<code>match</code> attributes, in a step's options that are XPath expressions, and in the value templates
+				of attributes and inline documents.</p>
+
+			<h4 id="xproc--completion">Auto-completion</h4>
+			<ul>
+				<li><strong>Steps</strong> - the standard steps, XML Calabash's extension steps (<code>cx:</code>), and
+					those the pipeline declares or imports. A step is inserted with its required options, and a
+					<code>p:with-input</code> for each input port that must be connected. For an extension step, the
+					<code>p:import</code> of its library is added too</li>
+				<li><strong>Options</strong> - in a step's start tag, the options not yet set, and the values of an option
+					that has a list of them</li>
+				<li><strong>Ports and step names</strong> - in <code>port</code>, <code>pipe</code>, <code>step</code>
+					and <code>depends</code> attributes, those that can be used there</li>
+				<li><strong>XPath</strong> - functions, including XProc's own such as <code>p:document-property</code>,
+					and the options and variables in scope</li>
+			</ul>
+			<p>In an empty file, auto-completion offers a new <code>p:declare-step</code> or <code>p:library</code>.</p>
+
+			<h4 id="xproc--hover">Hover help</h4>
+			<p>Hover over a step for what it does, with its ports and options; over an option or port for its description;
+				and over an XProc function for its signature. A step name, port or variable shows the tag that declares
+				it.</p>
+
+			<h3 id="xproc--problems">Problems</h3>
+			<p>Problems are shown as you type, with the XProc error code where there is one. As well as errors in XPath
+				expressions, and options and variables that aren't declared or used, they include:</p>
+			<ul>
+				<li><strong>steps</strong> - a step that isn't declared or imported, or has an element it can't
+					contain</li>
+				<li><strong>options</strong> - one the step doesn't have, a required option that's missing, one set twice,
+					or a value that isn't allowed - e.g. <em>XS0031: p:xinclude has no option 'nme' - its options are:
+					fixup-xml-base, fixup-xml-lang</em></li>
+				<li><strong>ports</strong> - one the step doesn't have, a port connected twice, or an input port that must
+					be connected and isn't - e.g. <em>XS0003: the input port 'schema' of p:validate-with-schematron isn't
+					connected</em></li>
+				<li><strong>connections</strong> - a <code>pipe</code>, <code>p:pipe</code> or <code>depends</code> that
+					names a step or port that can't be read there, steps connected in a loop, two steps with the same
+					name, and a step whose primary input has nothing to read</li>
+			</ul>
+			<p>Quick fixes add a required option or attribute, connect an input port, and import the library of an
+				extension step. The checks are made without running XML Calabash, which reports anything else when the
+				pipeline runs.</p>
+
+			<h3 id="xproc--navigation">Navigation</h3>
+			<ul>
+				<li><strong>Go to Definition</strong> (<span class="shortcut">F12</span>), <strong>Find All
+					References</strong> and <strong>Rename Symbol</strong> (<span class="shortcut">F2</span>) work for step
+					names, ports, options, variables and step types. For a step type, and its ports and options, they
+					include the other pipelines in the workspace</li>
+				<li><strong>Links</strong> - Cmd/Ctrl+click on an <code>href</code> to open the file: an imported library,
+					a stylesheet, a schema or another document</li>
+				<li><strong>Outline</strong> - each element is shown with what identifies it: a step's name and type, a
+					port, the file of an import, the test of a <code>p:when</code>. The breadcrumbs and Go to Symbol show
+					the same</li>
+			</ul>
+
+			<h3 id="xproc--running">Running a pipeline</h3>
+			<p>Pipelines are run by <strong>XML Calabash 3</strong>, a separate download. As with
+				<a href="#quick-run">Quick Run</a> for XSLT, the first run creates a task for you, and later runs
+				reuse it.</p>
+
+			<h4 id="xproc--setup">Setting up XML Calabash</h4>
+			<ol>
+				<li>Install <a href="https://adoptium.net/">Java</a> 11 or later, if you don't have it, with
+					<code>java</code> on the PATH.</li>
+				<li>Download XML Calabash 3 from its
+					<a href="https://codeberg.org/xmlcalabash/xmlcalabash3/releases">releases page</a> and unzip it.</li>
+				<li>Set <code>XSLT.tasks.xmlCalabashPath</code> to the unzipped folder, usually as a user setting:</li>
+			</ol>
+			<code class="block">"XSLT.tasks.xmlCalabashPath": "/Users/me/xmlcalabash-3.1.4"</code>
+			<p>The setting can also be the path of the <code>xmlcalabash-app</code> jar in that folder. On Windows, write
+				each <code>\</code> as <code>\\</code>.</p>
+			<aside>XML Calabash comes with its own copy of Saxon-HE, in its <code>lib</code> folder, and uses that for
+				<code>p:xslt</code> and other steps - not the Saxon jar of the <code>XSLT.tasks.saxonJar</code>
+				setting.</aside>
+
+			<h4 id="xproc--quick-run">Quick Run</h4>
+			<p>Open the folder your pipeline is in - its task is saved in the folder's <code>.vscode/tasks.json</code>.
+				Then, with the pipeline in the active editor, click the play button in the editor's title bar, or run
+				<strong>XProc: Quick Run with XML Calabash</strong> from the Command Palette.</p>
+			<p>The first time, you're asked for a file for each input port that needs one. These are saved in a new task,
+				named after the pipeline, so you aren't asked for them again. Each time, you're asked for:</p>
+			<ul>
+				<li>the file to write the result to</li>
+				<li>a value for each required option</li>
+			</ul>
+			<p>For a <code>p:library</code>, you choose which of its steps to run.</p>
+			<p>XML Calabash's messages are shown in the terminal, and its errors are listed in the Problems view, linked to
+				the pipeline.</p>
+
+			<h4 id="xproc--edit-task">Editing the task</h4>
+			<p>To change the input files, set options or avoid being asked for the result file, run <strong>XProc: Edit
+				Quick Run Task (XML Calabash)</strong> from the <strong>More Actions...</strong> menu of the editor's title
+				bar, or the Command Palette. It opens <code>tasks.json</code> at the pipeline's task:</p>
+			<code class="block">{
+  "type": "xproc",
+  "label": "report (XML Calabash)",
+  "calabashPath": "${config:XSLT.tasks.xmlCalabashPath}",
+  "pipelineFile": "${workspaceFolder}/report.xpl",
+  "inputPorts": {
+    "source": "${workspaceFolder}/report.xml"
+  },
+  "outputPorts": {
+    "result": "${workspaceFolder}/out/report.html"
+  },
+  "pipelineOptions": {
+    "theme": "dark"
+  }
+}</code>
+			<p>To run the pipeline with other inputs too, copy the task and give the copy its own <code>label</code>. When
+				a pipeline has more than one task, Quick Run asks which to use.</p>
+
+			<h4 id="xproc--task-properties">Task properties</h4>
+			<p>A task needs a <code>label</code> and a <code>pipelineFile</code>. These are the other properties used most;
+				auto-completion in <code>tasks.json</code> lists them all, with a description of each:</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Property</th>
+						<th>What it does</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><code>inputPorts</code></td>
+						<td>The file, or URI, for each input port - or an array of them, for a port that takes a
+							sequence.</td>
+					</tr>
+					<tr>
+						<td><code>outputPorts</code></td>
+						<td>The file to write each output port to. With <code>%d</code> in its name, each document of a
+							sequence has its own numbered file. A port that isn't listed is written to the terminal.</td>
+					</tr>
+					<tr>
+						<td><code>pipelineOptions</code></td>
+						<td>The pipeline's options. A value is text, unless it starts with <code>?</code>: then it's an
+							XPath expression, e.g. <code>"?true()"</code>. An array is a sequence of values.</td>
+					</tr>
+					<tr>
+						<td><code>step</code></td>
+						<td>For a <code>p:library</code>, the step to run. Without it, the first is run.</td>
+					</tr>
+					<tr>
+						<td><code>serialization</code></td>
+						<td>Serialization parameters for the output, e.g. <code>"indent": "true"</code>.</td>
+					</tr>
+					<tr>
+						<td><code>catalogFilenames</code></td>
+						<td>The XML catalog to use, in place of that of the <code>XSLT.resources.catalog</code> setting -
+							see <a href="#xml-catalogs--running">XML Catalogs</a>.</td>
+					</tr>
+					<tr>
+						<td><code>assertions</code></td>
+						<td>Check the Schematron assertions a pipeline has for its ports, in <code>p:pipeinfo</code>:
+							<code>error</code>, <code>warning</code> or <code>ignore</code>. By default, they aren't
+							checked.</td>
+					</tr>
+					<tr>
+						<td><code>verbosity</code></td>
+						<td>How much XML Calabash reports while the pipeline runs.</td>
+					</tr>
+					<tr>
+						<td><code>execute</code></td>
+						<td><code>false</code> only compiles the pipeline, to check it for errors.</td>
+					</tr>
+					<tr>
+						<td><code>graphsDirectory</code></td>
+						<td>A folder for diagrams of the pipeline, as SVG. It needs
+							<a href="https://graphviz.org/">Graphviz</a>, set up in XML Calabash's configuration file.
+							<strong>Everything already in the folder is deleted</strong>, so use one just for
+							this.</td>
+					</tr>
+					<tr>
+						<td><code>classPathEntries</code></td>
+						<td>Other jars for the Java classpath, e.g. of your own extension steps. Those in XML Calabash's
+							<code>extra</code> folder are always included.</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>An <code>xproc</code> task is a normal VS Code task, so it can be run with <strong>Run Build Task</strong>
+				or <strong>Run Task</strong>, chained to other tasks, and use the same
+				<a href="#run-xslt--references">variable references</a> as an XSLT task.</p>
+		</div>
+
 	</article><article class="main doc-page" id="quick-run"><h2 class="pageTitle">Quick Run</h2>
 
 		<div class="two-thirds column">
@@ -3320,6 +3576,7 @@ date: day, -" ", month, -" ", year.
 						<p><i style="font-style: italic">(1) XSLT in active editor, (2) the Saxon processor, (3) the XML context file - Click the play button to run</i></p>
 				</figcaption>
 			</figure>
+			<p>For XProc pipelines, see <a href="#xproc--quick-run">Quick Run with XML Calabash</a>.</p>
 			<h3 id="quick-run--running-a-stylesheet">Running a stylesheet</h3>
 			<p>
 				With an XSLT file open in the active editor, invoke Quick Run in one of three ways:
@@ -3890,6 +4147,8 @@ npm install --save-dev xslt3</code>
 				section of the Visual Studio Code <a href="https://code.visualstudio.com/docs/debugtest/tasks">Tasks documentation</a>
 				covers this concept in more detail.				
 			</p>
+			<p>XProc pipelines have a task type of their own, <code>xproc</code>, which runs XML Calabash - see
+				<a href="#xproc--running">Running a pipeline</a>.</p>
 			<h3 id="run-xslt--catalogs">XML catalogs</h3>
 			<p>The <code>xslt</code> and <code>xslt-c</code> tasks pass the catalog of the
 				<code>XSLT.resources.catalog</code> setting to Saxon, with the <code>-catalog</code> option - unless the
