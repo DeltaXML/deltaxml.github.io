@@ -21,7 +21,8 @@
                     for step names, ports, options and variables</li>
                 <li><strong><a href="xproc.html#running">Running XProc pipelines</a></strong> - Quick Run for a pipeline,
                     with XML Calabash 3: the first run asks for the input files and creates a task, which later runs
-                    reuse. Errors are listed in the Problems view, linked to the pipeline</li>
+                    reuse. The task's files are shown <a href="xproc.html#port-files">above the pipeline's ports</a> -
+                    click one to open it. Errors are listed in the Problems view, linked to the pipeline</li>
                 <li><strong><a href="xslt40-notes.html#tags">Documentation of enumeration values</a></strong> -
                     <code>@value</code> tags in the note of an enumeration type describe each of its values, shown in
                     hover help and auto-completion wherever a value is used</li>

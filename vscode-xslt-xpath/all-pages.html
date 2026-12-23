@@ -163,7 +163,8 @@
                     for step names, ports, options and variables</li>
                 <li><strong><a href="#xproc--running">Running XProc pipelines</a></strong> - Quick Run for a pipeline,
                     with XML Calabash 3: the first run asks for the input files and creates a task, which later runs
-                    reuse. Errors are listed in the Problems view, linked to the pipeline</li>
+                    reuse. The task's files are shown <a href="#xproc--port-files">above the pipeline's ports</a> -
+                    click one to open it. Errors are listed in the Problems view, linked to the pipeline</li>
                 <li><strong><a href="#xslt40-notes--tags">Documentation of enumeration values</a></strong> -
                     <code>@value</code> tags in the note of an enumeration type describe each of its values, shown in
                     hover help and auto-completion wherever a value is used</li>
@@ -3465,6 +3466,22 @@ date: day, -" ", month, -" ", year.
 			<p>For a <code>p:library</code>, you choose which of its steps to run.</p>
 			<p>XML Calabash's messages are shown in the terminal, and its errors are listed in the Problems view, linked to
 				the pipeline.</p>
+
+			<h4 id="xproc--port-files">Opening the input and result files</h4>
+			<p>Once a pipeline has a task, the file the task uses for each port is shown above its <code>p:input</code> or
+				<code>p:output</code> - e.g. <em>data/report.xml</em>. Click it to open the file:</p>
+			<ul>
+				<li>for a result file you choose at each run, it's the one chosen last - or <em>file picked when run</em>,
+					before the first run</li>
+				<li>for a port with several files, it's the number of files, and clicking lists them</li>
+				<li>when the pipeline has more than one task, it's the file of the task you last chose in Quick Run, with the
+					task's name</li>
+			</ul>
+			<p>Nothing is shown for a port the task has no file for, such as an output written to the terminal. To hide these
+				lines, turn off CodeLens for XProc in your settings:</p>
+			<code class="block">"[xproc]": {
+  "editor.codeLens": false
+}</code>
 
 			<h4 id="xproc--edit-task">Editing the task</h4>
 			<p>To change the input files, set options or avoid being asked for the result file, run <strong>XProc: Edit
