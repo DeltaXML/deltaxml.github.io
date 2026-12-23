@@ -165,6 +165,8 @@
                     with XML Calabash 3: the first run asks for the input files and creates a task, which later runs
                     reuse. The task's files are shown <a href="#xproc--port-files">above the pipeline's ports</a> -
                     click one to open it. Errors are listed in the Problems view, linked to the pipeline</li>
+                <li><strong><a href="#xproc--step-documents">Seeing what each XProc step did</a></strong> - run a pipeline
+                    and then open the documents each step read and wrote, or compare them, from links above the step</li>
                 <li><strong><a href="#xslt40-notes--tags">Documentation of enumeration values</a></strong> -
                     <code>@value</code> tags in the note of an enumeration type describe each of its values, shown in
                     hover help and auto-completion wherever a value is used</li>
@@ -3493,6 +3495,27 @@ date: day, -" ", month, -" ", year.
 			<code class="block">"[xproc]": {
   "editor.codeLens": false
 }</code>
+
+			<h4 id="xproc--step-documents">Seeing what each step did</h4>
+			<p>To find the step where a result goes wrong, look at what each step read and wrote. Run <strong>XProc: Run and
+				Show Step Documents</strong> from the <strong>More Actions...</strong> menu of the editor's title bar, or the
+				Command Palette. It runs the pipeline as Quick Run does, then shows links above each step that ran:</p>
+			<code class="block">input: source | output: result | compare input with output</code>
+			<ul>
+				<li><strong>input</strong> and <strong>output</strong> open the document. For a step that ran more than once, e.g.
+					in a <code>p:for-each</code>, the link has the number of documents, and clicking lists them</li>
+				<li><strong>compare input with output</strong> shows the two side by side, with their differences. For a step
+					that passes its input on as it is, <em>output is the input, unchanged</em> is shown instead</li>
+			</ul>
+			<p>If the pipeline stops with an error, the links are shown for the steps before it, and the step that failed has
+				<em>failed</em> with the error code. The steps of a library the pipeline imports have links too, when you open
+				the library.</p>
+			<p>The first line of the pipeline shows when it was run, with a <strong>clear</strong> link to remove the links.
+				The documents are copies kept outside your project, until you next run this command for the pipeline or start
+				VS Code. If you add, remove or rename steps, the links are hidden until you run it again.</p>
+			<aside>A few steps may have no links, where it isn't certain which documents are theirs - e.g. two calls of the
+				same declared step that read the same input. To see the values inside a stylesheet, open its input from here,
+				and run the stylesheet on it with the <a href="#debugger">XSLT debugger</a>.</aside>
 
 			<h4 id="xproc--edit-task">Editing the task</h4>
 			<p>To change the input files, set options or avoid being asked for the result file, run <strong>XProc: Edit
